@@ -4,33 +4,28 @@
       "deviceId": "DEV-2026-0001",
       "inspectionId": "INSP-001",
       "hardwareSpecs": {
-        "cpu": "Intel Core i5-1145G7 @ 2.60GHz",
-        "ram": "16 GB DDR4-3200",
-        "storage": "512 GB NVMe SSD (Health: 98%)",
-        "batterySpecs": "4-cell 63Wh ExpressCharge",
-        "screenCondition": "FHD IPS Non-touch, Zero dead pixels",
-        "portIntegrity": "USB-C Thunderbolt 4 port functional"
+        "cpu": "Intel Core i5-1145G7",
+        "ram": "16 GB DDR4",
+        "storage": "512 GB NVMe SSD",
+        "batterySpecs": "Health 78%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
       },
       "componentChecklist": [
         {
-          "component": "Motherboard",
+          "component": "System Logic / Motherboard",
           "status": "OPERATIONAL",
-          "notes": "Voltage rails stable"
+          "notes": "Voltage rails nominal"
         },
         {
-          "component": "Cooling Fan",
+          "component": "Power / Thermal Subsystem",
           "status": "DEGRADED",
-          "notes": "Bearing rattle at 4000+ RPM"
+          "notes": "Keyboard key travel sticking, thermal throttling under load"
         },
         {
-          "component": "Keyboard",
+          "component": "Enclosure & Connectors",
           "status": "OPERATIONAL",
-          "notes": "All keys registering"
-        },
-        {
-          "component": "Battery",
-          "status": "OPERATIONAL",
-          "notes": "Health at 78%, cycle count 340"
+          "notes": "Minor surface scuffs, intact frame"
         }
       ],
       "hazardousMaterials": {
@@ -45,39 +40,133 @@
         "batteryWearPct": 22,
         "thermalThrottling": true,
         "errorCodes": [
-          "THERMAL_EVENT_CPU_98C"
+          "DIAG_SERVICE_REQUIRED"
         ],
         "powerDrawWatts": 45
       },
-      "technicianObservations": "Recommended thermal repasting with Noctua NT-H2 and heatsink cleanout. Unit has 3+ years operational life remaining.",
-      "updatedAt": "2026-11-29T07:23:09.373Z"
+      "technicianObservations": "Keyboard key travel sticking, thermal throttling under load Evaluated by Brajesh Pai.",
+      "updatedAt": "2026-11-29T18:13:36.510Z"
+    },
+    "INSP-002": {
+      "deviceId": "DEV-2026-0002",
+      "inspectionId": "INSP-002",
+      "hardwareSpecs": {
+        "cpu": "Intel Core i7-9700",
+        "ram": "16 GB DDR4",
+        "storage": "512 GB NVMe SSD",
+        "batterySpecs": "Health 100%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Power supply coil whine resolved via OEM PSU replacement"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Clean chassis, zero structural damage"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 180
+      },
+      "technicianObservations": "Power supply coil whine resolved via OEM PSU replacement Evaluated by Amogh H.",
+      "updatedAt": "2026-11-29T18:13:36.540Z"
+    },
+    "INSP-003": {
+      "deviceId": "DEV-2026-0003",
+      "inspectionId": "INSP-003",
+      "hardwareSpecs": {
+        "cpu": "Dual Xeon Silver 4114",
+        "ram": "128 GB ECC DDR4",
+        "storage": "4x 1.2TB SAS RAID",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "Oxidation / port damage noted"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "DEFECTIVE",
+          "notes": "Failure isolated on bench"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Backplane corrosion and RAID controller failure; beyond salvage"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "DEGRADED",
+          "notes": "Severe wear, corrosion or cracked enclosure"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 420
+      },
+      "technicianObservations": "Backplane corrosion and RAID controller failure; beyond salvage Evaluated by Priya Rao.",
+      "updatedAt": "2026-11-29T18:13:36.557Z"
     },
     "INSP-004": {
       "deviceId": "DEV-2026-0004",
       "inspectionId": "INSP-004",
       "hardwareSpecs": {
-        "cpu": "Microcontroller Logic Board",
+        "cpu": "Microcontroller Logic",
         "ram": "Embedded",
-        "storage": "Flash EEPROM",
-        "batterySpecs": "48V Sealed Lead Acid (SLA) String",
-        "screenCondition": "LCD Status Display Cracked",
-        "portIntegrity": "Terminal blocks showing sulfur oxidation"
+        "storage": "48V SLA String",
+        "batterySpecs": "Health 12%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "Oxidation / port damage noted"
       },
       "componentChecklist": [
         {
-          "component": "Transformer",
-          "status": "DEGRADED",
-          "notes": "High winding resistance"
-        },
-        {
-          "component": "Battery Bank",
-          "status": "DAMAGED",
-          "notes": "Physical rupture and acid venting"
-        },
-        {
-          "component": "Inverter Board",
+          "component": "System Logic / Motherboard",
           "status": "DEFECTIVE",
-          "notes": "MOSFET array blown"
+          "notes": "Failure isolated on bench"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DAMAGED",
+          "notes": "Battery acid leakage and severe lead-acid cell bulging detected"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "DEGRADED",
+          "notes": "Casing warped / chemical residue present"
         }
       ],
       "hazardousMaterials": {
@@ -89,45 +178,2275 @@
         "radiationOrHeavyMetals": true
       },
       "diagnostics": {
-        "batteryWearPct": 100,
+        "batteryWearPct": 88,
         "thermalThrottling": false,
         "errorCodes": [
-          "BATTERY_DISCONNECT_FAULT",
-          "ACID_LEAK_SENSOR_TRIGGER"
+          "HAZARD_CONTAINMENT_ALERT",
+          "CELL_RUPTURE"
         ],
-        "powerDrawWatts": 0
+        "powerDrawWatts": 45
       },
-      "technicianObservations": "DANGER: Device has breached containment. Handled under hazardous materials protocol. DO NOT ATTEMPT REPAIR.",
-      "updatedAt": "2026-11-29T07:23:09.374Z"
+      "technicianObservations": "Battery acid leakage and severe lead-acid cell bulging detected Evaluated by Kiran Kumar.",
+      "updatedAt": "2026-11-29T18:13:36.567Z"
     },
-    "INSP-344680": {
-      "deviceId": "DEV-2026-6572",
-      "inspectionId": "INSP-344680",
+    "INSP-005": {
+      "deviceId": "DEV-2026-0005",
+      "inspectionId": "INSP-005",
       "hardwareSpecs": {
-        "cpu": "AMD Ryzen 5 PRO 6650U",
-        "ram": "16GB LPDDR5",
-        "storage": "512GB SSD"
+        "cpu": "Snapdragon 865+",
+        "ram": "6 GB LPDDR5",
+        "storage": "128 GB UFS 3.0",
+        "batterySpecs": "Health 94%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
       },
       "componentChecklist": [
         {
-          "component": "Motherboard",
+          "component": "System Logic / Motherboard",
           "status": "OPERATIONAL",
-          "notes": "OK"
+          "notes": "Voltage rails nominal"
         },
         {
-          "component": "Keyboard",
-          "status": "DEGRADED",
-          "notes": "Spacebar sticking"
+          "component": "Power / Thermal Subsystem",
+          "status": "OPERATIONAL",
+          "notes": "Surplus field inspection tablet in like-new condition"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Clean chassis, zero structural damage"
         }
       ],
       "hazardousMaterials": {
         "containsLithium": true,
-        "batterySwollen": false
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
       },
-      "diagnostics": {},
-      "photos": [],
-      "technicianObservations": "Requires keyboard module replacement",
-      "updatedAt": "2026-11-29T07:29:04.693Z"
+      "diagnostics": {
+        "batteryWearPct": 6,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "ALL_TESTS_PASSED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Surplus field inspection tablet in like-new condition Evaluated by Meera Nair.",
+      "updatedAt": "2026-11-29T18:13:36.584Z"
+    },
+    "INSP-006": {
+      "deviceId": "DEV-2026-0006",
+      "inspectionId": "INSP-006",
+      "hardwareSpecs": {
+        "cpu": "Aperture Grille CRT",
+        "ram": "N/A",
+        "storage": "Leaded Funnel Glass",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Casing warped / chemical residue present",
+        "portIntegrity": "Oxidation / port damage noted"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "DEFECTIVE",
+          "notes": "Failure isolated on bench"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DAMAGED",
+          "notes": "Obsolete cathode ray tube containing lead and barium"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "DEGRADED",
+          "notes": "Casing warped / chemical residue present"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": true,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": true
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "HAZARD_CONTAINMENT_ALERT",
+          "CELL_RUPTURE"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Obsolete cathode ray tube containing lead and barium Evaluated by Sneha Kulkarni.",
+      "updatedAt": "2026-11-29T18:13:36.595Z"
+    },
+    "INSP-007": {
+      "deviceId": "DEV-2026-0007",
+      "inspectionId": "INSP-007",
+      "hardwareSpecs": {
+        "cpu": "Intel Xeon W-2235",
+        "ram": "64 GB ECC DDR4",
+        "storage": "1 TB NVMe Gen4",
+        "batterySpecs": "Health 100%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "OPERATIONAL",
+          "notes": "High-end workstation passes 100% MemTest; eligible for direct reuse"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Clean chassis, zero structural damage"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "ALL_TESTS_PASSED"
+        ],
+        "powerDrawWatts": 180
+      },
+      "technicianObservations": "High-end workstation passes 100% MemTest; eligible for direct reuse Evaluated by Brajesh Pai.",
+      "updatedAt": "2026-11-29T18:13:36.610Z"
+    },
+    "INSP-008": {
+      "deviceId": "DEV-2026-0010",
+      "inspectionId": "INSP-008",
+      "hardwareSpecs": {
+        "cpu": "Intel Core i5-9500",
+        "ram": "8 GB DDR4",
+        "storage": "256 GB SATA SSD",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "Oxidation / port damage noted"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "DEFECTIVE",
+          "notes": "Failure isolated on bench"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Motherboard VRM burnout; repair exceeds 77% residual value"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "DEGRADED",
+          "notes": "Severe wear, corrosion or cracked enclosure"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 180
+      },
+      "technicianObservations": "Motherboard VRM burnout; repair exceeds 77% residual value Evaluated by Kiran Kumar.",
+      "updatedAt": "2026-11-29T18:13:36.625Z"
+    },
+    "INSP-009": {
+      "deviceId": "DEV-2026-0011",
+      "inspectionId": "INSP-009",
+      "hardwareSpecs": {
+        "cpu": "Intel Core i5-8265U",
+        "ram": "16 GB DDR4",
+        "storage": "512 GB NVMe",
+        "batterySpecs": "Health 88%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "OPERATIONAL",
+          "notes": "Surplus faculty laptop wiped & imaged for rural school CSR"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Clean chassis, zero structural damage"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": true,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 12,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "ALL_TESTS_PASSED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Surplus faculty laptop wiped & imaged for rural school CSR Evaluated by Meera Nair.",
+      "updatedAt": "2026-11-29T18:13:36.640Z"
+    },
+    "INSP-010": {
+      "deviceId": "DEV-2026-0012",
+      "inspectionId": "INSP-010",
+      "hardwareSpecs": {
+        "cpu": "Intel Core i5-10210U",
+        "ram": "16 GB DDR4",
+        "storage": "512 GB NVMe",
+        "batterySpecs": "Health 82%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "DC power jack and hinge assembly restored"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Minor surface scuffs, intact frame"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": true,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 18,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "DC power jack and hinge assembly restored Evaluated by Sneha Kulkarni.",
+      "updatedAt": "2026-11-29T18:13:36.653Z"
+    },
+    "INSP-011": {
+      "deviceId": "DEV-2026-0013",
+      "inspectionId": "INSP-011",
+      "hardwareSpecs": {
+        "cpu": "IPS LED Panel",
+        "ram": "N/A",
+        "storage": "Controller Board",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Severe wear, corrosion or cracked enclosure",
+        "portIntegrity": "Oxidation / port damage noted"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "DEFECTIVE",
+          "notes": "Failure isolated on bench"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Cracked LCD polarizer and faulty T-Con board"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "DEGRADED",
+          "notes": "Severe wear, corrosion or cracked enclosure"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": true,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Cracked LCD polarizer and faulty T-Con board Evaluated by Brajesh Pai.",
+      "updatedAt": "2026-11-29T18:13:36.668Z"
+    },
+    "INSP-012": {
+      "deviceId": "DEV-2026-0014",
+      "inspectionId": "INSP-012",
+      "hardwareSpecs": {
+        "cpu": "Intel Core i7-1065G7",
+        "ram": "16 GB LPDDR4x",
+        "storage": "1 TB NVMe SSD",
+        "batterySpecs": "Health 85%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Replaced USB-C Thunderbolt controller & thermal pad"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Clean chassis, zero structural damage"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": true,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 15,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Replaced USB-C Thunderbolt controller & thermal pad Evaluated by Amogh H.",
+      "updatedAt": "2026-11-29T18:13:36.687Z"
+    },
+    "INSP-013": {
+      "deviceId": "DEV-2026-0015",
+      "inspectionId": "INSP-013",
+      "hardwareSpecs": {
+        "cpu": "Quad-Core x86",
+        "ram": "4 GB DRAM",
+        "storage": "8 GB Flash",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "Oxidation / port damage noted"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "DEFECTIVE",
+          "notes": "Failure isolated on bench"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Flash corruption & dual PSU failure after surge"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "DEGRADED",
+          "notes": "Severe wear, corrosion or cracked enclosure"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Flash corruption & dual PSU failure after surge Evaluated by Priya Rao.",
+      "updatedAt": "2026-11-29T18:13:36.703Z"
+    },
+    "INSP-014": {
+      "deviceId": "DEV-2026-0016",
+      "inspectionId": "INSP-014",
+      "hardwareSpecs": {
+        "cpu": "Apple A12Z Bionic",
+        "ram": "6 GB RAM",
+        "storage": "256 GB Flash",
+        "batterySpecs": "Health 91%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "OPERATIONAL",
+          "notes": "Clean reset; donated to science outreach center"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Clean chassis, zero structural damage"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": true,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 9,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "ALL_TESTS_PASSED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Clean reset; donated to science outreach center Evaluated by Kiran Kumar.",
+      "updatedAt": "2026-11-29T18:13:36.721Z"
+    },
+    "INSP-015": {
+      "deviceId": "DEV-2026-0017",
+      "inspectionId": "INSP-015",
+      "hardwareSpecs": {
+        "cpu": "Intel Xeon W-2245",
+        "ram": "64 GB ECC",
+        "storage": "1 TB NVMe + Quadro",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "OPERATIONAL",
+          "notes": "Peak performance verified; recommended for immediate REUSE"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Clean chassis, zero structural damage"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "ALL_TESTS_PASSED"
+        ],
+        "powerDrawWatts": 180
+      },
+      "technicianObservations": "Peak performance verified; recommended for immediate REUSE Evaluated by Meera Nair.",
+      "updatedAt": "2026-11-29T18:13:36.732Z"
+    },
+    "INSP-016": {
+      "deviceId": "DEV-2026-0018",
+      "inspectionId": "INSP-016",
+      "hardwareSpecs": {
+        "cpu": "DSP Inverter",
+        "ram": "Embedded",
+        "storage": "72V SLA Bank",
+        "batterySpecs": "Health 8%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "Oxidation / port damage noted"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "DEFECTIVE",
+          "notes": "Failure isolated on bench"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DAMAGED",
+          "notes": "Swollen battery cells venting hydrogen sulfide; isolated"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "DEGRADED",
+          "notes": "Casing warped / chemical residue present"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": true,
+        "batterySwollen": true,
+        "leakageDetected": true,
+        "radiationOrHeavyMetals": true
+      },
+      "diagnostics": {
+        "batteryWearPct": 92,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "HAZARD_CONTAINMENT_ALERT",
+          "CELL_RUPTURE"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Swollen battery cells venting hydrogen sulfide; isolated Evaluated by Sneha Kulkarni.",
+      "updatedAt": "2026-11-29T18:13:36.743Z"
+    },
+    "INSP-017": {
+      "deviceId": "DEV-2026-0019",
+      "inspectionId": "INSP-017",
+      "hardwareSpecs": {
+        "cpu": "Dual Xeon Gold 5218",
+        "ram": "256 GB ECC",
+        "storage": "8x 1.92TB NVMe",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Replaced redundant 1100W Platinum PSU and two SAS drives"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Minor surface scuffs, intact frame"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 420
+      },
+      "technicianObservations": "Replaced redundant 1100W Platinum PSU and two SAS drives Evaluated by Brajesh Pai.",
+      "updatedAt": "2026-11-29T18:13:36.763Z"
+    },
+    "INSP-018": {
+      "deviceId": "DEV-2026-0020",
+      "inspectionId": "INSP-018",
+      "hardwareSpecs": {
+        "cpu": "PrecisionCore Controller",
+        "ram": "256 MB",
+        "storage": "N/A",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "Oxidation / port damage noted"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "DEFECTIVE",
+          "notes": "Failure isolated on bench"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Printhead nozzles permanently clogged; waste ink pad saturated"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "DEGRADED",
+          "notes": "Severe wear, corrosion or cracked enclosure"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Printhead nozzles permanently clogged; waste ink pad saturated Evaluated by Amogh H.",
+      "updatedAt": "2026-11-29T18:13:36.777Z"
+    },
+    "INSP-019": {
+      "deviceId": "DEV-2026-0021",
+      "inspectionId": "INSP-019",
+      "hardwareSpecs": {
+        "cpu": "24\" FHD IPS",
+        "ram": "N/A",
+        "storage": "DisplayPort 1.2",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Clean chassis, zero structural damage",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "OPERATIONAL",
+          "notes": "Zero dead pixels; surplus after dual-4K monitor upgrade"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Clean chassis, zero structural damage"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": true,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "ALL_TESTS_PASSED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Zero dead pixels; surplus after dual-4K monitor upgrade Evaluated by Priya Rao.",
+      "updatedAt": "2026-11-29T18:13:36.793Z"
+    },
+    "INSP-020": {
+      "deviceId": "DEV-2026-0022",
+      "inspectionId": "INSP-020",
+      "hardwareSpecs": {
+        "cpu": "ARM Cortex-A9",
+        "ram": "1 GB DDR3",
+        "storage": "4 GB eMMC",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Two PoE banks degraded; eligible for REFURBISH (44.3% ratio)"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Minor surface scuffs, intact frame"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Two PoE banks degraded; eligible for REFURBISH (44.3% ratio) Evaluated by Kiran Kumar.",
+      "updatedAt": "2026-11-29T18:13:36.807Z"
+    },
+    "INSP-021": {
+      "deviceId": "DEV-2026-0023",
+      "inspectionId": "INSP-021",
+      "hardwareSpecs": {
+        "cpu": "Intel Core i5-10210U",
+        "ram": "8 GB DDR4",
+        "storage": "256 GB SSD",
+        "batterySpecs": "Health 68%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "NVMe boot drive failing SMART threshold; SSD swap active"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Minor surface scuffs, intact frame"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": true,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 32,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "NVMe boot drive failing SMART threshold; SSD swap active Evaluated by Meera Nair.",
+      "updatedAt": "2026-11-29T18:13:36.820Z"
+    },
+    "INSP-022": {
+      "deviceId": "DEV-2026-0024",
+      "inspectionId": "INSP-022",
+      "hardwareSpecs": {
+        "cpu": "Intel Core i7-1165G7",
+        "ram": "16 GB DDR4",
+        "storage": "512 GB NVMe",
+        "batterySpecs": "Health 86%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Display eDP ribbon cable replaced; zero flicker"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Clean chassis, zero structural damage"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": true,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 14,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Display eDP ribbon cable replaced; zero flicker Evaluated by Sneha Kulkarni.",
+      "updatedAt": "2026-11-29T18:13:36.835Z"
+    },
+    "INSP-023": {
+      "deviceId": "DEV-2026-0025",
+      "inspectionId": "INSP-023",
+      "hardwareSpecs": {
+        "cpu": "Intel Core i5-10500T",
+        "ram": "16 GB DDR4",
+        "storage": "512 GB NVMe",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "OPERATIONAL",
+          "notes": "Compact desktop wiped via NIST SP 800-88 for NGO lab"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Clean chassis, zero structural damage"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "ALL_TESTS_PASSED"
+        ],
+        "powerDrawWatts": 180
+      },
+      "technicianObservations": "Compact desktop wiped via NIST SP 800-88 for NGO lab Evaluated by Brajesh Pai.",
+      "updatedAt": "2026-11-29T18:13:36.852Z"
+    },
+    "INSP-024": {
+      "deviceId": "DEV-2026-0026",
+      "inspectionId": "INSP-024",
+      "hardwareSpecs": {
+        "cpu": "Dual Core 1GHz",
+        "ram": "2 GB RAM",
+        "storage": "64 GB eMMC",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "Oxidation / port damage noted"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "DEFECTIVE",
+          "notes": "Failure isolated on bench"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Fuser unit and drum assembly worn out; 86% repair ratio"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "DEGRADED",
+          "notes": "Severe wear, corrosion or cracked enclosure"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Fuser unit and drum assembly worn out; 86% repair ratio Evaluated by Amogh H.",
+      "updatedAt": "2026-11-29T18:13:36.867Z"
+    },
+    "INSP-025": {
+      "deviceId": "DEV-2026-0027",
+      "inspectionId": "INSP-025",
+      "hardwareSpecs": {
+        "cpu": "Unisoc Tiger T618",
+        "ram": "4 GB RAM",
+        "storage": "64 GB eMMC",
+        "batterySpecs": "Health 74%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Digitizer cracked; 47.7% repair ratio -> REFURBISH"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Minor surface scuffs, intact frame"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": true,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 26,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Digitizer cracked; 47.7% repair ratio -> REFURBISH Evaluated by Priya Rao.",
+      "updatedAt": "2026-11-29T18:13:36.886Z"
+    },
+    "INSP-026": {
+      "deviceId": "DEV-2026-0028",
+      "inspectionId": "INSP-026",
+      "hardwareSpecs": {
+        "cpu": "Redundant Intelligence",
+        "ram": "Embedded",
+        "storage": "SYBT5 Modules",
+        "batterySpecs": "Health 18%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "Oxidation / port damage noted"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "DEFECTIVE",
+          "notes": "Failure isolated on bench"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Inverter IGBT short and exhausted battery modules"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "DEGRADED",
+          "notes": "Severe wear, corrosion or cracked enclosure"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": true,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 82,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Inverter IGBT short and exhausted battery modules Evaluated by Kiran Kumar.",
+      "updatedAt": "2026-11-29T18:13:36.897Z"
+    },
+    "INSP-027": {
+      "deviceId": "DEV-2026-0029",
+      "inspectionId": "INSP-027",
+      "hardwareSpecs": {
+        "cpu": "AMD Ryzen 5 PRO 4650GE",
+        "ram": "16 GB DDR4",
+        "storage": "512 GB NVMe",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "OPERATIONAL",
+          "notes": "Like-new workstation; recommended for direct REUSE"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Clean chassis, zero structural damage"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "ALL_TESTS_PASSED"
+        ],
+        "powerDrawWatts": 180
+      },
+      "technicianObservations": "Like-new workstation; recommended for direct REUSE Evaluated by Meera Nair.",
+      "updatedAt": "2026-11-29T18:13:36.909Z"
+    },
+    "INSP-028": {
+      "deviceId": "DEV-2026-0030",
+      "inspectionId": "INSP-028",
+      "hardwareSpecs": {
+        "cpu": "Intel Core i7-10610U",
+        "ram": "16 GB DDR4",
+        "storage": "512 GB NVMe",
+        "batterySpecs": "Health 64%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "OEM battery replacement and trackpad swap in progress"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Minor surface scuffs, intact frame"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": true,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 36,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "OEM battery replacement and trackpad swap in progress Evaluated by Sneha Kulkarni.",
+      "updatedAt": "2026-11-29T18:13:36.924Z"
+    },
+    "INSP-029": {
+      "deviceId": "DEV-2026-0031",
+      "inspectionId": "INSP-029",
+      "hardwareSpecs": {
+        "cpu": "Dual Xeon Gold 6230",
+        "ram": "192 GB DDR4",
+        "storage": "6x 2.4TB SAS",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Smart Array controller cache battery and fans replaced"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Clean chassis, zero structural damage"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 420
+      },
+      "technicianObservations": "Smart Array controller cache battery and fans replaced Evaluated by Brajesh Pai.",
+      "updatedAt": "2026-11-29T18:13:36.941Z"
+    },
+    "INSP-030": {
+      "deviceId": "DEV-2026-0032",
+      "inspectionId": "INSP-030",
+      "hardwareSpecs": {
+        "cpu": "27\" QHD IPS",
+        "ram": "N/A",
+        "storage": "LED Backlight",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Severe wear, corrosion or cracked enclosure",
+        "portIntegrity": "Oxidation / port damage noted"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "DEFECTIVE",
+          "notes": "Failure isolated on bench"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Backlight driver IC burnt; repair exceeds 90% residual value"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "DEGRADED",
+          "notes": "Severe wear, corrosion or cracked enclosure"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": true,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Backlight driver IC burnt; repair exceeds 90% residual value Evaluated by Amogh H.",
+      "updatedAt": "2026-11-29T18:13:36.971Z"
+    },
+    "INSP-031": {
+      "deviceId": "DEV-2026-0033",
+      "inspectionId": "INSP-031",
+      "hardwareSpecs": {
+        "cpu": "ARM Cortex-A9",
+        "ram": "512 MB",
+        "storage": "256 MB Flash",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "OPERATIONAL",
+          "notes": "Factory reset; donated to govt polytechnic campus network"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Clean chassis, zero structural damage"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "ALL_TESTS_PASSED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Factory reset; donated to govt polytechnic campus network Evaluated by Priya Rao.",
+      "updatedAt": "2026-11-29T18:13:37.003Z"
+    },
+    "INSP-032": {
+      "deviceId": "DEV-2026-0034",
+      "inspectionId": "INSP-032",
+      "hardwareSpecs": {
+        "cpu": "Intel Core i7-1165G7",
+        "ram": "16 GB LPDDR4x",
+        "storage": "1 TB NVMe",
+        "batterySpecs": "Health 84%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Speaker & hinge bracket replaced; tested 100% pass"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Clean chassis, zero structural damage"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": true,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 16,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Speaker & hinge bracket replaced; tested 100% pass Evaluated by Kiran Kumar.",
+      "updatedAt": "2026-11-29T18:13:37.028Z"
+    },
+    "INSP-033": {
+      "deviceId": "DEV-2026-0035",
+      "inspectionId": "INSP-033",
+      "hardwareSpecs": {
+        "cpu": "Dual Xeon Silver 4210",
+        "ram": "64 GB ECC",
+        "storage": "4x 960GB SSD",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "Oxidation / port damage noted"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "DEFECTIVE",
+          "notes": "Failure isolated on bench"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "PCIe riser & planar board fault; routed to E-Parisaraa"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "DEGRADED",
+          "notes": "Severe wear, corrosion or cracked enclosure"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 420
+      },
+      "technicianObservations": "PCIe riser & planar board fault; routed to E-Parisaraa Evaluated by Meera Nair.",
+      "updatedAt": "2026-11-29T18:13:37.059Z"
+    },
+    "INSP-034": {
+      "deviceId": "DEV-2026-0036",
+      "inspectionId": "INSP-034",
+      "hardwareSpecs": {
+        "cpu": "1200 MHz Controller",
+        "ram": "512 MB",
+        "storage": "N/A",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "ADF scanner motor jammed; replacement gear ordered"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Minor surface scuffs, intact frame"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "ADF scanner motor jammed; replacement gear ordered Evaluated by Sneha Kulkarni.",
+      "updatedAt": "2026-11-29T18:13:37.088Z"
+    },
+    "INSP-035": {
+      "deviceId": "DEV-2026-0037",
+      "inspectionId": "INSP-035",
+      "hardwareSpecs": {
+        "cpu": "MediaTek Helio P22T",
+        "ram": "4 GB RAM",
+        "storage": "128 GB eMMC",
+        "batterySpecs": "Health 89%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "OPERATIONAL",
+          "notes": "Used for traffic census; donated to rural science center"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Clean chassis, zero structural damage"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": true,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 11,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "ALL_TESTS_PASSED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Used for traffic census; donated to rural science center Evaluated by Brajesh Pai.",
+      "updatedAt": "2026-11-29T18:13:37.113Z"
+    },
+    "INSP-036": {
+      "deviceId": "DEV-2026-0038",
+      "inspectionId": "INSP-036",
+      "hardwareSpecs": {
+        "cpu": "MOSFET Bridge",
+        "ram": "Embedded",
+        "storage": "24V Tubular Lead-Acid",
+        "batterySpecs": "Health 10%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "Oxidation / port damage noted"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "DEFECTIVE",
+          "notes": "Failure isolated on bench"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DAMAGED",
+          "notes": "Electrolyte seepage & terminal sulfation; hazardous quarantine"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "DEGRADED",
+          "notes": "Casing warped / chemical residue present"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": true,
+        "batterySwollen": true,
+        "leakageDetected": true,
+        "radiationOrHeavyMetals": true
+      },
+      "diagnostics": {
+        "batteryWearPct": 90,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "HAZARD_CONTAINMENT_ALERT",
+          "CELL_RUPTURE"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Electrolyte seepage & terminal sulfation; hazardous quarantine Evaluated by Amogh H.",
+      "updatedAt": "2026-11-29T18:13:37.141Z"
+    },
+    "INSP-037": {
+      "deviceId": "DEV-2026-0039",
+      "inspectionId": "INSP-037",
+      "hardwareSpecs": {
+        "cpu": "Apple M1 Pro 10-Core",
+        "ram": "16 GB Unified",
+        "storage": "512 GB SSD",
+        "batterySpecs": "Health 92%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "OPERATIONAL",
+          "notes": "Zero faults; recommended for immediate REUSE reallocation"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Clean chassis, zero structural damage"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": true,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 8,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "ALL_TESTS_PASSED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Zero faults; recommended for immediate REUSE reallocation Evaluated by Priya Rao.",
+      "updatedAt": "2026-11-29T18:13:37.172Z"
+    },
+    "INSP-038": {
+      "deviceId": "DEV-2026-0040",
+      "inspectionId": "INSP-038",
+      "hardwareSpecs": {
+        "cpu": "Intel Core i7-10700",
+        "ram": "16 GB DDR4",
+        "storage": "512 GB NVMe",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "NVMe thermal throttle fixed with heatsink & fresh SSD"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Minor surface scuffs, intact frame"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 180
+      },
+      "technicianObservations": "NVMe thermal throttle fixed with heatsink & fresh SSD Evaluated by Kiran Kumar.",
+      "updatedAt": "2026-11-29T18:13:37.190Z"
+    },
+    "INSP-039": {
+      "deviceId": "DEV-2026-0041",
+      "inspectionId": "INSP-039",
+      "hardwareSpecs": {
+        "cpu": "24\" FHD IPS",
+        "ram": "N/A",
+        "storage": "HDMI / DP",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Minor surface scuffs, intact frame",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "OPERATIONAL",
+          "notes": "Crisp display; donated to community computer literacy center"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Minor surface scuffs, intact frame"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": true,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "ALL_TESTS_PASSED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Crisp display; donated to community computer literacy center Evaluated by Meera Nair.",
+      "updatedAt": "2026-11-29T18:13:37.214Z"
+    },
+    "INSP-040": {
+      "deviceId": "DEV-2026-0042",
+      "inspectionId": "INSP-040",
+      "hardwareSpecs": {
+        "cpu": "Broadcom StrataXGS",
+        "ram": "1 GB RAM",
+        "storage": "256 MB Flash",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "Oxidation / port damage noted"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "DEFECTIVE",
+          "notes": "Failure isolated on bench"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "ASIC port bank 3 dead; 86.8% repair ratio"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "DEGRADED",
+          "notes": "Severe wear, corrosion or cracked enclosure"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "ASIC port bank 3 dead; 86.8% repair ratio Evaluated by Sneha Kulkarni.",
+      "updatedAt": "2026-11-29T18:13:37.239Z"
+    },
+    "INSP-041": {
+      "deviceId": "DEV-2026-0044",
+      "inspectionId": "INSP-041",
+      "hardwareSpecs": {
+        "cpu": "Intel Core i7-1185G7",
+        "ram": "16 GB LPDDR4x",
+        "storage": "1 TB NVMe",
+        "batterySpecs": "Health 76%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Type-C charging IC replacement underway in Central Cell"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Minor surface scuffs, intact frame"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": true,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 24,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Type-C charging IC replacement underway in Central Cell Evaluated by Amogh H.",
+      "updatedAt": "2026-11-29T18:13:37.271Z"
+    },
+    "INSP-042": {
+      "deviceId": "DEV-2026-0045",
+      "inspectionId": "INSP-042",
+      "hardwareSpecs": {
+        "cpu": "Intel Core i9-10900",
+        "ram": "32 GB DDR4",
+        "storage": "1 TB NVMe + RTX2060",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "GPU fan bearing replaced; FurMark stable at 71C"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Clean chassis, zero structural damage"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 180
+      },
+      "technicianObservations": "GPU fan bearing replaced; FurMark stable at 71C Evaluated by Priya Rao.",
+      "updatedAt": "2026-11-29T18:13:37.301Z"
+    },
+    "INSP-043": {
+      "deviceId": "DEV-2026-0046",
+      "inspectionId": "INSP-043",
+      "hardwareSpecs": {
+        "cpu": "24\" 1920x1200 IPS",
+        "ram": "N/A",
+        "storage": "USB-C Hub",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Severe wear, corrosion or cracked enclosure",
+        "portIntegrity": "Oxidation / port damage noted"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "DEFECTIVE",
+          "notes": "Failure isolated on bench"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Vertical line gate driver failure; panel unrepairable"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "DEGRADED",
+          "notes": "Severe wear, corrosion or cracked enclosure"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": true,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Vertical line gate driver failure; panel unrepairable Evaluated by Kiran Kumar.",
+      "updatedAt": "2026-11-29T18:13:37.339Z"
+    },
+    "INSP-044": {
+      "deviceId": "DEV-2026-0047",
+      "inspectionId": "INSP-044",
+      "hardwareSpecs": {
+        "cpu": "Quad-Core MIPS",
+        "ram": "4 GB DRAM",
+        "storage": "2 GB Flash",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "Oxidation / port damage noted"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "StackWise backplane pin damage; 76% repair ratio"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "DEGRADED",
+          "notes": "Severe wear, corrosion or cracked enclosure"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "StackWise backplane pin damage; 76% repair ratio Evaluated by Meera Nair.",
+      "updatedAt": "2026-11-29T18:13:37.375Z"
+    },
+    "INSP-045": {
+      "deviceId": "DEV-2026-0048",
+      "inspectionId": "INSP-045",
+      "hardwareSpecs": {
+        "cpu": "Apple A14 Bionic",
+        "ram": "4 GB RAM",
+        "storage": "256 GB Flash",
+        "batterySpecs": "Health 95%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "OPERATIONAL",
+          "notes": "Pristine condition; recommended for immediate REUSE"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Clean chassis, zero structural damage"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": true,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 5,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "ALL_TESTS_PASSED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Pristine condition; recommended for immediate REUSE Evaluated by Sneha Kulkarni.",
+      "updatedAt": "2026-11-29T18:13:37.394Z"
+    },
+    "INSP-046": {
+      "deviceId": "DEV-2026-0049",
+      "inspectionId": "INSP-046",
+      "hardwareSpecs": {
+        "cpu": "Intel Core i5-1245U",
+        "ram": "16 GB DDR4",
+        "storage": "512 GB NVMe",
+        "batterySpecs": "Health 88%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Replaced backlit keyboard and CMOS cell"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Clean chassis, zero structural damage"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": true,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 12,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Replaced backlit keyboard and CMOS cell Evaluated by Brajesh Pai.",
+      "updatedAt": "2026-11-29T18:13:37.416Z"
+    },
+    "INSP-047": {
+      "deviceId": "DEV-2026-0050",
+      "inspectionId": "INSP-047",
+      "hardwareSpecs": {
+        "cpu": "Exynos 9611",
+        "ram": "4 GB RAM",
+        "storage": "64 GB UFS",
+        "batterySpecs": "Health 84%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "OPERATIONAL",
+          "notes": "Clean reset & S-Pen included; donated to rural clinic"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Minor surface scuffs, intact frame"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": true,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 16,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "ALL_TESTS_PASSED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Clean reset & S-Pen included; donated to rural clinic Evaluated by Amogh H.",
+      "updatedAt": "2026-11-29T18:13:37.456Z"
+    },
+    "INSP-048": {
+      "deviceId": "DEV-2026-0051",
+      "inspectionId": "INSP-048",
+      "hardwareSpecs": {
+        "cpu": "Dual Xeon E5-2650v4",
+        "ram": "64 GB DDR4",
+        "storage": "4x 600GB SAS",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "Oxidation / port damage noted"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "DEFECTIVE",
+          "notes": "Failure isolated on bench"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Beyond 1.6x expected lifespan; rare earth metal recovery"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "DEGRADED",
+          "notes": "Severe wear, corrosion or cracked enclosure"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 420
+      },
+      "technicianObservations": "Beyond 1.6x expected lifespan; rare earth metal recovery Evaluated by Priya Rao.",
+      "updatedAt": "2026-11-29T18:13:37.486Z"
+    },
+    "INSP-049": {
+      "deviceId": "DEV-2026-0052",
+      "inspectionId": "INSP-049",
+      "hardwareSpecs": {
+        "cpu": "400 MHz ARM",
+        "ram": "8 MB",
+        "storage": "N/A",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Scanner CIS lamp & pickup roller wear (50.5% ratio -> REFURBISH)"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Minor surface scuffs, intact frame"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Scanner CIS lamp & pickup roller wear (50.5% ratio -> REFURBISH) Evaluated by Kiran Kumar.",
+      "updatedAt": "2026-11-29T18:13:37.537Z"
+    },
+    "INSP-050": {
+      "deviceId": "DEV-2026-0054",
+      "inspectionId": "INSP-050",
+      "hardwareSpecs": {
+        "cpu": "AVR Controller",
+        "ram": "Embedded",
+        "storage": "24V 18Ah SLA",
+        "batterySpecs": "Health 22%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "Oxidation / port damage noted"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Relay chatter & battery bank end-of-life (75% repair ratio)"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "DEGRADED",
+          "notes": "Severe wear, corrosion or cracked enclosure"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": true,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 78,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Relay chatter & battery bank end-of-life (75% repair ratio) Evaluated by Sneha Kulkarni.",
+      "updatedAt": "2026-11-29T18:13:37.578Z"
+    },
+    "INSP-051": {
+      "deviceId": "DEV-2026-0055",
+      "inspectionId": "INSP-051",
+      "hardwareSpecs": {
+        "cpu": "Intel Core i7-11700",
+        "ram": "32 GB DDR4",
+        "storage": "1 TB NVMe",
+        "batterySpecs": "AC Powered / Internal CMOS",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "All I/O ports operational"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails nominal"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Faulty 500W PSU replaced; undergoing 24h burn-in"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "OPERATIONAL",
+          "notes": "Minor surface scuffs, intact frame"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 0,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 180
+      },
+      "technicianObservations": "Faulty 500W PSU replaced; undergoing 24h burn-in Evaluated by Brajesh Pai.",
+      "updatedAt": "2026-11-29T18:13:37.615Z"
+    },
+    "INSP-052": {
+      "deviceId": "DEV-2026-0058",
+      "inspectionId": "INSP-052",
+      "hardwareSpecs": {
+        "cpu": "Intel Xeon W-11855M",
+        "ram": "32 GB DDR4",
+        "storage": "1 TB NVMe + RTX A3000",
+        "batterySpecs": "Health 45%",
+        "screenCondition": "Tested / Verified",
+        "portIntegrity": "Oxidation / port damage noted"
+      },
+      "componentChecklist": [
+        {
+          "component": "System Logic / Motherboard",
+          "status": "DEFECTIVE",
+          "notes": "Failure isolated on bench"
+        },
+        {
+          "component": "Power / Thermal Subsystem",
+          "status": "DEGRADED",
+          "notes": "Spill corrosion across motherboard & GPU VRMs (81.9% ratio)"
+        },
+        {
+          "component": "Enclosure & Connectors",
+          "status": "DEGRADED",
+          "notes": "Severe wear, corrosion or cracked enclosure"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": true,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 55,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "DIAG_SERVICE_REQUIRED"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Spill corrosion across motherboard & GPU VRMs (81.9% ratio) Evaluated by Kiran Kumar.",
+      "updatedAt": "2026-11-29T18:13:37.669Z"
     }
   },
   "repair_docs": {
@@ -138,174 +2457,732 @@
       "diagnosticSteps": [
         {
           "stepNumber": 1,
-          "action": "Bench thermal scan under FurMark stress",
-          "observation": "CPU peaked at 99C within 4 minutes",
+          "action": "Initial diagnostic power & thermal sweep",
+          "observation": "Keyboard key travel sticking, thermal throttling under load",
           "passed": false
         },
         {
           "stepNumber": 2,
-          "action": "Disassembly and heat pipe examination",
-          "observation": "Dry Arctic Silver residue, dust clogging exhaust fins",
-          "passed": true
-        },
-        {
-          "stepNumber": 3,
-          "action": "Replacement of OEM fan module",
-          "observation": "RPM speed sensor responsive at 2200-5400 RPM",
+          "action": "OEM component replacement & ESD reassembly",
+          "observation": "Component seated & calibrated",
           "passed": true
         }
       ],
       "partsReplacedDetails": [
         {
-          "partName": "Dell 5420 Fan & Copper Heatsink",
-          "partNumber": "09H8N3",
-          "supplier": "Dell India Spares",
-          "unitCost": 4500,
+          "partName": "Dell OEM Service Module",
+          "partNumber": "FRU-0-9831",
+          "supplier": "Authorized Campus Spares",
+          "unitCost": 4800,
           "warrantyPeriodMonths": 12
-        },
-        {
-          "partName": "Thermal Interface Material (Noctua NT-H2)",
-          "partNumber": "NT-H2-3.5g",
-          "supplier": "Authorized Distributor",
-          "unitCost": 300,
-          "warrantyPeriodMonths": 0
         }
       ],
       "qualityAssuranceChecklist": [
         {
-          "testItem": "BIOS Hardware Diagnostics",
+          "testItem": "BIOS / Firmware Diagnostics",
           "passed": true,
           "testedBy": "Brajesh Pai"
         },
         {
-          "testItem": "Thermal limit under 80C under 100% load",
+          "testItem": "Thermal Load < 78C",
+          "passed": false,
+          "testedBy": "Brajesh Pai"
+        }
+      ],
+      "benchTestDurationMinutes": 60,
+      "postRepairThermalsCelsius": 74,
+      "notes": "Repair in progress.",
+      "updatedAt": "2026-11-29T18:13:36.533Z"
+    },
+    "REP-002": {
+      "deviceId": "DEV-2026-0002",
+      "repairId": "REP-002",
+      "technicianId": "TECH-002",
+      "diagnosticSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Initial diagnostic power & thermal sweep",
+          "observation": "Power supply coil whine resolved via OEM PSU replacement",
+          "passed": false
+        },
+        {
+          "stepNumber": 2,
+          "action": "OEM component replacement & ESD reassembly",
+          "observation": "Component seated & calibrated",
+          "passed": true
+        }
+      ],
+      "partsReplacedDetails": [
+        {
+          "partName": "HP OEM Service Module",
+          "partNumber": "FRU-0-4720",
+          "supplier": "Authorized Campus Spares",
+          "unitCost": 2200,
+          "warrantyPeriodMonths": 12
+        }
+      ],
+      "qualityAssuranceChecklist": [
+        {
+          "testItem": "BIOS / Firmware Diagnostics",
+          "passed": true,
+          "testedBy": "Amogh H"
+        },
+        {
+          "testItem": "Thermal Load < 78C",
+          "passed": true,
+          "testedBy": "Amogh H"
+        }
+      ],
+      "benchTestDurationMinutes": 180,
+      "postRepairThermalsCelsius": 66,
+      "notes": "Restored to full institutional service.",
+      "updatedAt": "2026-11-29T18:13:36.545Z"
+    },
+    "REP-003": {
+      "deviceId": "DEV-2026-0012",
+      "repairId": "REP-003",
+      "technicianId": "TECH-006",
+      "diagnosticSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Initial diagnostic power & thermal sweep",
+          "observation": "DC power jack and hinge assembly restored",
+          "passed": false
+        },
+        {
+          "stepNumber": 2,
+          "action": "OEM component replacement & ESD reassembly",
+          "observation": "Component seated & calibrated",
+          "passed": true
+        }
+      ],
+      "partsReplacedDetails": [
+        {
+          "partName": "HP OEM Service Module",
+          "partNumber": "FRU-7-1103",
+          "supplier": "Authorized Campus Spares",
+          "unitCost": 3800,
+          "warrantyPeriodMonths": 12
+        }
+      ],
+      "qualityAssuranceChecklist": [
+        {
+          "testItem": "BIOS / Firmware Diagnostics",
+          "passed": true,
+          "testedBy": "Sneha Kulkarni"
+        },
+        {
+          "testItem": "Thermal Load < 78C",
+          "passed": true,
+          "testedBy": "Sneha Kulkarni"
+        }
+      ],
+      "benchTestDurationMinutes": 180,
+      "postRepairThermalsCelsius": 66,
+      "notes": "Restored to full institutional service.",
+      "updatedAt": "2026-11-29T18:13:36.659Z"
+    },
+    "REP-004": {
+      "deviceId": "DEV-2026-0014",
+      "repairId": "REP-004",
+      "technicianId": "TECH-002",
+      "diagnosticSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Initial diagnostic power & thermal sweep",
+          "observation": "Replaced USB-C Thunderbolt controller & thermal pad",
+          "passed": false
+        },
+        {
+          "stepNumber": 2,
+          "action": "OEM component replacement & ESD reassembly",
+          "observation": "Component seated & calibrated",
+          "passed": true
+        }
+      ],
+      "partsReplacedDetails": [
+        {
+          "partName": "Dell OEM Service Module",
+          "partNumber": "FRU-0-1201",
+          "supplier": "Authorized Campus Spares",
+          "unitCost": 5200,
+          "warrantyPeriodMonths": 12
+        }
+      ],
+      "qualityAssuranceChecklist": [
+        {
+          "testItem": "BIOS / Firmware Diagnostics",
+          "passed": true,
+          "testedBy": "Amogh H"
+        },
+        {
+          "testItem": "Thermal Load < 78C",
+          "passed": true,
+          "testedBy": "Amogh H"
+        }
+      ],
+      "benchTestDurationMinutes": 180,
+      "postRepairThermalsCelsius": 66,
+      "notes": "Restored to full institutional service.",
+      "updatedAt": "2026-11-29T18:13:36.693Z"
+    },
+    "REP-005": {
+      "deviceId": "DEV-2026-0019",
+      "repairId": "REP-005",
+      "technicianId": "TECH-001",
+      "diagnosticSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Initial diagnostic power & thermal sweep",
+          "observation": "Replaced redundant 1100W Platinum PSU and two SAS drives",
+          "passed": false
+        },
+        {
+          "stepNumber": 2,
+          "action": "OEM component replacement & ESD reassembly",
+          "observation": "Component seated & calibrated",
+          "passed": true
+        }
+      ],
+      "partsReplacedDetails": [
+        {
+          "partName": "Lenovo OEM Service Module",
+          "partNumber": "FRU-0-1301",
+          "supplier": "Authorized Campus Spares",
+          "unitCost": 18000,
+          "warrantyPeriodMonths": 12
+        }
+      ],
+      "qualityAssuranceChecklist": [
+        {
+          "testItem": "BIOS / Firmware Diagnostics",
           "passed": true,
           "testedBy": "Brajesh Pai"
         },
         {
-          "testItem": "Chassis ground continuity test",
+          "testItem": "Thermal Load < 78C",
           "passed": true,
           "testedBy": "Brajesh Pai"
         }
       ],
-      "benchTestDurationMinutes": 120,
-      "postRepairThermalsCelsius": 68,
-      "notes": "Unit performance fully restored to factory specifications.",
-      "updatedAt": "2026-11-29T07:23:09.392Z"
+      "benchTestDurationMinutes": 180,
+      "postRepairThermalsCelsius": 66,
+      "notes": "Restored to full institutional service.",
+      "updatedAt": "2026-11-29T18:13:36.769Z"
     },
-    "REP-344725": {
-      "deviceId": "DEV-2026-6572",
-      "repairId": "REP-344725",
-      "technicianId": "TECH-001",
-      "diagnosticSteps": [],
-      "partsReplacedDetails": [],
-      "qualityAssuranceChecklist": [],
+    "REP-006": {
+      "deviceId": "DEV-2026-0023",
+      "repairId": "REP-006",
+      "technicianId": "TECH-005",
+      "diagnosticSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Initial diagnostic power & thermal sweep",
+          "observation": "NVMe boot drive failing SMART threshold; SSD swap active",
+          "passed": false
+        },
+        {
+          "stepNumber": 2,
+          "action": "OEM component replacement & ESD reassembly",
+          "observation": "Component seated & calibrated",
+          "passed": true
+        }
+      ],
+      "partsReplacedDetails": [
+        {
+          "partName": "Acer OEM Service Module",
+          "partNumber": "FRU-4-1305",
+          "supplier": "Authorized Campus Spares",
+          "unitCost": 4200,
+          "warrantyPeriodMonths": 12
+        }
+      ],
+      "qualityAssuranceChecklist": [
+        {
+          "testItem": "BIOS / Firmware Diagnostics",
+          "passed": true,
+          "testedBy": "Meera Nair"
+        },
+        {
+          "testItem": "Thermal Load < 78C",
+          "passed": false,
+          "testedBy": "Meera Nair"
+        }
+      ],
       "benchTestDurationMinutes": 60,
-      "postRepairThermalsCelsius": 65,
-      "notes": "All 84 keys verified working. Bench test passed 100%.",
-      "updatedAt": "2026-11-29T07:29:04.742Z"
+      "postRepairThermalsCelsius": 74,
+      "notes": "Repair in progress.",
+      "updatedAt": "2026-11-29T18:13:36.827Z"
+    },
+    "REP-007": {
+      "deviceId": "DEV-2026-0024",
+      "repairId": "REP-007",
+      "technicianId": "TECH-006",
+      "diagnosticSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Initial diagnostic power & thermal sweep",
+          "observation": "Display eDP ribbon cable replaced; zero flicker",
+          "passed": false
+        },
+        {
+          "stepNumber": 2,
+          "action": "OEM component replacement & ESD reassembly",
+          "observation": "Component seated & calibrated",
+          "passed": true
+        }
+      ],
+      "partsReplacedDetails": [
+        {
+          "partName": "HP OEM Service Module",
+          "partNumber": "FRU-8-1401",
+          "supplier": "Authorized Campus Spares",
+          "unitCost": 4500,
+          "warrantyPeriodMonths": 12
+        }
+      ],
+      "qualityAssuranceChecklist": [
+        {
+          "testItem": "BIOS / Firmware Diagnostics",
+          "passed": true,
+          "testedBy": "Sneha Kulkarni"
+        },
+        {
+          "testItem": "Thermal Load < 78C",
+          "passed": true,
+          "testedBy": "Sneha Kulkarni"
+        }
+      ],
+      "benchTestDurationMinutes": 180,
+      "postRepairThermalsCelsius": 66,
+      "notes": "Restored to full institutional service.",
+      "updatedAt": "2026-11-29T18:13:36.842Z"
+    },
+    "REP-008": {
+      "deviceId": "DEV-2026-0030",
+      "repairId": "REP-008",
+      "technicianId": "TECH-006",
+      "diagnosticSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Initial diagnostic power & thermal sweep",
+          "observation": "OEM battery replacement and trackpad swap in progress",
+          "passed": false
+        },
+        {
+          "stepNumber": 2,
+          "action": "OEM component replacement & ESD reassembly",
+          "observation": "Component seated & calibrated",
+          "passed": true
+        }
+      ],
+      "partsReplacedDetails": [
+        {
+          "partName": "Dell OEM Service Module",
+          "partNumber": "FRU-0-1502",
+          "supplier": "Authorized Campus Spares",
+          "unitCost": 5800,
+          "warrantyPeriodMonths": 12
+        }
+      ],
+      "qualityAssuranceChecklist": [
+        {
+          "testItem": "BIOS / Firmware Diagnostics",
+          "passed": true,
+          "testedBy": "Sneha Kulkarni"
+        },
+        {
+          "testItem": "Thermal Load < 78C",
+          "passed": false,
+          "testedBy": "Sneha Kulkarni"
+        }
+      ],
+      "benchTestDurationMinutes": 60,
+      "postRepairThermalsCelsius": 74,
+      "notes": "Repair in progress.",
+      "updatedAt": "2026-11-29T18:13:36.931Z"
+    },
+    "REP-009": {
+      "deviceId": "DEV-2026-0031",
+      "repairId": "REP-009",
+      "technicianId": "TECH-001",
+      "diagnosticSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Initial diagnostic power & thermal sweep",
+          "observation": "Smart Array controller cache battery and fans replaced",
+          "passed": false
+        },
+        {
+          "stepNumber": 2,
+          "action": "OEM component replacement & ESD reassembly",
+          "observation": "Component seated & calibrated",
+          "passed": true
+        }
+      ],
+      "partsReplacedDetails": [
+        {
+          "partName": "HP OEM Service Module",
+          "partNumber": "FRU-0-1503",
+          "supplier": "Authorized Campus Spares",
+          "unitCost": 19500,
+          "warrantyPeriodMonths": 12
+        }
+      ],
+      "qualityAssuranceChecklist": [
+        {
+          "testItem": "BIOS / Firmware Diagnostics",
+          "passed": true,
+          "testedBy": "Brajesh Pai"
+        },
+        {
+          "testItem": "Thermal Load < 78C",
+          "passed": true,
+          "testedBy": "Brajesh Pai"
+        }
+      ],
+      "benchTestDurationMinutes": 180,
+      "postRepairThermalsCelsius": 66,
+      "notes": "Restored to full institutional service.",
+      "updatedAt": "2026-11-29T18:13:36.954Z"
+    },
+    "REP-010": {
+      "deviceId": "DEV-2026-0034",
+      "repairId": "REP-010",
+      "technicianId": "TECH-004",
+      "diagnosticSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Initial diagnostic power & thermal sweep",
+          "observation": "Speaker & hinge bracket replaced; tested 100% pass",
+          "passed": false
+        },
+        {
+          "stepNumber": 2,
+          "action": "OEM component replacement & ESD reassembly",
+          "observation": "Component seated & calibrated",
+          "passed": true
+        }
+      ],
+      "partsReplacedDetails": [
+        {
+          "partName": "ASUS OEM Service Module",
+          "partNumber": "FRU-T-1601",
+          "supplier": "Authorized Campus Spares",
+          "unitCost": 6200,
+          "warrantyPeriodMonths": 12
+        }
+      ],
+      "qualityAssuranceChecklist": [
+        {
+          "testItem": "BIOS / Firmware Diagnostics",
+          "passed": true,
+          "testedBy": "Kiran Kumar"
+        },
+        {
+          "testItem": "Thermal Load < 78C",
+          "passed": true,
+          "testedBy": "Kiran Kumar"
+        }
+      ],
+      "benchTestDurationMinutes": 180,
+      "postRepairThermalsCelsius": 66,
+      "notes": "Restored to full institutional service.",
+      "updatedAt": "2026-11-29T18:13:37.040Z"
+    },
+    "REP-011": {
+      "deviceId": "DEV-2026-0036",
+      "repairId": "REP-011",
+      "technicianId": "TECH-006",
+      "diagnosticSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Initial diagnostic power & thermal sweep",
+          "observation": "ADF scanner motor jammed; replacement gear ordered",
+          "passed": false
+        },
+        {
+          "stepNumber": 2,
+          "action": "OEM component replacement & ESD reassembly",
+          "observation": "Component seated & calibrated",
+          "passed": true
+        }
+      ],
+      "partsReplacedDetails": [
+        {
+          "partName": "HP OEM Service Module",
+          "partNumber": "FRU-W-1603",
+          "supplier": "Authorized Campus Spares",
+          "unitCost": 3900,
+          "warrantyPeriodMonths": 12
+        }
+      ],
+      "qualityAssuranceChecklist": [
+        {
+          "testItem": "BIOS / Firmware Diagnostics",
+          "passed": true,
+          "testedBy": "Sneha Kulkarni"
+        },
+        {
+          "testItem": "Thermal Load < 78C",
+          "passed": false,
+          "testedBy": "Sneha Kulkarni"
+        }
+      ],
+      "benchTestDurationMinutes": 60,
+      "postRepairThermalsCelsius": 74,
+      "notes": "Repair in progress.",
+      "updatedAt": "2026-11-29T18:13:37.100Z"
+    },
+    "REP-012": {
+      "deviceId": "DEV-2026-0040",
+      "repairId": "REP-012",
+      "technicianId": "TECH-004",
+      "diagnosticSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Initial diagnostic power & thermal sweep",
+          "observation": "NVMe thermal throttle fixed with heatsink & fresh SSD",
+          "passed": false
+        },
+        {
+          "stepNumber": 2,
+          "action": "OEM component replacement & ESD reassembly",
+          "observation": "Component seated & calibrated",
+          "passed": true
+        }
+      ],
+      "partsReplacedDetails": [
+        {
+          "partName": "HP OEM Service Module",
+          "partNumber": "FRU-6-1702",
+          "supplier": "Authorized Campus Spares",
+          "unitCost": 3400,
+          "warrantyPeriodMonths": 12
+        }
+      ],
+      "qualityAssuranceChecklist": [
+        {
+          "testItem": "BIOS / Firmware Diagnostics",
+          "passed": true,
+          "testedBy": "Kiran Kumar"
+        },
+        {
+          "testItem": "Thermal Load < 78C",
+          "passed": true,
+          "testedBy": "Kiran Kumar"
+        }
+      ],
+      "benchTestDurationMinutes": 180,
+      "postRepairThermalsCelsius": 66,
+      "notes": "Restored to full institutional service.",
+      "updatedAt": "2026-11-29T18:13:37.199Z"
+    },
+    "REP-013": {
+      "deviceId": "DEV-2026-0044",
+      "repairId": "REP-013",
+      "technicianId": "TECH-002",
+      "diagnosticSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Initial diagnostic power & thermal sweep",
+          "observation": "Type-C charging IC replacement underway in Central Cell",
+          "passed": false
+        },
+        {
+          "stepNumber": 2,
+          "action": "OEM component replacement & ESD reassembly",
+          "observation": "Component seated & calibrated",
+          "passed": true
+        }
+      ],
+      "partsReplacedDetails": [
+        {
+          "partName": "Lenovo OEM Service Module",
+          "partNumber": "FRU-9-1801",
+          "supplier": "Authorized Campus Spares",
+          "unitCost": 7500,
+          "warrantyPeriodMonths": 12
+        }
+      ],
+      "qualityAssuranceChecklist": [
+        {
+          "testItem": "BIOS / Firmware Diagnostics",
+          "passed": true,
+          "testedBy": "Amogh H"
+        },
+        {
+          "testItem": "Thermal Load < 78C",
+          "passed": false,
+          "testedBy": "Amogh H"
+        }
+      ],
+      "benchTestDurationMinutes": 60,
+      "postRepairThermalsCelsius": 74,
+      "notes": "Repair in progress.",
+      "updatedAt": "2026-11-29T18:13:37.285Z"
+    },
+    "REP-014": {
+      "deviceId": "DEV-2026-0045",
+      "repairId": "REP-014",
+      "technicianId": "TECH-003",
+      "diagnosticSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Initial diagnostic power & thermal sweep",
+          "observation": "GPU fan bearing replaced; FurMark stable at 71C",
+          "passed": false
+        },
+        {
+          "stepNumber": 2,
+          "action": "OEM component replacement & ESD reassembly",
+          "observation": "Component seated & calibrated",
+          "passed": true
+        }
+      ],
+      "partsReplacedDetails": [
+        {
+          "partName": "Dell OEM Service Module",
+          "partNumber": "FRU-0-1802",
+          "supplier": "Authorized Campus Spares",
+          "unitCost": 5500,
+          "warrantyPeriodMonths": 12
+        }
+      ],
+      "qualityAssuranceChecklist": [
+        {
+          "testItem": "BIOS / Firmware Diagnostics",
+          "passed": true,
+          "testedBy": "Priya Rao"
+        },
+        {
+          "testItem": "Thermal Load < 78C",
+          "passed": true,
+          "testedBy": "Priya Rao"
+        }
+      ],
+      "benchTestDurationMinutes": 180,
+      "postRepairThermalsCelsius": 66,
+      "notes": "Restored to full institutional service.",
+      "updatedAt": "2026-11-29T18:13:37.316Z"
+    },
+    "REP-015": {
+      "deviceId": "DEV-2026-0049",
+      "repairId": "REP-015",
+      "technicianId": "TECH-001",
+      "diagnosticSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Initial diagnostic power & thermal sweep",
+          "observation": "Replaced backlit keyboard and CMOS cell",
+          "passed": false
+        },
+        {
+          "stepNumber": 2,
+          "action": "OEM component replacement & ESD reassembly",
+          "observation": "Component seated & calibrated",
+          "passed": true
+        }
+      ],
+      "partsReplacedDetails": [
+        {
+          "partName": "Dell OEM Service Module",
+          "partNumber": "FRU-0-1901",
+          "supplier": "Authorized Campus Spares",
+          "unitCost": 4100,
+          "warrantyPeriodMonths": 12
+        }
+      ],
+      "qualityAssuranceChecklist": [
+        {
+          "testItem": "BIOS / Firmware Diagnostics",
+          "passed": true,
+          "testedBy": "Brajesh Pai"
+        },
+        {
+          "testItem": "Thermal Load < 78C",
+          "passed": true,
+          "testedBy": "Brajesh Pai"
+        }
+      ],
+      "benchTestDurationMinutes": 180,
+      "postRepairThermalsCelsius": 66,
+      "notes": "Restored to full institutional service.",
+      "updatedAt": "2026-11-29T18:13:37.433Z"
+    },
+    "REP-016": {
+      "deviceId": "DEV-2026-0055",
+      "repairId": "REP-016",
+      "technicianId": "TECH-001",
+      "diagnosticSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Initial diagnostic power & thermal sweep",
+          "observation": "Faulty 500W PSU replaced; undergoing 24h burn-in",
+          "passed": false
+        },
+        {
+          "stepNumber": 2,
+          "action": "OEM component replacement & ESD reassembly",
+          "observation": "Component seated & calibrated",
+          "passed": true
+        }
+      ],
+      "partsReplacedDetails": [
+        {
+          "partName": "Dell OEM Service Module",
+          "partNumber": "FRU-0-2002",
+          "supplier": "Authorized Campus Spares",
+          "unitCost": 5900,
+          "warrantyPeriodMonths": 12
+        }
+      ],
+      "qualityAssuranceChecklist": [
+        {
+          "testItem": "BIOS / Firmware Diagnostics",
+          "passed": true,
+          "testedBy": "Brajesh Pai"
+        },
+        {
+          "testItem": "Thermal Load < 78C",
+          "passed": false,
+          "testedBy": "Brajesh Pai"
+        }
+      ],
+      "benchTestDurationMinutes": 60,
+      "postRepairThermalsCelsius": 74,
+      "notes": "Repair in progress.",
+      "updatedAt": "2026-11-29T18:13:37.633Z"
     }
   },
   "audit_docs": [
     {
-      "eventId": "EVT-1795937344658-603",
-      "deviceId": "DEV-2026-6572",
-      "eventType": "DEVICE_REGISTRATION",
+      "eventId": "EVT-0017",
+      "deviceId": "DEV-2026-0004",
+      "eventType": "DISPOSAL_CERTIFIED",
       "actor": {
         "userId": "USR-001",
         "username": "admin",
         "role": "ADMIN",
         "ipAddress": "127.0.0.1"
       },
-      "action": "Status change: REGISTERED -> REGISTERED",
+      "action": "Status change: READY_FOR_DISPOSAL -> SPECIAL_DISPOSAL",
       "stateTransition": {
-        "fromStatus": "REGISTERED",
-        "toStatus": "REGISTERED"
+        "fromStatus": "READY_FOR_DISPOSAL",
+        "toStatus": "SPECIAL_DISPOSAL"
       },
       "payloadSnapshot": {
-        "details": "New device registered: Lenovo ThinkPad T14 Gen 3 (S/N: TEST-DEV-SN-4621) for department DEPT-CSE",
-        "metadataHash": "31ac687673142b4b7a5cb6480eafa29cf188785b6f65c4d398cc6f3daade176b"
+        "certificateNumber": "CERT-202610-0004-POLY",
+        "txHash": "0x921c3c1ad622bbe304dc66d0079be37f34acbba4c5d334907705bf1ee0e8c9e8"
       },
-      "cryptographicHash": "31ac687673142b4b7a5cb6480eafa29cf188785b6f65c4d398cc6f3daade176b",
-      "blockchainSyncStatus": "NOT_REQUIRED",
-      "_id": "audit_1795937344674_85buey",
-      "timestamp": "2026-11-29T07:29:04.674Z"
+      "cryptographicHash": "0x17efe10d7cec5b031a3f5cc51e067ef64df1ef66b6a8c466defbdd02ec3a5f6f",
+      "blockchainSyncStatus": "ANCHORED",
+      "_id": "audit_1795976016579_i6sxsx",
+      "timestamp": "2026-11-29T18:13:36.579Z"
     },
     {
-      "eventId": "EVT-1795937344718-552",
-      "deviceId": "DEV-2026-6572",
-      "eventType": "INSPECTION_COMPLETED",
-      "actor": {
-        "userId": "USR-001",
-        "username": "admin",
-        "role": "ADMIN",
-        "ipAddress": "127.0.0.1"
-      },
-      "action": "Status change: REGISTERED -> INSPECTED",
-      "stateTransition": {
-        "fromStatus": "REGISTERED",
-        "toStatus": "INSPECTED"
-      },
-      "payloadSnapshot": {
-        "details": "Inspection completed: FAIR condition. Engine recommended: REPAIR",
-        "metadataHash": "916a3d0863870bff4f1ddeae50bb55c3afd8db6685b7d74751ff27ce88f89c06"
-      },
-      "cryptographicHash": "916a3d0863870bff4f1ddeae50bb55c3afd8db6685b7d74751ff27ce88f89c06",
-      "blockchainSyncStatus": "NOT_REQUIRED",
-      "_id": "audit_1795937344719_zja90u",
-      "timestamp": "2026-11-29T07:29:04.719Z"
-    },
-    {
-      "eventId": "EVT-1795937344727-910",
-      "deviceId": "DEV-2026-6572",
-      "eventType": "REPAIR_INITIATED",
-      "actor": {
-        "userId": "USR-001",
-        "username": "admin",
-        "role": "ADMIN",
-        "ipAddress": "127.0.0.1"
-      },
-      "action": "Status change: INSPECTED -> UNDER_REPAIR",
-      "stateTransition": {
-        "fromStatus": "INSPECTED",
-        "toStatus": "UNDER_REPAIR"
-      },
-      "payloadSnapshot": {
-        "details": "Repair job REP-344725 created. Assigned to TECH-001. Problem: Keyboard spacebar replacement and contact cleaning",
-        "metadataHash": "7d5e4164a4c703fe1a5ed02504af28ead0819192b44a8e0ee3bd0c75e09e5388"
-      },
-      "cryptographicHash": "7d5e4164a4c703fe1a5ed02504af28ead0819192b44a8e0ee3bd0c75e09e5388",
-      "blockchainSyncStatus": "NOT_REQUIRED",
-      "_id": "audit_1795937344728_w4ko6p",
-      "timestamp": "2026-11-29T07:29:04.728Z"
-    },
-    {
-      "eventId": "EVT-1795937344744-901",
-      "deviceId": "DEV-2026-6572",
-      "eventType": "REPAIR_COMPLETED",
-      "actor": {
-        "userId": "USR-001",
-        "username": "admin",
-        "role": "ADMIN",
-        "ipAddress": "127.0.0.1"
-      },
-      "action": "Status change: UNDER_REPAIR -> REPAIRED",
-      "stateTransition": {
-        "fromStatus": "UNDER_REPAIR",
-        "toStatus": "REPAIRED"
-      },
-      "payloadSnapshot": {
-        "details": "Repair REP-344725 completed. Post-condition: EXCELLENT. Parts replaced: Lenovo OEM Backlit Keyboard Module (FRU 5M11D31102)",
-        "metadataHash": "5bddf0e485fc586e917a8987752df08b5c76e1b8474955b912338ce8dc48e84f"
-      },
-      "cryptographicHash": "5bddf0e485fc586e917a8987752df08b5c76e1b8474955b912338ce8dc48e84f",
-      "blockchainSyncStatus": "NOT_REQUIRED",
-      "_id": "audit_1795937344745_xv3gry",
-      "timestamp": "2026-11-29T07:29:04.745Z"
-    },
-    {
-      "eventId": "EVT-1795937344773-631",
-      "deviceId": "DEV-2026-0003",
+      "eventId": "EVT-0025",
+      "deviceId": "DEV-2026-0006",
       "eventType": "DISPOSAL_CERTIFIED",
       "actor": {
         "userId": "USR-001",
@@ -319,13 +3196,277 @@
         "toStatus": "RECYCLED"
       },
       "payloadSnapshot": {
-        "details": "Disposal executed via CleanEwaste Management Ltd (E-Waste Smelting & Rare Earth Metal Recovery). Certificate CERT-2026-2026-0003-6340 anchored on Polygon testnet. Tx: 0x24c691977332d5ae9a7f8536da72d64d2a7d5dcf1a8ffc89cfab0b2e298c4acb",
-        "metadataHash": "292b73a8f2aa6343f83b713fe7acc4afdeb06c51a76dc61dd37ba699e05e6fab"
+        "certificateNumber": "CERT-2026-0006-POLY",
+        "txHash": "0xb9134760ddf46eb9a3a736fa93f0bd47dcacbc456314d0611d9ec31a37befddb"
       },
-      "cryptographicHash": "292b73a8f2aa6343f83b713fe7acc4afdeb06c51a76dc61dd37ba699e05e6fab",
+      "cryptographicHash": "0x03d78d29b07216fb4da1b72fecbfa2b397db68e1ac66ed183fcb9d6e26c9ce66",
       "blockchainSyncStatus": "ANCHORED",
-      "_id": "audit_1795937344774_ztaugl",
-      "timestamp": "2026-11-29T07:29:04.774Z"
+      "_id": "audit_1795976016603_wzrh72",
+      "timestamp": "2026-11-29T18:13:36.603Z"
+    },
+    {
+      "eventId": "EVT-0035",
+      "deviceId": "DEV-2026-0010",
+      "eventType": "DISPOSAL_CERTIFIED",
+      "actor": {
+        "userId": "USR-001",
+        "username": "admin",
+        "role": "ADMIN",
+        "ipAddress": "127.0.0.1"
+      },
+      "action": "Status change: READY_FOR_DISPOSAL -> RECYCLED",
+      "stateTransition": {
+        "fromStatus": "READY_FOR_DISPOSAL",
+        "toStatus": "RECYCLED"
+      },
+      "payloadSnapshot": {
+        "certificateNumber": "CERT-202512-0010-POLY",
+        "txHash": "0x9c55a5761737c73bb9e97db1da46985945c26dab88ef4f6dd6868063a83d37a3"
+      },
+      "cryptographicHash": "0xe29262780d534f2ba6a685c236a893223d88886dd88f98b755842da3117caa23",
+      "blockchainSyncStatus": "ANCHORED",
+      "_id": "audit_1795976016634_6z2gzu",
+      "timestamp": "2026-11-29T18:13:36.634Z"
+    },
+    {
+      "eventId": "EVT-0048",
+      "deviceId": "DEV-2026-0013",
+      "eventType": "DISPOSAL_CERTIFIED",
+      "actor": {
+        "userId": "USR-001",
+        "username": "admin",
+        "role": "ADMIN",
+        "ipAddress": "127.0.0.1"
+      },
+      "action": "Status change: READY_FOR_DISPOSAL -> RECYCLED",
+      "stateTransition": {
+        "fromStatus": "READY_FOR_DISPOSAL",
+        "toStatus": "RECYCLED"
+      },
+      "payloadSnapshot": {
+        "certificateNumber": "CERT-202512-0013-POLY",
+        "txHash": "0xee4405893ecff2d53362358832c32d550a1e066b2b59afb558228a0bd0f103c8"
+      },
+      "cryptographicHash": "0x30dabf0e382f725426176ed6fd55393b29541a3b172a6e6e9f04bd5add410730",
+      "blockchainSyncStatus": "ANCHORED",
+      "_id": "audit_1795976016679_etdvao",
+      "timestamp": "2026-11-29T18:13:36.679Z"
+    },
+    {
+      "eventId": "EVT-0057",
+      "deviceId": "DEV-2026-0015",
+      "eventType": "DISPOSAL_CERTIFIED",
+      "actor": {
+        "userId": "USR-001",
+        "username": "admin",
+        "role": "ADMIN",
+        "ipAddress": "127.0.0.1"
+      },
+      "action": "Status change: READY_FOR_DISPOSAL -> RECYCLED",
+      "stateTransition": {
+        "fromStatus": "READY_FOR_DISPOSAL",
+        "toStatus": "RECYCLED"
+      },
+      "payloadSnapshot": {
+        "certificateNumber": "CERT-202601-0015-POLY",
+        "txHash": "0xdc80809b584ba64ac56f05a4a0819412535d8966f5c55d245a93d82865c138a1"
+      },
+      "cryptographicHash": "0xd55eefd1c75cf1fb9f5c83cdbf71e4b3d45b70ddcbe51d3e0c47199806a4a019",
+      "blockchainSyncStatus": "ANCHORED",
+      "_id": "audit_1795976016715_stdum5",
+      "timestamp": "2026-11-29T18:13:36.715Z"
+    },
+    {
+      "eventId": "EVT-0068",
+      "deviceId": "DEV-2026-0018",
+      "eventType": "DISPOSAL_CERTIFIED",
+      "actor": {
+        "userId": "USR-001",
+        "username": "admin",
+        "role": "ADMIN",
+        "ipAddress": "127.0.0.1"
+      },
+      "action": "Status change: READY_FOR_DISPOSAL -> SPECIAL_DISPOSAL",
+      "stateTransition": {
+        "fromStatus": "READY_FOR_DISPOSAL",
+        "toStatus": "SPECIAL_DISPOSAL"
+      },
+      "payloadSnapshot": {
+        "certificateNumber": "CERT-202601-0018-POLY",
+        "txHash": "0x8eceb33d927efc9764132ae22edf9e99d86b20ca9ff82fa4813a2b05d00df2d8"
+      },
+      "cryptographicHash": "0xe6ffec1579b78328d665a9348d6434636d6b9c78ff1a3695ff9e292833866ed0",
+      "blockchainSyncStatus": "ANCHORED",
+      "_id": "audit_1795976016757_fm517z",
+      "timestamp": "2026-11-29T18:13:36.757Z"
+    },
+    {
+      "eventId": "EVT-0077",
+      "deviceId": "DEV-2026-0020",
+      "eventType": "DISPOSAL_CERTIFIED",
+      "actor": {
+        "userId": "USR-001",
+        "username": "admin",
+        "role": "ADMIN",
+        "ipAddress": "127.0.0.1"
+      },
+      "action": "Status change: READY_FOR_DISPOSAL -> RECYCLED",
+      "stateTransition": {
+        "fromStatus": "READY_FOR_DISPOSAL",
+        "toStatus": "RECYCLED"
+      },
+      "payloadSnapshot": {
+        "certificateNumber": "CERT-202602-0020-POLY",
+        "txHash": "0x5295e4f67b613455815c2ab711bf742fa0dc82cc7ccd74d51673bc4f45c69c8b"
+      },
+      "cryptographicHash": "0x39fe63aa45f78dd0ba1f1f5307d67c6e9aa38b2f44835c8481c6ae2bbca81c19",
+      "blockchainSyncStatus": "ANCHORED",
+      "_id": "audit_1795976016787_uqbyty",
+      "timestamp": "2026-11-29T18:13:36.787Z"
+    },
+    {
+      "eventId": "EVT-0101",
+      "deviceId": "DEV-2026-0026",
+      "eventType": "DISPOSAL_CERTIFIED",
+      "actor": {
+        "userId": "USR-001",
+        "username": "admin",
+        "role": "ADMIN",
+        "ipAddress": "127.0.0.1"
+      },
+      "action": "Status change: READY_FOR_DISPOSAL -> RECYCLED",
+      "stateTransition": {
+        "fromStatus": "READY_FOR_DISPOSAL",
+        "toStatus": "RECYCLED"
+      },
+      "payloadSnapshot": {
+        "certificateNumber": "CERT-202603-0026-POLY",
+        "txHash": "0x4be6948e9a94df1dea4ffc055e8114dc54b51668bf8781f5be2bb4c0bf6307b7"
+      },
+      "cryptographicHash": "0x95b85b6f0189be4305e4a71b95a28f082807a90da0b6df99a1f1872fbc9d844b",
+      "blockchainSyncStatus": "ANCHORED",
+      "_id": "audit_1795976016876_8ytltb",
+      "timestamp": "2026-11-29T18:13:36.876Z"
+    },
+    {
+      "eventId": "EVT-0124",
+      "deviceId": "DEV-2026-0032",
+      "eventType": "DISPOSAL_CERTIFIED",
+      "actor": {
+        "userId": "USR-001",
+        "username": "admin",
+        "role": "ADMIN",
+        "ipAddress": "127.0.0.1"
+      },
+      "action": "Status change: READY_FOR_DISPOSAL -> RECYCLED",
+      "stateTransition": {
+        "fromStatus": "READY_FOR_DISPOSAL",
+        "toStatus": "RECYCLED"
+      },
+      "payloadSnapshot": {
+        "certificateNumber": "CERT-202604-0032-POLY",
+        "txHash": "0x123782a2868962327f66934fc8eac8fd4b9d20f537e236acac57055a65d5a3ce"
+      },
+      "cryptographicHash": "0x1cc0cc9cec45e5eb0f4378214245045785f20e9e96e57f87d519b7c21bc6f95e",
+      "blockchainSyncStatus": "ANCHORED",
+      "_id": "audit_1795976016988_t9gala",
+      "timestamp": "2026-11-29T18:13:36.988Z"
+    },
+    {
+      "eventId": "EVT-0137",
+      "deviceId": "DEV-2026-0035",
+      "eventType": "DISPOSAL_CERTIFIED",
+      "actor": {
+        "userId": "USR-001",
+        "username": "admin",
+        "role": "ADMIN",
+        "ipAddress": "127.0.0.1"
+      },
+      "action": "Status change: READY_FOR_DISPOSAL -> RECYCLED",
+      "stateTransition": {
+        "fromStatus": "READY_FOR_DISPOSAL",
+        "toStatus": "RECYCLED"
+      },
+      "payloadSnapshot": {
+        "certificateNumber": "CERT-202605-0035-POLY",
+        "txHash": "0xcb04e092020676356b9b49e2d8c4ff78097d674e61ab01be8b34b2260559abe7"
+      },
+      "cryptographicHash": "0x09989137fe1f8104d9a0cc2cca236078f07dffaf02c66401af364c9e93f40970",
+      "blockchainSyncStatus": "ANCHORED",
+      "_id": "audit_1795976017080_19fw8g",
+      "timestamp": "2026-11-29T18:13:37.080Z"
+    },
+    {
+      "eventId": "EVT-0149",
+      "deviceId": "DEV-2026-0038",
+      "eventType": "DISPOSAL_CERTIFIED",
+      "actor": {
+        "userId": "USR-001",
+        "username": "admin",
+        "role": "ADMIN",
+        "ipAddress": "127.0.0.1"
+      },
+      "action": "Status change: READY_FOR_DISPOSAL -> SPECIAL_DISPOSAL",
+      "stateTransition": {
+        "fromStatus": "READY_FOR_DISPOSAL",
+        "toStatus": "SPECIAL_DISPOSAL"
+      },
+      "payloadSnapshot": {
+        "certificateNumber": "CERT-202605-0038-POLY",
+        "txHash": "0xbacaa313bb6067d97ae6738d6799567843509728952dfafd8114b221a1026768"
+      },
+      "cryptographicHash": "0x9479ed52384a75812cecda4ef891afec7483791b2104cf3b53566a280b5201f2",
+      "blockchainSyncStatus": "ANCHORED",
+      "_id": "audit_1795976017163_qizuuc",
+      "timestamp": "2026-11-29T18:13:37.163Z"
+    },
+    {
+      "eventId": "EVT-0180",
+      "deviceId": "DEV-2026-0046",
+      "eventType": "DISPOSAL_CERTIFIED",
+      "actor": {
+        "userId": "USR-001",
+        "username": "admin",
+        "role": "ADMIN",
+        "ipAddress": "127.0.0.1"
+      },
+      "action": "Status change: READY_FOR_DISPOSAL -> RECYCLED",
+      "stateTransition": {
+        "fromStatus": "READY_FOR_DISPOSAL",
+        "toStatus": "RECYCLED"
+      },
+      "payloadSnapshot": {
+        "certificateNumber": "CERT-202607-0046-POLY",
+        "txHash": "0x4de18f4e6756041b0c7f06f534e465fbbc3c9084a8fe28f8a4298e7e1cbbaedc"
+      },
+      "cryptographicHash": "0x5218ead970154247b68df2a32839c1c1ac2104e4f7d99a96a5a8d903830d3ecb",
+      "blockchainSyncStatus": "ANCHORED",
+      "_id": "audit_1795976017360_kdiz4y",
+      "timestamp": "2026-11-29T18:13:37.360Z"
+    },
+    {
+      "eventId": "EVT-0200",
+      "deviceId": "DEV-2026-0051",
+      "eventType": "DISPOSAL_CERTIFIED",
+      "actor": {
+        "userId": "USR-001",
+        "username": "admin",
+        "role": "ADMIN",
+        "ipAddress": "127.0.0.1"
+      },
+      "action": "Status change: READY_FOR_DISPOSAL -> RECYCLED",
+      "stateTransition": {
+        "fromStatus": "READY_FOR_DISPOSAL",
+        "toStatus": "RECYCLED"
+      },
+      "payloadSnapshot": {
+        "certificateNumber": "CERT-202608-0051-POLY",
+        "txHash": "0x21d7cb74526072375784470228bce859c7ba945391377f434ae30d4fcc7b6ad0"
+      },
+      "cryptographicHash": "0x9768352e4df81ab5b85ba3ca8bb3ec68cd4e396d1ff96b59d95f1e53c42852e3",
+      "blockchainSyncStatus": "ANCHORED",
+      "_id": "audit_1795976017516_7igr0n",
+      "timestamp": "2026-11-29T18:13:37.516Z"
     }
   ]
 }

@@ -16,12 +16,15 @@ The system manages the complete lifecycle of electronic equipment—from collect
 ## 🌟 Key Highlights & Architectural Strengths
 
 - **Hybrid Multi-Database Architecture:**
-  - **MySQL 8.0:** 15 normalized tables adhering strictly to **Boyce-Codd Normal Form (BCNF)** with superkey determinants, candidate keys, and referential constraints.
-  - **MongoDB Atlas (M0):** Flexible document store for heterogeneous device inspection telemetry, hardware specs, and repair QA checklists linked by `device_id`.
-- **Polygon Testnet Smart Contract:** `EcoLedgerDisposalRegistry.sol` records SHA-256 hashes of canonical disposal certificates on-chain, enabling instant, tamper-evident verification.
+  - **MySQL 8.0:** 15 normalized tables adhering strictly to **Boyce-Codd Normal Form (BCNF)** with `CHECK` constraints, candidate keys, referential integrity, and 3 analytical views (`vw_department_ewaste_summary`, `vw_device_full_lifecycle`, `vw_recycler_compliance_summary`), paired with a full SQL-capable Resilient Relational Fallback Engine.
+  - **MongoDB Atlas (M0):** Flexible document store for heterogeneous device inspection telemetry, hardware specs, component checklists, and repair QA checklists linked by `device_id`.
+- **Interactive DBMS & Live SQL Explorer:** Built-in schema catalog displaying all 15 BCNF tables with live row counts, PK/FK metadata, and a guarded read-only SQL Workbench (`SELECT`, `SHOW`, `DESCRIBE`) with 7 viva-ready analytical queries.
+- **ESG, Urban Mining & Global Benchmarks:** Tracks CO₂e avoided, mature-tree equivalents, precious metals recovered (`Au`, `Ag`, `Cu`, `Al`, `Pd`), and CPCB Schedule I EEE (`ITEW1`–`ITEW15`, `CEEW1`) compliance, benchmarked against the **UN Global E-waste Monitor 2024** (`22.3%` global recycling average) and **India CPCB E-Waste Rules 2022** (`70%` FY26–27 EPR target).
+- **Rich 60-Device Institutional Dataset:** Pre-seeded across 10 academic departments, 8 hardware categories, 5 licensed recyclers, and 12 months (`Dec 2025 – Nov 2026`) with real PNG QR codes and 13 Polygon-anchored disposal certificates.
+- **Polygon Testnet Smart Contract:** `EcoLedgerDisposalRegistry.sol` records SHA-256 hashes of canonical disposal certificates on-chain, enabling instant, tamper-evident verification and official PDF export.
 - **Explainable Recommendation Engine:** 6-tier deterministic rule hierarchy where human and environmental safety overrides (swollen batteries, chemical leaks) precede financial reuse evaluations.
 - **Role-Based Access Control (RBAC):** Server-enforced permissions for `ADMIN`, `TECHNICIAN`, and `VIEWER`.
-- **Comprehensive Institutional Frontend:** 14 complete views built with React 18, Vite, responsive UI, QR code generator, and PDF certificate export.
+- **Comprehensive Institutional Frontend:** 15 complete views built with React 18, Vite, interactive zero-dependency SVG charts (Donut, 12-Month Trend Area, Department Bars, Benchmark Gauge), QR code generator, and PDF certificate export.
 
 ---
 

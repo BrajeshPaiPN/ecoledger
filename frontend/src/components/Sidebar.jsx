@@ -13,6 +13,7 @@ import {
   Trash2,
   FileCheck2,
   BarChart3,
+  Database,
   Users,
   Building2,
 } from 'lucide-react';
@@ -68,6 +69,7 @@ export default function Sidebar({ activePage, setActivePage }) {
         <div className="nav-section-title">Verification & Insights</div>
         {navItem('certificates', 'Blockchain Certificates', FileCheck2)}
         {navItem('reports', 'Reports & Analytics', BarChart3)}
+        {navItem('dbms-explorer', 'DBMS & SQL Explorer', Database)}
 
         {hasRole('ADMIN') && (
           <>

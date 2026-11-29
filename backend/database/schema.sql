@@ -97,8 +97,8 @@ CREATE TABLE IF NOT EXISTS devices (
         'RECYCLED',
         'SPECIAL_DISPOSAL'
     ) NOT NULL DEFAULT 'REGISTERED',
-    condition_score INT NOT NULL DEFAULT 5, -- Scale 1 to 10
-    estimated_value DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    condition_score INT NOT NULL DEFAULT 5 CHECK (condition_score BETWEEN 1 AND 10), -- Scale 1 to 10
+    estimated_value DECIMAL(10,2) NOT NULL DEFAULT 0.00 CHECK (estimated_value >= 0),
     hazardous BOOLEAN NOT NULL DEFAULT FALSE,
     qr_code TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -141,9 +141,9 @@ CREATE TABLE IF NOT EXISTS inspection_logs (
     overall_condition VARCHAR(64) NOT NULL,
     physical_condition VARCHAR(64) NOT NULL,
     functional_condition VARCHAR(64) NOT NULL,
-    battery_health_pct INT DEFAULT NULL,
-    estimated_repair_cost DECIMAL(10,2) NOT NULL DEFAULT 0.00,
-    estimated_current_value DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    battery_health_pct INT DEFAULT NULL CHECK (battery_health_pct IS NULL OR (battery_health_pct BETWEEN 0 AND 100)),
+    estimated_repair_cost DECIMAL(10,2) NOT NULL DEFAULT 0.00 CHECK (estimated_repair_cost >= 0),
+    estimated_current_value DECIMAL(10,2) NOT NULL DEFAULT 0.00 CHECK (estimated_current_value >= 0),
     repair_cost_ratio DECIMAL(5,4) NOT NULL DEFAULT 0.0000,
     remarks TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -206,7 +206,7 @@ CREATE TABLE IF NOT EXISTS recommendations (
     device_id VARCHAR(32) NOT NULL,
     inspection_id VARCHAR(32) NOT NULL,
     recommendation_type ENUM('REUSE', 'REPAIR', 'REFURBISH', 'DONATE', 'RECYCLE', 'SPECIAL DISPOSAL') NOT NULL,
-    confidence_score DECIMAL(5,2) NOT NULL, -- e.g. 95.00%
+    confidence_score DECIMAL(5,2) NOT NULL CHECK (confidence_score BETWEEN 0 AND 100), -- e.g. 95.00%
     repair_cost_ratio DECIMAL(5,4) NOT NULL,
     reasoning TEXT NOT NULL,
     generated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -311,3 +311,70 @@ CREATE TABLE IF NOT EXISTS disposal_certificates (
     issued_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (disposal_id) REFERENCES disposals(disposal_id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+-- ============================================================================
+-- ANALYTICAL & COMPLIANCE VIEWS (BCNF-Derived Reporting Views)
+-- ============================================================================
+
+-- 1. Department-level E-Waste & Circularity Summary
+CREATE OR REPLACE VIEW vw_department_ewaste_summary AS
+SELECT
+    dp.dept_id,
+    dp.dept_name,
+    dp.building,
+    COUNT(d.device_id) AS total_devices,
+    COALESCE(SUM(d.estimated_value), 0.00) AS total_asset_value,
+    ROUND(COALESCE(AVG(d.condition_score), 0), 2) AS avg_condition_score,
+    SUM(CASE WHEN d.hazardous = TRUE THEN 1 ELSE 0 END) AS hazardous_devices,
+    SUM(CASE WHEN d.current_status = 'REPAIRED' THEN 1 ELSE 0 END) AS repaired_count,
+    SUM(CASE WHEN d.current_status = 'DONATED' THEN 1 ELSE 0 END) AS donated_count,
+    SUM(CASE WHEN d.current_status IN ('RECYCLED', 'SPECIAL_DISPOSAL') THEN 1 ELSE 0 END) AS disposed_count
+FROM departments dp
+LEFT JOIN devices d ON dp.dept_id = d.dept_id
+GROUP BY dp.dept_id, dp.dept_name, dp.building;
+
+-- 2. Full Device Lifecycle & Blockchain Certificate Consolidated View
+CREATE OR REPLACE VIEW vw_device_full_lifecycle AS
+SELECT
+    d.device_id,
+    d.serial_number,
+    d.brand,
+    d.model,
+    d.purchase_date,
+    d.current_status,
+    d.condition_score,
+    d.estimated_value,
+    d.hazardous,
+    dt.category AS device_category,
+    dt.typical_lifespan_years,
+    dt.hazard_class,
+    dp.dept_name,
+    dp.building,
+    (SELECT r.recommendation_type FROM recommendations r WHERE r.device_id = d.device_id ORDER BY r.generated_at DESC LIMIT 1) AS latest_recommendation,
+    (SELECT r.confidence_score FROM recommendations r WHERE r.device_id = d.device_id ORDER BY r.generated_at DESC LIMIT 1) AS recommendation_confidence,
+    dsp.disposal_id,
+    dsp.disposal_date,
+    c.certificate_number,
+    c.verification_status,
+    c.on_chain_tx_hash
+FROM devices d
+JOIN device_types dt ON d.type_id = dt.type_id
+JOIN departments dp ON d.dept_id = dp.dept_id
+LEFT JOIN disposals dsp ON d.device_id = dsp.device_id
+LEFT JOIN disposal_certificates c ON dsp.disposal_id = c.disposal_id;
+
+-- 3. Authorized Recycler Compliance & Certificate Audit View
+CREATE OR REPLACE VIEW vw_recycler_compliance_summary AS
+SELECT
+    rc.recycler_id,
+    rc.name AS recycler_name,
+    rc.organization,
+    rc.license_number,
+    rc.is_active,
+    COUNT(dsp.disposal_id) AS total_disposals,
+    SUM(CASE WHEN dc.verification_status IN ('ANCHORED', 'VERIFIED') THEN 1 ELSE 0 END) AS verified_certificates,
+    MAX(dsp.disposal_date) AS latest_disposal_date
+FROM recyclers rc
+LEFT JOIN disposals dsp ON rc.recycler_id = dsp.recycler_id
+LEFT JOIN disposal_certificates dc ON dsp.disposal_id = dc.disposal_id
+GROUP BY rc.recycler_id, rc.name, rc.organization, rc.license_number, rc.is_active;

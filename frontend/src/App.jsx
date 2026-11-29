@@ -18,6 +18,7 @@ import RecyclerManagement from './pages/RecyclerManagement';
 import DisposalManagement from './pages/DisposalManagement';
 import CertificateVerification from './pages/CertificateVerification';
 import ReportsAnalytics from './pages/ReportsAnalytics';
+import DbmsExplorer from './pages/DbmsExplorer';
 import UserManagement from './pages/UserManagement';
 import DepartmentManagement from './pages/DepartmentManagement';
 
@@ -53,6 +54,7 @@ export default function App() {
       case 'disposals': return 'Certified Disposal & Blockchain Anchoring';
       case 'certificates': return 'Blockchain Certificate Verification';
       case 'reports': return 'Reports & Environmental Compliance';
+      case 'dbms-explorer': return 'DBMS Architecture & Live SQL Explorer';
       case 'users': return 'User Accounts & Role Permissions';
       case 'departments': return 'Academic & Administrative Departments';
       default: return 'EcoLedger';
@@ -110,6 +112,7 @@ export default function App() {
           )}
           {activePage === 'certificates' && <CertificateVerification />}
           {activePage === 'reports' && <ReportsAnalytics />}
+          {activePage === 'dbms-explorer' && <DbmsExplorer />}
           {activePage === 'users' && <UserManagement />}
           {activePage === 'departments' && <DepartmentManagement />}
         </main>

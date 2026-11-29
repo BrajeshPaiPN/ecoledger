@@ -3,6 +3,7 @@ const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
 const dbAdapter = require('./database/dbAdapter');
+const blockchainService = require('./services/blockchainService');
 const apiRoutes = require('./routes/api');
 
 const app = express();
@@ -22,6 +23,7 @@ app.get('/api/health', (req, res) => {
     timestamp: new Date().toISOString(),
     mysqlMode: dbAdapter.isLiveMySQL ? 'LIVE_MYSQL_8.0' : 'RESILIENT_RELATIONAL_ENGINE',
     mongoMode: mongoose.connection.readyState === 1 ? 'LIVE_MONGODB_ATLAS' : 'RESILIENT_DOCUMENT_STORE',
+    blockchainMode: blockchainService.isLiveConnected ? 'LIVE_POLYGON_AMOY' : 'SIMULATED_POLYGON_LEDGER',
     blockchainNetwork: process.env.BLOCKCHAIN_NETWORK || 'Polygon Amoy Testnet (Chain ID: 80002)',
   });
 });

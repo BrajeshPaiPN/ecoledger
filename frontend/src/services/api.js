@@ -103,9 +103,19 @@ export const certificateAPI = {
   downloadPdfUrl: (id) => `/api/certificates/${id}/pdf`,
 };
 
+export const healthAPI = {
+  get: () => api.get('/health'),
+};
+
 export const reportAPI = {
   getSummary: () => api.get('/reports/summary'),
+  getEsgReport: () => api.get('/reports/esg'),
   getLifecycleReport: (params) => api.get('/reports/lifecycle', { params }),
+};
+
+export const dbmsAPI = {
+  getOverview: () => api.get('/dbms/overview'),
+  runQuery: (sql) => api.post('/dbms/query', { sql }),
 };
 
 export default api;

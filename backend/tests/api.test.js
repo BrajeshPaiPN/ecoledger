@@ -3,7 +3,7 @@ const http = require('http');
 
 const BASE_URL = 'http://localhost:5000/api';
 
-async function makeRequest(endpoint, method = 'GET', data = null, token = null) {
+async function makeRequest(endpoint, method = 'GET', data = null, token = null, binary = false) {
   const url = new URL(BASE_URL + endpoint);
   const options = {
     method,
@@ -17,9 +17,14 @@ async function makeRequest(endpoint, method = 'GET', data = null, token = null) 
 
   return new Promise((resolve, reject) => {
     const req = http.request(url, options, (res) => {
-      let body = '';
-      res.on('data', (chunk) => (body += chunk));
+      const chunks = [];
+      res.on('data', (chunk) => chunks.push(chunk));
       res.on('end', () => {
+        const buffer = Buffer.concat(chunks);
+        if (binary) {
+          return resolve({ status: res.statusCode, buffer, headers: res.headers });
+        }
+        const body = buffer.toString('utf8');
         try {
           const parsed = JSON.parse(body);
           resolve({ status: res.statusCode, data: parsed, headers: res.headers });
@@ -38,24 +43,29 @@ async function makeRequest(endpoint, method = 'GET', data = null, token = null) 
 
 async function runTestSuite() {
   console.log('------------------------------------------------------------');
-  console.log('   EcoLedger Automated Backend Integration Test Suite       ');
+  console.log('   EcoLedger 14-Point Automated Integration Test Suite      ');
   console.log('------------------------------------------------------------');
 
   let adminToken = null;
+  let viewerToken = null;
   let testDeviceId = null;
+  let disposedDeviceId = null;
   let testCertNumber = null;
   let testCertHash = null;
 
   try {
     // 1. Health Check
-    console.log('[Test 1] Health Endpoint...');
+    console.log('[Test 1] Health Endpoint & Multi-Store Telemetry...');
     const health = await makeRequest('/health');
     assert.strictEqual(health.status, 200);
     assert.strictEqual(health.data.status, 'ONLINE');
-    console.log('  PASS: Backend server is healthy. Modes: MySQL =', health.data.mysqlMode, ', Mongo =', health.data.mongoMode);
+    assert(health.data.mysqlMode);
+    assert(health.data.mongoMode);
+    assert(health.data.blockchainMode);
+    console.log(`  PASS: Online | MySQL=${health.data.mysqlMode} | Mongo=${health.data.mongoMode} | Chain=${health.data.blockchainMode}`);
 
-    // 2. Admin Login
-    console.log('[Test 2] Authentication - Admin Login...');
+    // 2. Admin Login (Username & Institutional Email) + Profile
+    console.log('[Test 2] Authentication - Admin Login & Email Login...');
     const loginRes = await makeRequest('/auth/login', 'POST', {
       username: 'admin',
       password: 'admin123',
@@ -64,34 +74,76 @@ async function runTestSuite() {
     assert.strictEqual(loginRes.data.success, true);
     assert.strictEqual(loginRes.data.user.role, 'ADMIN');
     adminToken = loginRes.data.token;
-    console.log('  PASS: Admin authenticated. JWT received.');
 
-    // 3. User Profile
-    console.log('[Test 3] Authentication - Fetch Current User...');
+    const emailLogin = await makeRequest('/auth/login', 'POST', {
+      username: 'admin@ecoledger.rvce.edu.in',
+      password: 'admin123',
+    });
+    assert.strictEqual(emailLogin.status, 200);
+    assert.strictEqual(emailLogin.data.user.username, 'admin');
+
     const meRes = await makeRequest('/auth/me', 'GET', null, adminToken);
     assert.strictEqual(meRes.status, 200);
     assert.strictEqual(meRes.data.user.username, 'admin');
-    console.log('  PASS: Profile validated for', meRes.data.user.full_name);
+    console.log('  PASS: Admin authenticated via username & institutional email.');
 
-    // 4. List Departments & Types
+    // 3. RBAC Enforcement (VIEWER cannot register devices or anchor disposals)
+    console.log('[Test 3] RBAC Security - Viewer Read-Only Enforcement...');
+    const viewerLogin = await makeRequest('/auth/login', 'POST', {
+      username: 'hod_cse',
+      password: 'viewer123',
+    });
+    assert.strictEqual(viewerLogin.status, 200);
+    viewerToken = viewerLogin.data.token;
+
+    const forbiddenDevice = await makeRequest('/devices', 'POST', {
+      serial_number: 'RBAC-BLOCK',
+      brand: 'Dell',
+      model: 'Test',
+      dept_id: 'DEPT-CSE',
+      type_id: 'TYPE-LAPTOP',
+    }, viewerToken);
+    assert.strictEqual(forbiddenDevice.status, 403);
+
+    const forbiddenDisposal = await makeRequest('/disposals', 'POST', {
+      device_id: 'DEV-2026-0003',
+      recycler_id: 'REC-001',
+      method: 'Test',
+    }, viewerToken);
+    assert.strictEqual(forbiddenDisposal.status, 403);
+    console.log('  PASS: VIEWER blocked with HTTP 403 on write/admin endpoints.');
+
+    // 4. Master Data & Correlated Subquery Counts
     console.log('[Test 4] Master Data - Departments & Device Types...');
     const depts = await makeRequest('/departments', 'GET', null, adminToken);
     const types = await makeRequest('/devices/types', 'GET', null, adminToken);
-    assert(depts.data.departments.length >= 6);
-    assert(types.data.deviceTypes.length >= 8);
-    console.log(`  PASS: Retrieved ${depts.data.departments.length} departments and ${types.data.deviceTypes.length} device types.`);
+    assert.strictEqual(depts.status, 200);
+    assert(depts.data.departments.length >= 10, 'Expected >= 10 seeded departments');
+    const cseDept = depts.data.departments.find((d) => d.dept_id === 'DEPT-CSE');
+    assert(cseDept && cseDept.device_count > 0, 'Expected correlated subquery device_count > 0 for DEPT-CSE');
+    assert.strictEqual(types.data.deviceTypes.length, 8);
+    console.log(`  PASS: ${depts.data.departments.length} departments (CSE count=${cseDept.device_count}), ${types.data.deviceTypes.length} types.`);
 
-    // 5. Register New Device
-    console.log('[Test 5] Device Module - Register New Equipment...');
+    // 5. Joined Device Listing & Multi-Column OR Search
+    console.log('[Test 5] Device Registry - JOIN Resolution & OR Search...');
+    const searchRes = await makeRequest('/devices?search=Dell', 'GET', null, adminToken);
+    assert.strictEqual(searchRes.status, 200);
+    assert(searchRes.data.devices.length >= 1);
+    assert(searchRes.data.devices[0].dept_name, 'Expected joined dept_name');
+    assert(searchRes.data.devices[0].category, 'Expected joined category');
+    console.log(`  PASS: Search 'Dell' returned ${searchRes.data.devices.length} joined records.`);
+
+    // 6. Register New Device + Real PNG QR Code
+    console.log('[Test 6] Device Module - Register New Equipment & QR Code...');
     const regRes = await makeRequest('/devices', 'POST', {
-      serial_number: 'TEST-DEV-SN-' + Date.now().toString().slice(-4),
+      serial_number: 'TEST-DEV-SN-' + Date.now().toString().slice(-5),
       brand: 'Lenovo',
-      model: 'ThinkPad T14 Gen 3',
-      purchase_date: '2022-06-15',
+      model: 'ThinkPad T14 Gen 4',
+      purchase_date: '2023-06-15',
       dept_id: 'DEPT-CSE',
       type_id: 'TYPE-LAPTOP',
       condition_score: 6,
-      estimated_value: 35000.00,
+      estimated_value: 38000.00,
       hazardous: false,
       initial_condition: 'FAIR',
       location: 'CSE Embedded Lab',
@@ -99,12 +151,12 @@ async function runTestSuite() {
     }, adminToken);
     assert.strictEqual(regRes.status, 201);
     assert(regRes.data.deviceId.startsWith('DEV-'));
-    assert(regRes.data.qrCode.startsWith('data:image/'));
+    assert(regRes.data.qrCode.startsWith('data:image/png;base64,'));
     testDeviceId = regRes.data.deviceId;
-    console.log(`  PASS: Device registered: ${testDeviceId} with generated QR code.`);
+    console.log(`  PASS: Device registered: ${testDeviceId} with PNG QR code.`);
 
-    // 6. Device Inspection & Recommendation
-    console.log('[Test 6] Inspection & Rule-Based Recommendation Engine...');
+    // 7. Inspection + MongoDB Document + Rule-Based Recommendation Engine
+    console.log('[Test 7] Inspection, MongoDB Doc & Recommendation Engine...');
     const inspRes = await makeRequest('/inspections', 'POST', {
       device_id: testDeviceId,
       technician_id: 'TECH-001',
@@ -113,7 +165,7 @@ async function runTestSuite() {
       functional_condition: 'Keyboard spacebar sticking, battery wear 25%',
       battery_health_pct: 75,
       estimated_repair_cost: 3200.00,
-      estimated_current_value: 35000.00,
+      estimated_current_value: 38000.00,
       remarks: 'Requires keyboard module replacement',
       hardware_specs: {
         cpu: 'AMD Ryzen 5 PRO 6650U',
@@ -131,10 +183,10 @@ async function runTestSuite() {
     }, adminToken);
     assert.strictEqual(inspRes.status, 201);
     assert.strictEqual(inspRes.data.recommendation.recommendationType, 'REPAIR');
-    console.log(`  PASS: Inspection recorded. Engine recommended: ${inspRes.data.recommendation.recommendationType} (Ratio: ${(inspRes.data.recommendation.repairCostRatio * 100).toFixed(1)}%).`);
+    console.log(`  PASS: Recommendation Engine returned ${inspRes.data.recommendation.recommendationType}.`);
 
-    // 7. Repair Workflow
-    console.log('[Test 7] Repair Management - Issue Work Order & Complete...');
+    // 8. Repair Workflow
+    console.log('[Test 8] Repair Management - Issue Work Order & Complete...');
     const repRes = await makeRequest('/repairs', 'POST', {
       device_id: testDeviceId,
       technician_id: 'TECH-001',
@@ -151,16 +203,21 @@ async function runTestSuite() {
       remarks: 'All 84 keys verified working. Bench test passed 100%.',
     }, adminToken);
     assert.strictEqual(repUpdate.status, 200);
-    console.log(`  PASS: Repair job ${repId} completed. Device status transitioned to REPAIRED.`);
+    console.log(`  PASS: Repair job ${repId} completed.`);
 
-    // 8. Certified Disposal & Polygon Blockchain Anchoring
-    console.log('[Test 8] Disposal & Polygon Blockchain Anchoring...');
+    // 9. Certified Disposal & Polygon Anchoring (pick an available READY_FOR_DISPOSAL device)
+    console.log('[Test 9] Disposal & Polygon Blockchain Anchoring...');
+    const readyList = await makeRequest('/devices?status=READY_FOR_DISPOSAL', 'GET', null, adminToken);
+    assert.strictEqual(readyList.status, 200);
+    assert(readyList.data.devices.length >= 1, 'Expected at least 1 READY_FOR_DISPOSAL device');
+    disposedDeviceId = readyList.data.devices[0].device_id;
+
     const dspRes = await makeRequest('/disposals', 'POST', {
-      device_id: 'DEV-2026-0003', // Legacy server marked ready for disposal
+      device_id: disposedDeviceId,
       recycler_id: 'REC-001',
       method: 'E-Waste Smelting & Rare Earth Metal Recovery',
       disposal_date: '2026-11-29',
-      remarks: 'End-of-life enterprise server certified recycling',
+      remarks: 'End-of-life certified recycling test',
       target_status: 'RECYCLED',
     }, adminToken);
     assert.strictEqual(dspRes.status, 201);
@@ -168,38 +225,80 @@ async function runTestSuite() {
     assert(dspRes.data.blockchainReceipt.txHash.startsWith('0x'));
     testCertNumber = dspRes.data.certificateNumber;
     testCertHash = dspRes.data.certificateHash;
-    console.log(`  PASS: Certificate ${testCertNumber} anchored on Polygon (${dspRes.data.blockchainReceipt.network}). Tx: ${dspRes.data.blockchainReceipt.txHash}`);
+    console.log(`  PASS: ${disposedDeviceId} disposed -> ${testCertNumber} anchored on Polygon.`);
 
-    // 9. Blockchain Certificate Verification
-    console.log('[Test 9] Blockchain Verification (Valid and Tampered Tests)...');
-    // 9a: Valid verification
+    // 10. Blockchain Certificate Verification (Valid & Tampered)
+    console.log('[Test 10] Blockchain Verification (Valid vs Tampered Hash)...');
     const verifyValid = await makeRequest('/certificates/verify', 'POST', {
-      deviceId: 'DEV-2026-0003',
+      deviceId: disposedDeviceId,
       certificateHash: testCertHash,
     });
     assert.strictEqual(verifyValid.status, 200);
     assert.strictEqual(verifyValid.data.verification.isValid, true);
-    console.log('  PASS (9a): Valid certificate verified against blockchain anchor.');
 
-    // 9b: Tampered hash verification
-    const tamperedHash = '0x' + '9'.repeat(64);
     const verifyTampered = await makeRequest('/certificates/verify', 'POST', {
-      deviceId: 'DEV-2026-0003',
-      certificateHash: tamperedHash,
+      deviceId: disposedDeviceId,
+      certificateHash: '0x' + '9'.repeat(64),
     });
     assert.strictEqual(verifyTampered.status, 200);
     assert.strictEqual(verifyTampered.data.verification.isValid, false);
-    console.log('  PASS (9b): Tampered certificate hash correctly flagged as INVALID/MISMATCH.');
+    console.log('  PASS: Valid certificate verified and tampered hash flagged as INVALID.');
 
-    // 10. Reports & Analytics
-    console.log('[Test 10] Reports & Institutional Analytics...');
+    // 11. Official PDF Certificate Download
+    console.log('[Test 11] Official PDF Certificate Stream...');
+    const pdfRes = await makeRequest(`/certificates/${encodeURIComponent(testCertNumber)}/pdf`, 'GET', null, null, true);
+    assert.strictEqual(pdfRes.status, 200);
+    assert(String(pdfRes.headers['content-type']).includes('application/pdf'));
+    assert.strictEqual(pdfRes.buffer.subarray(0, 5).toString('ascii'), '%PDF-');
+    console.log(`  PASS: Generated valid PDF certificate (${pdfRes.buffer.length} bytes).`);
+
+    // 12. Reports, ESG Metrics & Filtered Lifecycle Report
+    console.log('[Test 12] Reports, ESG Benchmarks & Filtered Lifecycle Report...');
     const summary = await makeRequest('/reports/summary', 'GET', null, adminToken);
     assert.strictEqual(summary.status, 200);
-    assert(summary.data.summary.totalDevices >= 9);
-    console.log(`  PASS: Summary retrieved. Total devices: ${summary.data.summary.totalDevices}, Blockchain verified: ${summary.data.summary.blockchainVerifiedCount}`);
+    assert(summary.data.summary.totalDevices >= 60);
+    assert(summary.data.esgMetrics.co2AvoidedKg > 0);
+    assert(Array.isArray(summary.data.monthlyTrends) && summary.data.monthlyTrends.length === 12);
+    assert(Array.isArray(summary.data.departmentScorecard) && summary.data.departmentScorecard.length >= 10);
+    assert.strictEqual(summary.data.globalBenchmarks.globalFormalRecyclingRatePct, 22.3);
+
+    const esg = await makeRequest('/reports/esg', 'GET', null, adminToken);
+    assert.strictEqual(esg.status, 200);
+    assert(esg.data.categoryCompliance.length === 8);
+
+    const lifecycle = await makeRequest('/reports/lifecycle', 'GET', null, adminToken);
+    assert.strictEqual(lifecycle.status, 200);
+    assert(lifecycle.data.data.length >= 60);
+    assert(lifecycle.data.data[0].dept_name);
+    console.log(`  PASS: ${summary.data.summary.totalDevices} devices, ${summary.data.esgMetrics.co2AvoidedKg} kg CO2e avoided, 12-month trends & CPCB categories verified.`);
+
+    // 13. DBMS Overview Endpoint
+    console.log('[Test 13] DBMS Architecture Overview (15 BCNF Tables)...');
+    const dbmsOverview = await makeRequest('/dbms/overview', 'GET', null, adminToken);
+    assert.strictEqual(dbmsOverview.status, 200);
+    assert.strictEqual(dbmsOverview.data.tables.length, 15);
+    assert.strictEqual(dbmsOverview.data.presetQueries.length, 7);
+    const devicesMeta = dbmsOverview.data.tables.find((t) => t.name === 'devices');
+    assert(devicesMeta && devicesMeta.rowCount >= 60);
+    console.log(`  PASS: 15 BCNF tables verified (devices rows=${devicesMeta.rowCount}), 7 preset SQL queries loaded.`);
+
+    // 14. DBMS Read-Only SQL Explorer (Multi-table JOIN + Mutation Guard)
+    console.log('[Test 14] DBMS Read-Only SQL Workbench & Mutation Guard...');
+    const joinRes = await makeRequest('/dbms/query', 'POST', {
+      sql: 'SELECT dp.dept_name, COUNT(d.device_id) AS device_count, SUM(d.estimated_value) AS total_value FROM departments dp LEFT JOIN devices d ON dp.dept_id = d.dept_id GROUP BY dp.dept_id, dp.dept_name ORDER BY device_count DESC',
+    }, adminToken);
+    assert.strictEqual(joinRes.status, 200);
+    assert(joinRes.data.rows.length >= 10);
+    assert(joinRes.data.columns.includes('dept_name'));
+
+    const blockedRes = await makeRequest('/dbms/query', 'POST', {
+      sql: 'DROP TABLE devices',
+    }, adminToken);
+    assert.strictEqual(blockedRes.status, 400);
+    console.log(`  PASS: GROUP BY JOIN returned ${joinRes.data.rows.length} rows in ${joinRes.data.executionTimeMs}ms; DROP TABLE blocked with HTTP 400.`);
 
     console.log('------------------------------------------------------------');
-    console.log('   ALL 10 AUTOMATED INTEGRATION TESTS PASSED (100% SUCCESS) ');
+    console.log('   ALL 14 AUTOMATED INTEGRATION TESTS PASSED (100% SUCCESS) ');
     console.log('------------------------------------------------------------');
   } catch (err) {
     console.error('TEST SUITE FAILED:', err);

@@ -76,7 +76,7 @@ export default function DeviceDetails({ deviceId, setActivePage, setSelectedDevi
         </button>
 
         <div style={{ display: 'flex', gap: '10px' }}>
-          {device.current_status === 'COLLECTED' && (
+          {(device.current_status === 'REGISTERED' || device.current_status === 'COLLECTED') && (
             <button
               onClick={() => {
                 setSelectedDeviceId(device.device_id);
@@ -148,7 +148,7 @@ export default function DeviceDetails({ deviceId, setActivePage, setSelectedDevi
             <div style={{ width: '1px', background: '#E2E8F0' }} />
             <div style={{ textAlign: 'center' }}>
               <div style={{ fontSize: '0.72rem', color: '#64748B', fontWeight: 600 }}>EST. VALUE</div>
-              <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0F172A' }}>Rs. {parseFloat(device.estimated_value || 0).toLocaleString()}</div>
+              <div className="tabular-nums" style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0F172A' }}>₹{parseFloat(device.estimated_value || 0).toLocaleString('en-IN')}</div>
             </div>
             <div style={{ width: '1px', background: '#E2E8F0' }} />
             <div style={{ textAlign: 'center' }}>
@@ -207,19 +207,32 @@ export default function DeviceDetails({ deviceId, setActivePage, setSelectedDevi
           </div>
 
           <div className="card">
-            <h3 className="card-title" style={{ marginBottom: '14px' }}>Intake & Collection Event</h3>
-            {collection ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.86rem' }}>
-                <div><strong style={{ color: '#64748B' }}>Collection ID:</strong> <span style={{ fontFamily: 'var(--font-mono)' }}>{collection.collection_id}</span></div>
-                <div><strong style={{ color: '#64748B' }}>Collection Date:</strong> {collection.collection_date}</div>
-                <div><strong style={{ color: '#64748B' }}>Collected By:</strong> {collection.collected_by}</div>
-                <div><strong style={{ color: '#64748B' }}>Source Location:</strong> {collection.location}</div>
-                <div><strong style={{ color: '#64748B' }}>Initial Condition:</strong> <span style={{ fontWeight: 600 }}>{collection.initial_condition}</span></div>
-                <div><strong style={{ color: '#64748B' }}>Intake Notes:</strong> {collection.remarks || 'None'}</div>
+            <h3 className="card-title" style={{ marginBottom: '14px' }}>Intake, Collection &amp; QR Asset Tag</h3>
+            <div style={{ display: 'flex', gap: '18px', alignItems: 'flex-start', flexWrap: 'wrap' }}>
+              <div style={{ flex: 1, minWidth: '220px' }}>
+                {collection ? (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.86rem' }}>
+                    <div><strong style={{ color: '#64748B' }}>Collection ID:</strong> <span style={{ fontFamily: 'var(--font-mono)' }}>{collection.collection_id}</span></div>
+                    <div><strong style={{ color: '#64748B' }}>Collection Date:</strong> {collection.collection_date}</div>
+                    <div><strong style={{ color: '#64748B' }}>Collected By:</strong> {collection.collected_by}</div>
+                    <div><strong style={{ color: '#64748B' }}>Source Location:</strong> {collection.location}</div>
+                    <div><strong style={{ color: '#64748B' }}>Initial Condition:</strong> <span style={{ fontWeight: 600 }}>{collection.initial_condition}</span></div>
+                    <div><strong style={{ color: '#64748B' }}>Intake Notes:</strong> {collection.remarks || 'None'}</div>
+                  </div>
+                ) : (
+                  <p style={{ color: '#64748B', fontSize: '0.86rem' }}>No separate collection record found (awaiting intake pickup).</p>
+                )}
               </div>
-            ) : (
-              <p style={{ color: '#64748B', fontSize: '0.86rem' }}>No separate collection record found.</p>
-            )}
+
+              {device.qr_code && (
+                <div style={{ textAlign: 'center', background: '#F8FAFC', border: '1px dashed #CBD5E1', borderRadius: '10px', padding: '12px' }}>
+                  <img src={device.qr_code} alt={`QR ${device.device_id}`} style={{ width: '115px', height: '115px', display: 'block', margin: '0 auto' }} />
+                  <div style={{ fontSize: '0.7rem', fontFamily: 'var(--font-mono)', fontWeight: 700, color: '#0F172A', marginTop: '6px' }}>
+                    {device.device_id}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}
@@ -257,7 +270,7 @@ export default function DeviceDetails({ deviceId, setActivePage, setSelectedDevi
                   </div>
                   <div style={{ background: '#F8FAFC', padding: '12px', borderRadius: '8px' }}>
                     <div style={{ fontSize: '0.74rem', color: '#64748B' }}>EST. REPAIR COST</div>
-                    <div style={{ fontWeight: 700 }}>Rs. {parseFloat(insp.estimated_repair_cost).toLocaleString()}</div>
+                    <div className="tabular-nums" style={{ fontWeight: 700 }}>₹{parseFloat(insp.estimated_repair_cost || 0).toLocaleString('en-IN')}</div>
                   </div>
                 </div>
 
@@ -283,10 +296,48 @@ export default function DeviceDetails({ deviceId, setActivePage, setSelectedDevi
                     )}
 
                     {mongoInspection.hazardousMaterials && (
-                      <div style={{ fontSize: '0.8rem', borderTop: '1px solid #E2E8F0', paddingTop: '10px' }}>
-                        <strong>Hazardous Telemetry:</strong> Lithium: {mongoInspection.hazardousMaterials.containsLithium ? 'Yes' : 'No'} |
-                        Swollen: {mongoInspection.hazardousMaterials.batterySwollen ? 'YES (DANGER)' : 'No'} |
-                        Leakage: {mongoInspection.hazardousMaterials.leakageDetected ? 'YES (DANGER)' : 'No'}
+                      <div style={{ fontSize: '0.8rem', borderTop: '1px solid #E2E8F0', paddingTop: '10px', marginBottom: '12px' }}>
+                        <strong>Hazardous Telemetry:</strong> Lithium: {mongoInspection.hazardousMaterials.containsLithium ? 'Yes' : 'No'} |{' '}
+                        Lead/Heavy Metals: {mongoInspection.hazardousMaterials.containsLead || mongoInspection.hazardousMaterials.radiationOrHeavyMetals ? 'Yes' : 'No'} |{' '}
+                        Swollen: <strong style={{ color: mongoInspection.hazardousMaterials.batterySwollen ? '#DC2626' : 'inherit' }}>{mongoInspection.hazardousMaterials.batterySwollen ? 'YES (DANGER)' : 'No'}</strong> |{' '}
+                        Leakage: <strong style={{ color: mongoInspection.hazardousMaterials.leakageDetected ? '#DC2626' : 'inherit' }}>{mongoInspection.hazardousMaterials.leakageDetected ? 'YES (DANGER)' : 'No'}</strong>
+                      </div>
+                    )}
+
+                    {Array.isArray(mongoInspection.componentChecklist) && mongoInspection.componentChecklist.length > 0 && (
+                      <div style={{ borderTop: '1px solid #E2E8F0', paddingTop: '10px', marginBottom: '12px' }}>
+                        <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', marginBottom: '8px' }}>Component Checklist</div>
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '8px' }}>
+                          {mongoInspection.componentChecklist.map((item, idx) => (
+                            <div key={idx} style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '6px', padding: '8px 10px', fontSize: '0.78rem' }}>
+                              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '3px' }}>
+                                <strong>{item.component}</strong>
+                                <span style={{
+                                  fontSize: '0.68rem',
+                                  fontWeight: 700,
+                                  padding: '2px 6px',
+                                  borderRadius: '8px',
+                                  background: item.status === 'OPERATIONAL' ? '#D1FAE5' : item.status === 'DEGRADED' ? '#FEF3C7' : '#FEE2E2',
+                                  color: item.status === 'OPERATIONAL' ? '#065F46' : item.status === 'DEGRADED' ? '#92400E' : '#991B1B',
+                                }}>
+                                  {item.status}
+                                </span>
+                              </div>
+                              <div style={{ color: '#64748B', fontSize: '0.74rem' }}>{item.notes}</div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {mongoInspection.diagnostics && (
+                      <div style={{ borderTop: '1px solid #E2E8F0', paddingTop: '10px', fontSize: '0.8rem', display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+                        <span><strong>Battery Wear:</strong> {mongoInspection.diagnostics.batteryWearPct ?? 0}%</span>
+                        <span><strong>Thermal Throttling:</strong> {mongoInspection.diagnostics.thermalThrottling ? 'Yes' : 'No'}</span>
+                        <span><strong>Power Draw:</strong> {mongoInspection.diagnostics.powerDrawWatts ?? 'N/A'}W</span>
+                        {Array.isArray(mongoInspection.diagnostics.errorCodes) && mongoInspection.diagnostics.errorCodes.length > 0 && (
+                          <span><strong>Codes:</strong> <code>{mongoInspection.diagnostics.errorCodes.join(', ')}</code></span>
+                        )}
                       </div>
                     )}
                   </div>
@@ -359,7 +410,7 @@ export default function DeviceDetails({ deviceId, setActivePage, setSelectedDevi
                   <strong>Parts Replaced:</strong> {rep.parts_replaced || 'None'}
                 </div>
                 <div style={{ fontSize: '0.86rem', color: '#475569' }}>
-                  Cost: <strong>Rs. {parseFloat(rep.repair_cost || 0).toLocaleString()}</strong> •
+                  Cost: <strong className="tabular-nums">₹{parseFloat(rep.repair_cost || 0).toLocaleString('en-IN')}</strong> •
                   Started: {rep.start_date} • Completed: {rep.completion_date || 'In Progress'}
                 </div>
               </div>

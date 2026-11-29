@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { reportAPI, departmentAPI, deviceAPI } from '../services/api';
 import { StatusBadge } from '../components/Badge';
-import { BarChart3, Download, Filter, Printer, FileText } from 'lucide-react';
+import { DonutChart, TrendAreaChart } from '../components/Charts';
+import { Download, Printer, FileJson, Leaf } from 'lucide-react';
 
 export default function ReportsAnalytics() {
   const [reportData, setReportData] = useState([]);
   const [summary, setSummary] = useState(null);
+  const [esgReport, setEsgReport] = useState(null);
+  const [distributions, setDistributions] = useState(null);
   const [departments, setDepartments] = useState([]);
   const [types, setTypes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -27,12 +30,17 @@ export default function ReportsAnalytics() {
 
   const fetchInitialData = async () => {
     try {
-      const [sumRes, deptRes, typeRes] = await Promise.all([
+      const [sumRes, esgRes, deptRes, typeRes] = await Promise.all([
         reportAPI.getSummary(),
+        reportAPI.getEsgReport(),
         departmentAPI.list(),
         deviceAPI.getTypes(),
       ]);
-      if (sumRes.data.success) setSummary(sumRes.data.summary);
+      if (sumRes.data.success) {
+        setSummary(sumRes.data.summary);
+        setDistributions(sumRes.data.distributions);
+      }
+      if (esgRes.data.success) setEsgReport(esgRes.data);
       if (deptRes.data.success) setDepartments(deptRes.data.departments);
       if (typeRes.data.success) setTypes(typeRes.data.deviceTypes);
     } catch (err) {
@@ -63,7 +71,7 @@ export default function ReportsAnalytics() {
   const handleExportCSV = () => {
     if (reportData.length === 0) return;
 
-    const headers = ['Device ID', 'Serial Number', 'Brand', 'Model', 'Category', 'Department', 'Status', 'Condition', 'Estimated Value', 'Recommendation', 'Certificate Ref'];
+    const headers = ['Device ID', 'Serial Number', 'Brand', 'Model', 'Category', 'Department', 'Status', 'Condition', 'Estimated Value (INR)', 'Recommendation', 'Certificate Ref'];
     const rows = reportData.map((d) => [
       d.device_id,
       d.serial_number,
@@ -78,7 +86,7 @@ export default function ReportsAnalytics() {
       d.certificate_number || 'N/A',
     ]);
 
-    const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((e) => e.map(x => `"${x}"`).join(','))].join('\n');
+    const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((e) => e.map((x) => `"${x}"`).join(','))].join('\n');
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
@@ -88,32 +96,53 @@ export default function ReportsAnalytics() {
     document.body.removeChild(link);
   };
 
+  const handleExportJSON = () => {
+    const payload = {
+      generatedAt: new Date().toISOString(),
+      summary,
+      esgMetrics: esgReport?.esgMetrics || null,
+      categoryCompliance: esgReport?.categoryCompliance || [],
+      departmentScorecard: esgReport?.departmentScorecard || [],
+      records: reportData,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `ecoledger_audit_${new Date().toISOString().split('T')[0]}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const categoryDonutData = Object.entries(distributions?.category || {}).map(([label, value]) => ({
+    label,
+    value,
+  }));
+
   return (
     <div>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '22px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '22px', flexWrap: 'wrap', gap: '12px' }}>
         <div>
           <h2 style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--navy-900)' }}>
-            Institutional Lifecycle Analytics & Compliance Reporting
+            Institutional Lifecycle Analytics &amp; CPCB Compliance Reporting
           </h2>
           <p style={{ fontSize: '0.84rem', color: '#64748B' }}>
-            Comprehensive disposition metrics, department asset distribution, and environmental audit exports.
+            Disposition metrics, CPCB Schedule I EEE category recovery breakdown, department circularity scorecard, and audit exports.
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '10px' }}>
-          <button
-            onClick={() => window.print()}
-            className="btn btn-secondary"
-            style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
-          >
+        <div className="no-print" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <button onClick={() => window.print()} className="btn btn-secondary">
             <Printer size={16} />
             <span>Print Report</span>
           </button>
-          <button
-            onClick={handleExportCSV}
-            className="btn btn-primary"
-            style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
-          >
+          <button onClick={handleExportJSON} className="btn btn-secondary">
+            <FileJson size={16} />
+            <span>Export JSON</span>
+          </button>
+          <button onClick={handleExportCSV} className="btn btn-primary">
             <Download size={16} />
             <span>Export CSV</span>
           </button>
@@ -125,25 +154,145 @@ export default function ReportsAnalytics() {
         <div className="grid-cols-4" style={{ marginBottom: '20px' }}>
           <div className="card" style={{ padding: '16px', marginBottom: 0 }}>
             <div style={{ fontSize: '0.74rem', color: '#64748B', fontWeight: 600 }}>TOTAL ASSETS</div>
-            <div style={{ fontSize: '1.5rem', fontWeight: 800 }}>{summary.totalDevices}</div>
+            <div className="tabular-nums" style={{ fontSize: '1.5rem', fontWeight: 800 }}>{summary.totalDevices}</div>
           </div>
           <div className="card" style={{ padding: '16px', marginBottom: 0 }}>
             <div style={{ fontSize: '0.74rem', color: '#64748B', fontWeight: 600 }}>REPAIRED / REFURBISHED</div>
-            <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#059669' }}>{summary.repaired}</div>
+            <div className="tabular-nums" style={{ fontSize: '1.5rem', fontWeight: 800, color: '#059669' }}>{summary.repaired}</div>
           </div>
           <div className="card" style={{ padding: '16px', marginBottom: 0 }}>
             <div style={{ fontSize: '0.74rem', color: '#64748B', fontWeight: 600 }}>DONATED TO OUTREACH</div>
-            <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#7C3AED' }}>{summary.donated}</div>
+            <div className="tabular-nums" style={{ fontSize: '1.5rem', fontWeight: 800, color: '#7C3AED' }}>{summary.donated}</div>
           </div>
           <div className="card" style={{ padding: '16px', marginBottom: 0 }}>
-            <div style={{ fontSize: '0.74rem', color: '#64748B', fontWeight: 600 }}>RECYCLED & CERTIFIED</div>
-            <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0F766E' }}>{summary.recycled}</div>
+            <div style={{ fontSize: '0.74rem', color: '#64748B', fontWeight: 600 }}>RECYCLED &amp; CERTIFIED</div>
+            <div className="tabular-nums" style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0F766E' }}>
+              {summary.recycled + summary.specialDisposal}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Visual Analytics Row */}
+      {esgReport && (
+        <div className="grid-cols-2">
+          <div className="card">
+            <div className="card-header">
+              <h3 className="card-title">Hardware Category Distribution</h3>
+            </div>
+            <DonutChart data={categoryDonutData} centerLabel="Total Units" />
+          </div>
+
+          <div className="card">
+            <div className="card-header">
+              <h3 className="card-title">12-Month Lifecycle Throughput</h3>
+            </div>
+            <TrendAreaChart data={esgReport.monthlyTrends || []} height={210} />
+          </div>
+        </div>
+      )}
+
+      {/* CPCB Schedule I EEE & Urban Mining Table */}
+      {esgReport?.categoryCompliance && (
+        <div className="card">
+          <div className="card-header">
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Leaf size={18} color="#059669" />
+              <h3 className="card-title">CPCB Schedule I EEE &amp; Urban Mining Recovery Breakdown</h3>
+            </div>
+            <span style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 600 }}>
+              E-Waste (Management) Rules, 2022
+            </span>
+          </div>
+
+          <div className="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>CPCB Code</th>
+                  <th>Equipment Category</th>
+                  <th>Units</th>
+                  <th>Diverted</th>
+                  <th>Mass (kg)</th>
+                  <th>CO₂e Saved (kg)</th>
+                  <th>Gold (g)</th>
+                  <th>Silver (g)</th>
+                  <th>Copper (kg)</th>
+                  <th>Recovery Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                {esgReport.categoryCompliance.map((row) => (
+                  <tr key={row.type_id}>
+                    <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, color: '#047857' }}>{row.cpcbCode}</td>
+                    <td style={{ fontWeight: 600 }}>{row.category}</td>
+                    <td className="tabular-nums">{row.totalUnits}</td>
+                    <td className="tabular-nums">{row.divertedUnits}</td>
+                    <td className="tabular-nums">{row.totalWeightKg}</td>
+                    <td className="tabular-nums" style={{ fontWeight: 700, color: '#059669' }}>{row.co2AvoidedKg}</td>
+                    <td className="tabular-nums">{row.goldGrams}</td>
+                    <td className="tabular-nums">{row.silverGrams}</td>
+                    <td className="tabular-nums">{row.copperKg}</td>
+                    <td className="tabular-nums" style={{ fontWeight: 600 }}>₹{row.recoveryValueINR.toLocaleString('en-IN')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* Department Circularity Scorecard */}
+      {esgReport?.departmentScorecard && (
+        <div className="card">
+          <div className="card-header">
+            <h3 className="card-title">Department Circularity &amp; ESG Scorecard</h3>
+          </div>
+          <div className="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Department</th>
+                  <th>Location</th>
+                  <th>Devices</th>
+                  <th>Asset Value</th>
+                  <th>Avg Condition</th>
+                  <th>Hazardous</th>
+                  <th>Circular Rate</th>
+                  <th>CO₂e Avoided</th>
+                </tr>
+              </thead>
+              <tbody>
+                {esgReport.departmentScorecard.map((dp) => (
+                  <tr key={dp.dept_id}>
+                    <td style={{ fontWeight: 700 }}>{dp.dept_name}</td>
+                    <td style={{ fontSize: '0.8rem', color: '#64748B' }}>{dp.building}</td>
+                    <td className="tabular-nums" style={{ fontWeight: 700 }}>{dp.totalDevices}</td>
+                    <td className="tabular-nums">₹{dp.totalAssetValue.toLocaleString('en-IN')}</td>
+                    <td className="tabular-nums">{dp.avgCondition}/10</td>
+                    <td className="tabular-nums">
+                      {dp.hazardousCount > 0 ? (
+                        <span style={{ background: '#FEE2E2', color: '#DC2626', padding: '2px 7px', borderRadius: '8px', fontSize: '0.72rem', fontWeight: 700 }}>
+                          {dp.hazardousCount}
+                        </span>
+                      ) : (
+                        '0'
+                      )}
+                    </td>
+                    <td className="tabular-nums" style={{ fontWeight: 700, color: dp.circularityRatePct >= 50 ? '#059669' : '#D97706' }}>
+                      {dp.circularityRatePct}%
+                    </td>
+                    <td className="tabular-nums" style={{ fontWeight: 600 }}>{dp.co2SavedKg} kg</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       )}
 
       {/* Filter Header */}
-      <div className="card" style={{ padding: '16px', marginBottom: '20px' }}>
+      <div className="card no-print" style={{ padding: '16px', marginBottom: '20px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '10px' }}>
           <div>
             <label style={{ fontSize: '0.76rem', fontWeight: 600, color: '#64748B', display: 'block', marginBottom: '4px' }}>Department</label>
@@ -197,6 +346,7 @@ export default function ReportsAnalytics() {
       <div className="card">
         <div className="card-header">
           <h3 className="card-title">Filtered Equipment Audit Records ({reportData.length})</h3>
+          {loading && <span style={{ fontSize: '0.78rem', color: '#64748B' }}>Refreshing...</span>}
         </div>
 
         <div className="table-responsive">
@@ -204,7 +354,7 @@ export default function ReportsAnalytics() {
             <thead>
               <tr>
                 <th>Device ID</th>
-                <th>Brand & Model</th>
+                <th>Brand &amp; Model</th>
                 <th>Category</th>
                 <th>Department</th>
                 <th>Lifecycle Status</th>
@@ -225,8 +375,8 @@ export default function ReportsAnalytics() {
                   <td>{d.category}</td>
                   <td>{d.dept_name}</td>
                   <td><StatusBadge status={d.current_status} /></td>
-                  <td>{d.condition_score}/10</td>
-                  <td style={{ fontWeight: 600 }}>Rs. {parseFloat(d.estimated_value || 0).toLocaleString()}</td>
+                  <td className="tabular-nums">{d.condition_score}/10</td>
+                  <td className="tabular-nums" style={{ fontWeight: 600 }}>₹{parseFloat(d.estimated_value || 0).toLocaleString('en-IN')}</td>
                   <td>
                     {d.recommendation ? (
                       <span style={{ fontWeight: 700, fontSize: '0.78rem', color: '#059669' }}>{d.recommendation}</span>

@@ -17,6 +17,7 @@ const recyclerController = require('../controllers/recyclerController');
 const disposalController = require('../controllers/disposalController');
 const certificateController = require('../controllers/certificateController');
 const reportController = require('../controllers/reportController');
+const dbmsController = require('../controllers/dbmsController');
 
 // -----------------------------------------------------------------------------
 // Public / Auth Routes
@@ -90,6 +91,11 @@ router.get('/certificates', certificateController.listCertificates);
 
 // Reports & Analytics
 router.get('/reports/summary', reportController.getDashboardSummary);
+router.get('/reports/esg', reportController.getEsgComplianceReport);
 router.get('/reports/lifecycle', reportController.getFilteredLifecycleReport);
+
+// DBMS Schema & SQL Explorer
+router.get('/dbms/overview', dbmsController.getDbmsOverview);
+router.post('/dbms/query', dbmsController.runReadOnlyQuery);
 
 module.exports = router;
