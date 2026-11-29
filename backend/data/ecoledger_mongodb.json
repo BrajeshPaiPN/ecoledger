@@ -1,0 +1,331 @@
+{
+  "inspection_docs": {
+    "INSP-001": {
+      "deviceId": "DEV-2026-0001",
+      "inspectionId": "INSP-001",
+      "hardwareSpecs": {
+        "cpu": "Intel Core i5-1145G7 @ 2.60GHz",
+        "ram": "16 GB DDR4-3200",
+        "storage": "512 GB NVMe SSD (Health: 98%)",
+        "batterySpecs": "4-cell 63Wh ExpressCharge",
+        "screenCondition": "FHD IPS Non-touch, Zero dead pixels",
+        "portIntegrity": "USB-C Thunderbolt 4 port functional"
+      },
+      "componentChecklist": [
+        {
+          "component": "Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "Voltage rails stable"
+        },
+        {
+          "component": "Cooling Fan",
+          "status": "DEGRADED",
+          "notes": "Bearing rattle at 4000+ RPM"
+        },
+        {
+          "component": "Keyboard",
+          "status": "OPERATIONAL",
+          "notes": "All keys registering"
+        },
+        {
+          "component": "Battery",
+          "status": "OPERATIONAL",
+          "notes": "Health at 78%, cycle count 340"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": true,
+        "containsMercury": false,
+        "containsLead": false,
+        "batterySwollen": false,
+        "leakageDetected": false,
+        "radiationOrHeavyMetals": false
+      },
+      "diagnostics": {
+        "batteryWearPct": 22,
+        "thermalThrottling": true,
+        "errorCodes": [
+          "THERMAL_EVENT_CPU_98C"
+        ],
+        "powerDrawWatts": 45
+      },
+      "technicianObservations": "Recommended thermal repasting with Noctua NT-H2 and heatsink cleanout. Unit has 3+ years operational life remaining.",
+      "updatedAt": "2026-11-29T07:23:09.373Z"
+    },
+    "INSP-004": {
+      "deviceId": "DEV-2026-0004",
+      "inspectionId": "INSP-004",
+      "hardwareSpecs": {
+        "cpu": "Microcontroller Logic Board",
+        "ram": "Embedded",
+        "storage": "Flash EEPROM",
+        "batterySpecs": "48V Sealed Lead Acid (SLA) String",
+        "screenCondition": "LCD Status Display Cracked",
+        "portIntegrity": "Terminal blocks showing sulfur oxidation"
+      },
+      "componentChecklist": [
+        {
+          "component": "Transformer",
+          "status": "DEGRADED",
+          "notes": "High winding resistance"
+        },
+        {
+          "component": "Battery Bank",
+          "status": "DAMAGED",
+          "notes": "Physical rupture and acid venting"
+        },
+        {
+          "component": "Inverter Board",
+          "status": "DEFECTIVE",
+          "notes": "MOSFET array blown"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": false,
+        "containsMercury": false,
+        "containsLead": true,
+        "batterySwollen": true,
+        "leakageDetected": true,
+        "radiationOrHeavyMetals": true
+      },
+      "diagnostics": {
+        "batteryWearPct": 100,
+        "thermalThrottling": false,
+        "errorCodes": [
+          "BATTERY_DISCONNECT_FAULT",
+          "ACID_LEAK_SENSOR_TRIGGER"
+        ],
+        "powerDrawWatts": 0
+      },
+      "technicianObservations": "DANGER: Device has breached containment. Handled under hazardous materials protocol. DO NOT ATTEMPT REPAIR.",
+      "updatedAt": "2026-11-29T07:23:09.374Z"
+    },
+    "INSP-344680": {
+      "deviceId": "DEV-2026-6572",
+      "inspectionId": "INSP-344680",
+      "hardwareSpecs": {
+        "cpu": "AMD Ryzen 5 PRO 6650U",
+        "ram": "16GB LPDDR5",
+        "storage": "512GB SSD"
+      },
+      "componentChecklist": [
+        {
+          "component": "Motherboard",
+          "status": "OPERATIONAL",
+          "notes": "OK"
+        },
+        {
+          "component": "Keyboard",
+          "status": "DEGRADED",
+          "notes": "Spacebar sticking"
+        }
+      ],
+      "hazardousMaterials": {
+        "containsLithium": true,
+        "batterySwollen": false
+      },
+      "diagnostics": {},
+      "photos": [],
+      "technicianObservations": "Requires keyboard module replacement",
+      "updatedAt": "2026-11-29T07:29:04.693Z"
+    }
+  },
+  "repair_docs": {
+    "REP-001": {
+      "deviceId": "DEV-2026-0001",
+      "repairId": "REP-001",
+      "technicianId": "TECH-001",
+      "diagnosticSteps": [
+        {
+          "stepNumber": 1,
+          "action": "Bench thermal scan under FurMark stress",
+          "observation": "CPU peaked at 99C within 4 minutes",
+          "passed": false
+        },
+        {
+          "stepNumber": 2,
+          "action": "Disassembly and heat pipe examination",
+          "observation": "Dry Arctic Silver residue, dust clogging exhaust fins",
+          "passed": true
+        },
+        {
+          "stepNumber": 3,
+          "action": "Replacement of OEM fan module",
+          "observation": "RPM speed sensor responsive at 2200-5400 RPM",
+          "passed": true
+        }
+      ],
+      "partsReplacedDetails": [
+        {
+          "partName": "Dell 5420 Fan & Copper Heatsink",
+          "partNumber": "09H8N3",
+          "supplier": "Dell India Spares",
+          "unitCost": 4500,
+          "warrantyPeriodMonths": 12
+        },
+        {
+          "partName": "Thermal Interface Material (Noctua NT-H2)",
+          "partNumber": "NT-H2-3.5g",
+          "supplier": "Authorized Distributor",
+          "unitCost": 300,
+          "warrantyPeriodMonths": 0
+        }
+      ],
+      "qualityAssuranceChecklist": [
+        {
+          "testItem": "BIOS Hardware Diagnostics",
+          "passed": true,
+          "testedBy": "Brajesh Pai"
+        },
+        {
+          "testItem": "Thermal limit under 80C under 100% load",
+          "passed": true,
+          "testedBy": "Brajesh Pai"
+        },
+        {
+          "testItem": "Chassis ground continuity test",
+          "passed": true,
+          "testedBy": "Brajesh Pai"
+        }
+      ],
+      "benchTestDurationMinutes": 120,
+      "postRepairThermalsCelsius": 68,
+      "notes": "Unit performance fully restored to factory specifications.",
+      "updatedAt": "2026-11-29T07:23:09.392Z"
+    },
+    "REP-344725": {
+      "deviceId": "DEV-2026-6572",
+      "repairId": "REP-344725",
+      "technicianId": "TECH-001",
+      "diagnosticSteps": [],
+      "partsReplacedDetails": [],
+      "qualityAssuranceChecklist": [],
+      "benchTestDurationMinutes": 60,
+      "postRepairThermalsCelsius": 65,
+      "notes": "All 84 keys verified working. Bench test passed 100%.",
+      "updatedAt": "2026-11-29T07:29:04.742Z"
+    }
+  },
+  "audit_docs": [
+    {
+      "eventId": "EVT-1795937344658-603",
+      "deviceId": "DEV-2026-6572",
+      "eventType": "DEVICE_REGISTRATION",
+      "actor": {
+        "userId": "USR-001",
+        "username": "admin",
+        "role": "ADMIN",
+        "ipAddress": "127.0.0.1"
+      },
+      "action": "Status change: REGISTERED -> REGISTERED",
+      "stateTransition": {
+        "fromStatus": "REGISTERED",
+        "toStatus": "REGISTERED"
+      },
+      "payloadSnapshot": {
+        "details": "New device registered: Lenovo ThinkPad T14 Gen 3 (S/N: TEST-DEV-SN-4621) for department DEPT-CSE",
+        "metadataHash": "31ac687673142b4b7a5cb6480eafa29cf188785b6f65c4d398cc6f3daade176b"
+      },
+      "cryptographicHash": "31ac687673142b4b7a5cb6480eafa29cf188785b6f65c4d398cc6f3daade176b",
+      "blockchainSyncStatus": "NOT_REQUIRED",
+      "_id": "audit_1795937344674_85buey",
+      "timestamp": "2026-11-29T07:29:04.674Z"
+    },
+    {
+      "eventId": "EVT-1795937344718-552",
+      "deviceId": "DEV-2026-6572",
+      "eventType": "INSPECTION_COMPLETED",
+      "actor": {
+        "userId": "USR-001",
+        "username": "admin",
+        "role": "ADMIN",
+        "ipAddress": "127.0.0.1"
+      },
+      "action": "Status change: REGISTERED -> INSPECTED",
+      "stateTransition": {
+        "fromStatus": "REGISTERED",
+        "toStatus": "INSPECTED"
+      },
+      "payloadSnapshot": {
+        "details": "Inspection completed: FAIR condition. Engine recommended: REPAIR",
+        "metadataHash": "916a3d0863870bff4f1ddeae50bb55c3afd8db6685b7d74751ff27ce88f89c06"
+      },
+      "cryptographicHash": "916a3d0863870bff4f1ddeae50bb55c3afd8db6685b7d74751ff27ce88f89c06",
+      "blockchainSyncStatus": "NOT_REQUIRED",
+      "_id": "audit_1795937344719_zja90u",
+      "timestamp": "2026-11-29T07:29:04.719Z"
+    },
+    {
+      "eventId": "EVT-1795937344727-910",
+      "deviceId": "DEV-2026-6572",
+      "eventType": "REPAIR_INITIATED",
+      "actor": {
+        "userId": "USR-001",
+        "username": "admin",
+        "role": "ADMIN",
+        "ipAddress": "127.0.0.1"
+      },
+      "action": "Status change: INSPECTED -> UNDER_REPAIR",
+      "stateTransition": {
+        "fromStatus": "INSPECTED",
+        "toStatus": "UNDER_REPAIR"
+      },
+      "payloadSnapshot": {
+        "details": "Repair job REP-344725 created. Assigned to TECH-001. Problem: Keyboard spacebar replacement and contact cleaning",
+        "metadataHash": "7d5e4164a4c703fe1a5ed02504af28ead0819192b44a8e0ee3bd0c75e09e5388"
+      },
+      "cryptographicHash": "7d5e4164a4c703fe1a5ed02504af28ead0819192b44a8e0ee3bd0c75e09e5388",
+      "blockchainSyncStatus": "NOT_REQUIRED",
+      "_id": "audit_1795937344728_w4ko6p",
+      "timestamp": "2026-11-29T07:29:04.728Z"
+    },
+    {
+      "eventId": "EVT-1795937344744-901",
+      "deviceId": "DEV-2026-6572",
+      "eventType": "REPAIR_COMPLETED",
+      "actor": {
+        "userId": "USR-001",
+        "username": "admin",
+        "role": "ADMIN",
+        "ipAddress": "127.0.0.1"
+      },
+      "action": "Status change: UNDER_REPAIR -> REPAIRED",
+      "stateTransition": {
+        "fromStatus": "UNDER_REPAIR",
+        "toStatus": "REPAIRED"
+      },
+      "payloadSnapshot": {
+        "details": "Repair REP-344725 completed. Post-condition: EXCELLENT. Parts replaced: Lenovo OEM Backlit Keyboard Module (FRU 5M11D31102)",
+        "metadataHash": "5bddf0e485fc586e917a8987752df08b5c76e1b8474955b912338ce8dc48e84f"
+      },
+      "cryptographicHash": "5bddf0e485fc586e917a8987752df08b5c76e1b8474955b912338ce8dc48e84f",
+      "blockchainSyncStatus": "NOT_REQUIRED",
+      "_id": "audit_1795937344745_xv3gry",
+      "timestamp": "2026-11-29T07:29:04.745Z"
+    },
+    {
+      "eventId": "EVT-1795937344773-631",
+      "deviceId": "DEV-2026-0003",
+      "eventType": "DISPOSAL_CERTIFIED",
+      "actor": {
+        "userId": "USR-001",
+        "username": "admin",
+        "role": "ADMIN",
+        "ipAddress": "127.0.0.1"
+      },
+      "action": "Status change: READY_FOR_DISPOSAL -> RECYCLED",
+      "stateTransition": {
+        "fromStatus": "READY_FOR_DISPOSAL",
+        "toStatus": "RECYCLED"
+      },
+      "payloadSnapshot": {
+        "details": "Disposal executed via CleanEwaste Management Ltd (E-Waste Smelting & Rare Earth Metal Recovery). Certificate CERT-2026-2026-0003-6340 anchored on Polygon testnet. Tx: 0x24c691977332d5ae9a7f8536da72d64d2a7d5dcf1a8ffc89cfab0b2e298c4acb",
+        "metadataHash": "292b73a8f2aa6343f83b713fe7acc4afdeb06c51a76dc61dd37ba699e05e6fab"
+      },
+      "cryptographicHash": "292b73a8f2aa6343f83b713fe7acc4afdeb06c51a76dc61dd37ba699e05e6fab",
+      "blockchainSyncStatus": "ANCHORED",
+      "_id": "audit_1795937344774_ztaugl",
+      "timestamp": "2026-11-29T07:29:04.774Z"
+    }
+  ]
+}

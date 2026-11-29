@@ -1,0 +1,108 @@
+[
+  {
+    "inputs": [],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "string", "name": "deviceId", "type": "string" },
+      { "indexed": false, "internalType": "string", "name": "certificateNumber", "type": "string" },
+      { "indexed": true, "internalType": "bytes32", "name": "certificateHash", "type": "bytes32" },
+      { "indexed": false, "internalType": "string", "name": "recyclerId", "type": "string" },
+      { "indexed": false, "internalType": "string", "name": "disposalMethod", "type": "string" },
+      { "indexed": false, "internalType": "uint256", "name": "timestamp", "type": "uint256" },
+      { "indexed": true, "internalType": "address", "name": "recordedBy", "type": "address" }
+    ],
+    "name": "CertificateRecorded",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "internalType": "string", "name": "deviceId", "type": "string" },
+      { "indexed": false, "internalType": "string", "name": "certificateNumber", "type": "string" },
+      { "indexed": false, "internalType": "string", "name": "reason", "type": "string" },
+      { "indexed": false, "internalType": "uint256", "name": "timestamp", "type": "uint256" },
+      { "indexed": true, "internalType": "address", "name": "revokedBy", "type": "address" }
+    ],
+    "name": "CertificateRevoked",
+    "type": "event"
+  },
+  {
+    "inputs": [
+      { "internalType": "string", "name": "_deviceId", "type": "string" },
+      { "internalType": "string", "name": "_certificateNumber", "type": "string" },
+      { "internalType": "bytes32", "name": "_certificateHash", "type": "bytes32" },
+      { "internalType": "string", "name": "_recyclerId", "type": "string" },
+      { "internalType": "string", "name": "_disposalMethod", "type": "string" }
+    ],
+    "name": "recordDisposal",
+    "outputs": [{ "internalType": "bool", "name": "", "type": "bool" }],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "internalType": "string", "name": "_deviceId", "type": "string" },
+      { "internalType": "bytes32", "name": "_certificateHash", "type": "bytes32" }
+    ],
+    "name": "verifyCertificate",
+    "outputs": [
+      { "internalType": "bool", "name": "isValid", "type": "bool" },
+      { "internalType": "bool", "name": "isRevoked", "type": "bool" },
+      { "internalType": "uint256", "name": "timestamp", "type": "uint256" },
+      { "internalType": "uint256", "name": "blockNumber", "type": "uint256" },
+      { "internalType": "address", "name": "recordedBy", "type": "address" },
+      { "internalType": "string", "name": "certificateNumber", "type": "string" },
+      { "internalType": "string", "name": "recyclerId", "type": "string" },
+      { "internalType": "string", "name": "disposalMethod", "type": "string" }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "string", "name": "_deviceId", "type": "string" }],
+    "name": "getDisposalRecord",
+    "outputs": [
+      {
+        "components": [
+          { "internalType": "string", "name": "certificateNumber", "type": "string" },
+          { "internalType": "string", "name": "deviceId", "type": "string" },
+          { "internalType": "bytes32", "name": "certificateHash", "type": "bytes32" },
+          { "internalType": "string", "name": "recyclerId", "type": "string" },
+          { "internalType": "string", "name": "disposalMethod", "type": "string" },
+          { "internalType": "uint256", "name": "timestamp", "type": "uint256" },
+          { "internalType": "uint256", "name": "blockNumber", "type": "uint256" },
+          { "internalType": "address", "name": "recordedBy", "type": "address" },
+          { "internalType": "bool", "name": "exists", "type": "bool" },
+          { "internalType": "bool", "name": "isRevoked", "type": "bool" },
+          { "internalType": "string", "name": "revocationReason", "type": "string" }
+        ],
+        "internalType": "struct EcoLedgerDisposalRegistry.DisposalRecord",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "bytes32", "name": "_certificateHash", "type": "bytes32" }],
+    "name": "isHashRegistered",
+    "outputs": [{ "internalType": "bool", "name": "", "type": "bool" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "internalType": "string", "name": "_deviceId", "type": "string" },
+      { "internalType": "string", "name": "_reason", "type": "string" }
+    ],
+    "name": "revokeCertificate",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "DEV-2026-0006": {
+    "deviceId": "DEV-2026-0006",
+    "certificateNumber": "CERT-2026-0006-POLY",
+    "certificateHash": "0xb7e19131f1f037efee2cb50b63dd9cfb375cf5ba3c695e9cb3914dbf2872f569",
+    "recyclerId": "REC-001",
+    "disposalMethod": "CERTIFIED_LEADED_GLASS_RECOVERY",
+    "txHash": "0xe284a3518db184fd8eba796e92e620043d9a2bbaee16121e0c3b0b6926bbbedb",
+    "blockNumber": 14288339,
+    "timestamp": 1795936989,
+    "contractAddress": "0x71C67E7aE21f375f4B9994c6E4B172839bBeF09B",
+    "recordedBy": "0x9E7bC4D264f2F2f6FeA4C982C98EbFA86756C5bA",
+    "network": "Polygon Amoy Testnet",
+    "chainId": 80002,
+    "isRevoked": false,
+    "gasUsed": "72540"
+  },
+  "DEV-2026-0003": {
+    "deviceId": "DEV-2026-0003",
+    "certificateNumber": "CERT-2026-2026-0003-6340",
+    "certificateHash": "0x1717c156de122e1a3f6c9de1212b6fe7bc177e112d0fa29d8be8c66b23a0449c",
+    "recyclerId": "REC-001",
+    "disposalMethod": "E-Waste Smelting & Rare Earth Metal Recovery",
+    "txHash": "0x24c691977332d5ae9a7f8536da72d64d2a7d5dcf1a8ffc89cfab0b2e298c4acb",
+    "blockNumber": 14286258,
+    "timestamp": 1795937344,
+    "contractAddress": "0x71C67E7aE21f375f4B9994c6E4B172839bBeF09B",
+    "recordedBy": "0x9E7bC4D264f2F2f6FeA4C982C98EbFA86756C5bA",
+    "network": "Polygon Amoy Testnet",
+    "chainId": 80002,
+    "isRevoked": false,
+    "gasUsed": "72540"
+  }
+}
