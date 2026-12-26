@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { deviceAPI, departmentAPI } from '../services/api';
+import { useToast } from '../context/ToastContext';
 import { PlusCircle, QrCode, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export default function DeviceRegistration({ setActivePage, setSelectedDeviceId }) {
+  const toast = useToast();
   const [departments, setDepartments] = useState([]);
   const [types, setTypes] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -66,9 +68,10 @@ export default function DeviceRegistration({ setActivePage, setSelectedDeviceId 
 
       if (res.data.success) {
         setSuccessResult(res.data);
+        toast.success(`Registered ${res.data.deviceId} with QR tag`);
       }
     } catch (err) {
-      alert(err.response?.data?.error || err.message || 'Registration failed');
+      toast.error(err.response?.data?.error || err.message || 'Registration failed');
     } finally {
       setLoading(false);
     }

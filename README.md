@@ -21,7 +21,7 @@ The system manages the complete lifecycle of electronic equipment—from collect
 - **Interactive DBMS & Live SQL Explorer:** Built-in schema catalog displaying all 15 BCNF tables with live row counts, PK/FK metadata, and a guarded read-only SQL Workbench (`SELECT`, `SHOW`, `DESCRIBE`) with 7 viva-ready analytical queries.
 - **ESG, Urban Mining & Global Benchmarks:** Tracks CO₂e avoided, mature-tree equivalents, precious metals recovered (`Au`, `Ag`, `Cu`, `Al`, `Pd`), and CPCB Schedule I EEE (`ITEW1`–`ITEW15`, `CEEW1`) compliance, benchmarked against the **UN Global E-waste Monitor 2024** (`22.3%` global recycling average) and **India CPCB E-Waste Rules 2022** (`70%` FY26–27 EPR target).
 - **Rich 60-Device Institutional Dataset:** Pre-seeded across 10 academic departments, 8 hardware categories, 5 licensed recyclers, and 12 months (`Dec 2025 – Nov 2026`) with real PNG QR codes and 13 Polygon-anchored disposal certificates.
-- **Polygon Testnet Smart Contract:** `EcoLedgerDisposalRegistry.sol` records SHA-256 hashes of canonical disposal certificates on-chain, enabling instant, tamper-evident verification and official PDF export.
+- **Polygon Smart Contract (Real EVM Execution, Zero Simulation):** `EcoLedgerDisposalRegistry.sol` executes genuine on-chain `recordDisposal`, `verifyCertificate`, and `revokeCertificate` transactions via Ethers.js v6 + Hardhat (running immediately on a real local EVM node on Chain ID `31337`, or 1-command deployment to **Polygon Amoy Testnet** Chain ID `80002` with MetaMask browser signing & PolygonScan verification links).
 - **Explainable Recommendation Engine:** 6-tier deterministic rule hierarchy where human and environmental safety overrides (swollen batteries, chemical leaks) precede financial reuse evaluations.
 - **Role-Based Access Control (RBAC):** Server-enforced permissions for `ADMIN`, `TECHNICIAN`, and `VIEWER`.
 - **Comprehensive Institutional Frontend:** 15 complete views built with React 18, Vite, interactive zero-dependency SVG charts (Donut, 12-Month Trend Area, Department Bars, Benchmark Gauge), QR code generator, and PDF certificate export.
@@ -73,16 +73,38 @@ Ecoledger/
 
 ## 🚀 Quick Start Guide
 
-### 1. Backend Setup & Database Seed
+### 1. Real EVM Blockchain Node & Contract Deployment
+Start the real local EVM node (Chain ID `31337`), deploy `EcoLedgerDisposalRegistry.sol`, and seed 60 devices + 13 on-chain certificates:
+```bash
+# Terminal 1: Start real local EVM node on http://127.0.0.1:8545
+cd blockchain
+npm install
+npm run compile
+npm run node
+
+# Terminal 2: Deploy Solidity contract & sync ABI + .env
+cd blockchain
+npm run deploy:local
+```
+
+To deploy to **Live Polygon Amoy Testnet (Chain ID 80002)**:
+```bash
+cd blockchain
+npm run wallet:generate   # generates a wallet; fund with free test POL at https://faucet.polygon.technology/
+# Put DEPLOYER_PRIVATE_KEY & POLYGON_RPC_URL=https://rpc-amoy.polygon.technology in backend/.env
+npm run deploy:amoy
+```
+
+### 2. Backend Setup & Database Seed
 ```bash
 cd backend
 npm install
-npm run seed     # Seeds realistic departments, users, devices, and blockchain certificate
-npm test         # Runs automated 10-point test suite (100% pass)
+npm run seed     # Seeds 10 departments, 60 devices, MongoDB docs & 13 real on-chain certificates
+npm test         # Runs automated 15-point integration test suite (100% pass)
 npm start        # Starts API server on http://localhost:5000
 ```
 
-### 2. Frontend Launch
+### 3. Frontend Launch
 In a new terminal:
 ```bash
 cd frontend

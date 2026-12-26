@@ -2,6 +2,15 @@ const db = require('../database/dbAdapter');
 const blockchainService = require('../services/blockchainService');
 const certificateService = require('../services/certificateService');
 
+exports.getBlockchainStatus = async (req, res) => {
+  try {
+    const status = await blockchainService.getChainStatus();
+    res.json({ success: true, ...status });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+};
+
 exports.listCertificates = async (req, res) => {
   try {
     const [rows] = await db.query(
@@ -14,7 +23,11 @@ exports.listCertificates = async (req, res) => {
        JOIN recyclers r ON d.recycler_id = r.recycler_id
        ORDER BY c.issued_at DESC`
     );
-    res.json({ success: true, count: rows.length, certificates: rows });
+    const enriched = rows.map((row) => ({
+      ...row,
+      explorerTxUrl: blockchainService.getExplorerTxUrl(row.on_chain_tx_hash),
+    }));
+    res.json({ success: true, count: enriched.length, certificates: enriched });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
   }
@@ -26,11 +39,11 @@ exports.verifyCertificate = async (req, res) => {
 
     let targetDeviceId = deviceId;
     let targetHash = certificateHash;
+    let knownTxHash = null;
 
-    // If only certificateNumber was passed, look up hash and device
     if (!targetHash && certificateNumber) {
       const [rows] = await db.query(
-        `SELECT c.certificate_hash, d.device_id 
+        `SELECT c.certificate_hash, c.on_chain_tx_hash, d.device_id
          FROM disposal_certificates c
          JOIN disposals d ON c.disposal_id = d.disposal_id
          WHERE c.certificate_number = ?`,
@@ -38,7 +51,16 @@ exports.verifyCertificate = async (req, res) => {
       );
       if (rows && rows.length > 0) {
         targetHash = rows[0].certificate_hash;
+        knownTxHash = rows[0].on_chain_tx_hash;
         if (!targetDeviceId) targetDeviceId = rows[0].device_id;
+      }
+    } else if (targetDeviceId) {
+      const [rows] = await db.query(
+        `SELECT on_chain_tx_hash FROM disposals WHERE device_id = ? LIMIT 1`,
+        [targetDeviceId]
+      );
+      if (rows && rows.length > 0) {
+        knownTxHash = rows[0].on_chain_tx_hash;
       }
     }
 
@@ -49,14 +71,21 @@ exports.verifyCertificate = async (req, res) => {
       });
     }
 
-    // Verify on blockchain (Polygon Testnet / Simulated Node)
     const verification = await blockchainService.verifyDisposalCertificate(targetDeviceId, targetHash);
+    if (knownTxHash) {
+      verification.txHash = knownTxHash;
+      verification.explorerTxUrl = blockchainService.getExplorerTxUrl(knownTxHash);
+    }
 
-    // Update status in relational database if verified
     if (verification.isValid) {
       await db.query(
         'UPDATE disposal_certificates SET verification_status = ? WHERE certificate_hash = ?',
         ['VERIFIED', targetHash]
+      );
+    } else if (verification.isRevoked) {
+      await db.query(
+        'UPDATE disposal_certificates SET verification_status = ? WHERE certificate_hash = ?',
+        ['REVOKED', verification.recordedHash || targetHash]
       );
     }
 
@@ -70,9 +99,38 @@ exports.verifyCertificate = async (req, res) => {
   }
 };
 
+exports.revokeCertificate = async (req, res) => {
+  try {
+    const { deviceId } = req.params;
+    const { reason } = req.body;
+    if (!reason || !String(reason).trim()) {
+      return res.status(400).json({ success: false, error: 'Revocation reason is required.' });
+    }
+
+    const receipt = await blockchainService.revokeDisposalCertificate(deviceId, String(reason).trim());
+
+    const [dspRows] = await db.query('SELECT disposal_id FROM disposals WHERE device_id = ?', [deviceId]);
+    if (dspRows && dspRows.length > 0) {
+      await db.query(
+        'UPDATE disposal_certificates SET verification_status = ? WHERE disposal_id = ?',
+        ['REVOKED', dspRows[0].disposal_id]
+      );
+    }
+
+    res.json({
+      success: true,
+      message: `Certificate for '${deviceId}' revoked on-chain.`,
+      receipt,
+    });
+  } catch (err) {
+    console.error('[certificateController.revokeCertificate]', err);
+    res.status(500).json({ success: false, error: err.message });
+  }
+};
+
 exports.downloadPdfCertificate = async (req, res) => {
   try {
-    const { id } = req.params; // certificateId or certificateNumber or disposalId
+    const { id } = req.params;
 
     const [rows] = await db.query(
       `SELECT c.*, d.method, d.disposal_date, d.remarks as disposal_remarks,
@@ -95,7 +153,6 @@ exports.downloadPdfCertificate = async (req, res) => {
 
     const cert = rows[0];
 
-    // Generate QR code data URL for inclusion
     const qrPayload = JSON.stringify({
       certNum: cert.certificate_number,
       deviceId: cert.device_id,
@@ -124,6 +181,8 @@ exports.downloadPdfCertificate = async (req, res) => {
       txHash: cert.on_chain_tx_hash,
       blockNumber: cert.block_number,
       contractAddress: cert.contract_address,
+      network: blockchainService.networkName,
+      chainId: blockchainService.chainId,
       qrCodeDataUrl,
     };
 

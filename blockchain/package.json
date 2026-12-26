@@ -1,0 +1,19 @@
+{
+  "name": "ecoledger-blockchain",
+  "version": "1.0.0",
+  "description": "EcoLedger Solidity Smart Contract Toolchain for Polygon Amoy & Local EVM",
+  "scripts": {
+    "compile": "hardhat compile",
+    "node": "hardhat node --hostname 127.0.0.1 --port 8545",
+    "deploy:local": "hardhat run deploy.js --network localhost",
+    "deploy:amoy": "hardhat run deploy.js --network polygonAmoy",
+    "wallet:generate": "node generateWallet.js",
+    "balance:amoy": "node checkAmoyBalance.js"
+  },
+  "dependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.0.8",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.13.4",
+    "hardhat": "^2.22.18"
+  }
+}

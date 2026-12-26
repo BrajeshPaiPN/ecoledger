@@ -620,14 +620,6 @@ class DatabaseAdapter {
     } catch (e) {
       // ignore if mongoose not connected
     }
-
-    // Reset simulated blockchain ledger
-    const ledgerPath = path.join(__dirname, '../data/simulated_blockchain.json');
-    try {
-      fs.writeFileSync(ledgerPath, JSON.stringify({}, null, 2));
-    } catch (e) {
-      // ignore
-    }
   }
 
   getTableMetadata() {

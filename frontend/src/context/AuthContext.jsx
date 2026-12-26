@@ -8,17 +8,53 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const storedUser = localStorage.getItem('ecoledger_user');
-    const token = localStorage.getItem('ecoledger_token');
+    let active = true;
 
-    if (storedUser && token) {
-      try {
-        setUser(JSON.parse(storedUser));
-      } catch (e) {
-        localStorage.removeItem('ecoledger_user');
-      }
+    if (window.location.pathname === '/login') {
+      window.history.replaceState({}, '', '/');
     }
-    setLoading(false);
+
+    const token = localStorage.getItem('ecoledger_token');
+    if (!token) {
+      localStorage.removeItem('ecoledger_user');
+      setLoading(false);
+      return undefined;
+    }
+
+    authAPI
+      .getCurrentUser()
+      .then((res) => {
+        if (!active) return;
+        if (res.data?.success && res.data.user) {
+          localStorage.setItem('ecoledger_user', JSON.stringify(res.data.user));
+          setUser(res.data.user);
+        } else {
+          localStorage.removeItem('ecoledger_token');
+          localStorage.removeItem('ecoledger_user');
+          setUser(null);
+        }
+      })
+      .catch(() => {
+        if (!active) return;
+        localStorage.removeItem('ecoledger_token');
+        localStorage.removeItem('ecoledger_user');
+        setUser(null);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleAuthExpired = () => {
+      setUser(null);
+    };
+    window.addEventListener('ecoledger:auth-expired', handleAuthExpired);
+    return () => window.removeEventListener('ecoledger:auth-expired', handleAuthExpired);
   }, []);
 
   const login = async (username, password) => {
@@ -27,6 +63,9 @@ export const AuthProvider = ({ children }) => {
       const { token, user: userData } = res.data;
       localStorage.setItem('ecoledger_token', token);
       localStorage.setItem('ecoledger_user', JSON.stringify(userData));
+      if (window.location.pathname !== '/') {
+        window.history.replaceState({}, '', '/');
+      }
       setUser(userData);
       return userData;
     }

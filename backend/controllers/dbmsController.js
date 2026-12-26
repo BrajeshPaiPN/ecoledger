@@ -124,14 +124,18 @@ exports.getDbmsOverview = async (req, res) => {
     }
 
     const docCounts = db.getDocumentCounts();
-    const ledger = blockchainService.getSimulatedLedger();
+    const onChainRecords = await blockchainService.getOnChainRecordCount();
+    const chainStatus = await blockchainService.getChainStatus();
 
     res.json({
       success: true,
       engineInfo: {
         mysqlMode: db.isLiveMySQL ? 'LIVE_MYSQL_8.0' : 'RESILIENT_RELATIONAL_ENGINE',
         mongoMode: mongoose.connection.readyState === 1 ? 'LIVE_MONGODB_ATLAS' : 'RESILIENT_DOCUMENT_STORE',
-        blockchainMode: blockchainService.isLiveConnected ? 'LIVE_POLYGON_AMOY' : 'SIMULATED_POLYGON_LEDGER',
+        blockchainMode: blockchainService.mode,
+        chainId: chainStatus.chainId,
+        contractAddress: chainStatus.contractAddress,
+        currentBlockNumber: chainStatus.currentBlockNumber,
         normalizationForm: 'BCNF (Boyce-Codd Normal Form)',
         totalTables: tables.length,
         viewsCount: 3,
@@ -139,7 +143,7 @@ exports.getDbmsOverview = async (req, res) => {
       tables,
       mongoCollections: {
         ...docCounts,
-        blockchainAnchors: Object.keys(ledger || {}).length,
+        blockchainAnchors: onChainRecords,
       },
       presetQueries: PRESET_QUERIES,
     });

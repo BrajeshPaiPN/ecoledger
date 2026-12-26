@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { transferAPI, deviceAPI } from '../services/api';
+import { useToast } from '../context/ToastContext';
 import Modal from '../components/Modal';
 import { ArrowRightLeft, PlusCircle } from 'lucide-react';
 
 export default function CustodyTransfers({ setActivePage, setSelectedDeviceId }) {
+  const toast = useToast();
   const [transfers, setTransfers] = useState([]);
   const [eligibleDevices, setEligibleDevices] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -64,9 +66,10 @@ export default function CustodyTransfers({ setActivePage, setSelectedDeviceId })
         setHandoverBy('');
         setReason('');
         fetchTransfers();
+        toast.success('Custody transfer recorded');
       }
     } catch (err) {
-      alert(err.response?.data?.error || err.message || 'Transfer failed');
+      toast.error(err.response?.data?.error || err.message || 'Transfer failed');
     }
   };
 

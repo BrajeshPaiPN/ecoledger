@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { repairAPI, deviceAPI } from '../services/api';
+import { useToast } from '../context/ToastContext';
 import Modal from '../components/Modal';
 import { Wrench, CheckCircle, PlusCircle, AlertCircle, Clock, CheckCircle2 } from 'lucide-react';
 
 export default function RepairManagement({ deviceId, setActivePage, setSelectedDeviceId }) {
+  const toast = useToast();
   const [repairs, setRepairs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('');
@@ -69,9 +71,10 @@ export default function RepairManagement({ deviceId, setActivePage, setSelectedD
         setIsCreateOpen(false);
         setProblemDescription('');
         fetchRepairs();
+        toast.success('Repair work order created');
       }
     } catch (err) {
-      alert(err.response?.data?.error || err.message || 'Failed to create repair job');
+      toast.error(err.response?.data?.error || err.message || 'Failed to create repair job');
     }
   };
 
@@ -103,9 +106,10 @@ export default function RepairManagement({ deviceId, setActivePage, setSelectedD
       if (res.data.success) {
         setSelectedRepair(null);
         fetchRepairs();
+        toast.success(`Repair marked as ${newStatus}`);
       }
     } catch (err) {
-      alert(err.response?.data?.error || err.message || 'Failed to update repair status');
+      toast.error(err.response?.data?.error || err.message || 'Failed to update repair status');
     }
   };
 

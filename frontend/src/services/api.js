@@ -16,16 +16,29 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Handle expired tokens
+// Handle expired or invalid tokens without breaking login errors or React state
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response && error.response.status === 401) {
+    const status = error.response?.status;
+    const requestUrl = error.config?.url || '';
+    const errMsg = String(error.response?.data?.error || '').toLowerCase();
+    const isLoginRequest = requestUrl.includes('/auth/login');
+    const isTokenFailure =
+      status === 401 ||
+      (status === 403 &&
+        (errMsg.includes('token') || errMsg.includes('session') || errMsg.includes('expired')));
+
+    if (!isLoginRequest && isTokenFailure) {
       localStorage.removeItem('ecoledger_token');
       localStorage.removeItem('ecoledger_user');
-      if (window.location.pathname !== '/login') {
-        window.location.href = '/login';
-      }
+      window.dispatchEvent(
+        new CustomEvent('ecoledger:auth-expired', {
+          detail: {
+            message: error.response?.data?.error || 'Session expired. Please sign in again.',
+          },
+        })
+      );
     }
     return Promise.reject(error);
   }
@@ -94,13 +107,19 @@ export const recyclerAPI = {
 export const disposalAPI = {
   list: () => api.get('/disposals'),
   getById: (id) => api.get(`/disposals/${id}`),
+  prepare: (data) => api.post('/disposals/prepare', data),
   createAndAnchor: (data) => api.post('/disposals', data),
 };
 
 export const certificateAPI = {
   list: () => api.get('/certificates'),
   verify: (data) => api.post('/certificates/verify', data),
+  revoke: (deviceId, reason) => api.post(`/certificates/${deviceId}/revoke`, { reason }),
   downloadPdfUrl: (id) => `/api/certificates/${id}/pdf`,
+};
+
+export const blockchainAPI = {
+  getStatus: () => api.get('/blockchain/status'),
 };
 
 export const healthAPI = {

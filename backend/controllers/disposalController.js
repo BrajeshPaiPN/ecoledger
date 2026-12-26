@@ -1,6 +1,7 @@
 const db = require('../database/dbAdapter');
 const certificateService = require('../services/certificateService');
 const lifecycleService = require('../services/lifecycleService');
+const blockchainService = require('../services/blockchainService');
 
 exports.listDisposals = async (req, res) => {
   try {
@@ -17,9 +18,38 @@ exports.listDisposals = async (req, res) => {
        LEFT JOIN disposal_certificates c ON d.disposal_id = c.disposal_id
        ORDER BY d.disposal_date DESC`
     );
-    res.json({ success: true, count: rows.length, disposals: rows });
+    const enriched = rows.map((row) => ({
+      ...row,
+      explorerTxUrl: blockchainService.getExplorerTxUrl(row.on_chain_tx_hash),
+    }));
+    res.json({ success: true, count: enriched.length, disposals: enriched });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
+  }
+};
+
+exports.prepareDisposal = async (req, res) => {
+  try {
+    const { device_id, recycler_id, method, disposal_date } = req.body;
+    if (!device_id || !recycler_id || !method) {
+      return res.status(400).json({ success: false, error: 'Device ID, Recycler ID, and disposal method are required.' });
+    }
+    const prepared = await certificateService.prepareCanonicalCertificate({
+      deviceId: device_id,
+      recyclerId: recycler_id,
+      method,
+      disposalDate: disposal_date,
+    });
+    res.json({
+      success: true,
+      certificateNumber: prepared.certificateNumber,
+      certificateHash: prepared.certificateHash,
+      canonicalPayload: prepared.canonicalPayload,
+      contractAddress: blockchainService.contractAddress,
+      chainId: blockchainService.chainId,
+    });
+  } catch (err) {
+    res.status(400).json({ success: false, error: err.message });
   }
 };
 
@@ -31,14 +61,16 @@ exports.createDisposalAndAnchor = async (req, res) => {
       method,
       disposal_date,
       remarks = '',
-      target_status = 'RECYCLED', // or 'SPECIAL_DISPOSAL'
+      target_status = 'RECYCLED',
+      metamask_tx_hash = null,
+      certificate_number = null,
+      certificate_hash = null,
     } = req.body;
 
     if (!device_id || !recycler_id || !method) {
       return res.status(400).json({ success: false, error: 'Device ID, Recycler ID, and disposal method are required.' });
     }
 
-    // 1. Generate certificate and anchor to Polygon testnet
     const certResult = await certificateService.generateAndAnchorCertificate({
       deviceId: device_id,
       recyclerId: recycler_id,
@@ -46,22 +78,24 @@ exports.createDisposalAndAnchor = async (req, res) => {
       disposalDate: disposal_date,
       remarks,
       user: req.user,
+      metamaskTxHash: metamask_tx_hash,
+      certificateNumberOverride: certificate_number,
+      certificateHashOverride: certificate_hash,
     });
 
-    // 2. Transition device status to final terminal outcome
     const finalStatus = target_status === 'SPECIAL_DISPOSAL' ? 'SPECIAL_DISPOSAL' : 'RECYCLED';
     await lifecycleService.transitionDeviceStatus({
       deviceId: device_id,
       toStatus: finalStatus,
       eventType: 'DISPOSAL_CERTIFIED',
       performedBy: req.user ? req.user.full_name : 'Compliance Admin',
-      details: `Disposal executed via ${certResult.canonicalPayload.recyclerName} (${method}). Certificate ${certResult.certificateNumber} anchored on Polygon testnet. Tx: ${certResult.blockchainReceipt.txHash}`,
+      details: `Disposal executed via ${certResult.canonicalPayload.recyclerName} (${method}). Certificate ${certResult.certificateNumber} anchored on ${certResult.blockchainReceipt.network} (Block #${certResult.blockchainReceipt.blockNumber}). Tx: ${certResult.blockchainReceipt.txHash}`,
       user: req.user,
     });
 
     res.status(201).json({
       success: true,
-      message: `Disposal recorded and certificate anchored to Polygon testnet. Device status updated to ${finalStatus}.`,
+      message: `Disposal recorded and certificate anchored on-chain (${certResult.blockchainReceipt.network}). Device status updated to ${finalStatus}.`,
       disposalId: certResult.disposalId,
       certificateId: certResult.certificateId,
       certificateNumber: certResult.certificateNumber,
@@ -94,7 +128,12 @@ exports.getDisposalById = async (req, res) => {
       return res.status(404).json({ success: false, error: 'Disposal record not found.' });
     }
 
-    res.json({ success: true, disposal: rows[0] });
+    const disposal = {
+      ...rows[0],
+      explorerTxUrl: blockchainService.getExplorerTxUrl(rows[0].on_chain_tx_hash),
+    };
+
+    res.json({ success: true, disposal });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
   }

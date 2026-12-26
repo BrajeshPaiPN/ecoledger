@@ -39,60 +39,67 @@ export function StatusBadge({ status }) {
   }
 
   const label = status.replace(/_/g, ' ');
-  return <span className={`badge ${badgeClass}`}>{label}</span>;
+  return (
+    <span className={`badge ${badgeClass}`}>
+      <span className="badge-dot" />
+      <span>{label}</span>
+    </span>
+  );
 }
 
 export function RecommendationBadge({ type }) {
   if (!type) return null;
 
-  let bg = '#E2E8F0';
+  let bg = '#F1F5F9';
   let color = '#334155';
+  let border = '#CBD5E1';
 
   switch (type.toUpperCase()) {
     case 'REUSE':
-      bg = '#DCFCE7';
-      color = '#15803D';
+      bg = '#ECFDF5';
+      color = '#047857';
+      border = '#A7F3D0';
       break;
     case 'REPAIR':
-      bg = '#DBEAFE';
+      bg = '#EFF6FF';
       color = '#1D4ED8';
+      border = '#BFDBFE';
       break;
     case 'REFURBISH':
-      bg = '#F3E8FF';
-      color = '#7E22CE';
+      bg = '#F5F3FF';
+      color = '#6D28D9';
+      border = '#DDD6FE';
       break;
     case 'DONATE':
-      bg = '#FEF9C3';
-      color = '#A16207';
+      bg = '#FFFBEB';
+      color = '#B45309';
+      border = '#FDE68A';
       break;
     case 'RECYCLE':
-      bg = '#CCFBF1';
+      bg = '#F0FDFA';
       color = '#0F766E';
+      border = '#99F6E4';
       break;
     case 'SPECIAL DISPOSAL':
-      bg = '#FFE4E6';
+      bg = '#FFF1F2';
       color = '#BE123C';
+      border = '#FECDD3';
       break;
     default:
-      bg = '#E2E8F0';
-      color = '#334155';
+      break;
   }
 
   return (
     <span
+      className="badge"
       style={{
         backgroundColor: bg,
         color,
-        padding: '4px 10px',
-        borderRadius: '12px',
-        fontSize: '0.75rem',
-        fontWeight: '700',
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: '4px',
+        borderColor: border,
       }}
     >
-      {type}
+      <span className="badge-dot" />
+      <span>{type}</span>
     </span>
   );
 }

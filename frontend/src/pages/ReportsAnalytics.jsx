@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { reportAPI, departmentAPI, deviceAPI } from '../services/api';
+import { useToast } from '../context/ToastContext';
 import { StatusBadge } from '../components/Badge';
+import { TableSkeleton } from '../components/Skeleton';
 import { DonutChart, TrendAreaChart } from '../components/Charts';
 import { Download, Printer, FileJson, Leaf } from 'lucide-react';
 
 export default function ReportsAnalytics() {
+  const toast = useToast();
   const [reportData, setReportData] = useState([]);
   const [summary, setSummary] = useState(null);
   const [esgReport, setEsgReport] = useState(null);
@@ -94,6 +97,7 @@ export default function ReportsAnalytics() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    toast.success(`Exported ${reportData.length} records to CSV`);
   };
 
   const handleExportJSON = () => {
@@ -114,6 +118,7 @@ export default function ReportsAnalytics() {
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
+    toast.success('Exported full ESG compliance audit to JSON');
   };
 
   const categoryDonutData = Object.entries(distributions?.category || {}).map(([label, value]) => ({
@@ -128,7 +133,7 @@ export default function ReportsAnalytics() {
           <h2 style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--navy-900)' }}>
             Institutional Lifecycle Analytics &amp; CPCB Compliance Reporting
           </h2>
-          <p style={{ fontSize: '0.84rem', color: '#64748B' }}>
+          <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
             Disposition metrics, CPCB Schedule I EEE category recovery breakdown, department circularity scorecard, and audit exports.
           </p>
         </div>
@@ -153,20 +158,20 @@ export default function ReportsAnalytics() {
       {summary && (
         <div className="grid-cols-4" style={{ marginBottom: '20px' }}>
           <div className="card" style={{ padding: '16px', marginBottom: 0 }}>
-            <div style={{ fontSize: '0.74rem', color: '#64748B', fontWeight: 600 }}>TOTAL ASSETS</div>
-            <div className="tabular-nums" style={{ fontSize: '1.5rem', fontWeight: 800 }}>{summary.totalDevices}</div>
+            <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontWeight: 600 }}>TOTAL ASSETS</div>
+            <div className="tabular-nums" style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-main)' }}>{summary.totalDevices}</div>
           </div>
           <div className="card" style={{ padding: '16px', marginBottom: 0 }}>
-            <div style={{ fontSize: '0.74rem', color: '#64748B', fontWeight: 600 }}>REPAIRED / REFURBISHED</div>
-            <div className="tabular-nums" style={{ fontSize: '1.5rem', fontWeight: 800, color: '#059669' }}>{summary.repaired}</div>
+            <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontWeight: 600 }}>REPAIRED / REFURBISHED</div>
+            <div className="tabular-nums" style={{ fontSize: '1.5rem', fontWeight: 800, color: '#10B981' }}>{summary.repaired}</div>
           </div>
           <div className="card" style={{ padding: '16px', marginBottom: 0 }}>
-            <div style={{ fontSize: '0.74rem', color: '#64748B', fontWeight: 600 }}>DONATED TO OUTREACH</div>
-            <div className="tabular-nums" style={{ fontSize: '1.5rem', fontWeight: 800, color: '#7C3AED' }}>{summary.donated}</div>
+            <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontWeight: 600 }}>DONATED TO OUTREACH</div>
+            <div className="tabular-nums" style={{ fontSize: '1.5rem', fontWeight: 800, color: '#8B5CF6' }}>{summary.donated}</div>
           </div>
           <div className="card" style={{ padding: '16px', marginBottom: 0 }}>
-            <div style={{ fontSize: '0.74rem', color: '#64748B', fontWeight: 600 }}>RECYCLED &amp; CERTIFIED</div>
-            <div className="tabular-nums" style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0F766E' }}>
+            <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontWeight: 600 }}>RECYCLED &amp; CERTIFIED</div>
+            <div className="tabular-nums" style={{ fontSize: '1.5rem', fontWeight: 800, color: '#14B8A6' }}>
               {summary.recycled + summary.specialDisposal}
             </div>
           </div>
@@ -200,7 +205,7 @@ export default function ReportsAnalytics() {
               <Leaf size={18} color="#059669" />
               <h3 className="card-title">CPCB Schedule I EEE &amp; Urban Mining Recovery Breakdown</h3>
             </div>
-            <span style={{ fontSize: '0.75rem', color: '#64748B', fontWeight: 600 }}>
+            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>
               E-Waste (Management) Rules, 2022
             </span>
           </div>
@@ -266,7 +271,7 @@ export default function ReportsAnalytics() {
                 {esgReport.departmentScorecard.map((dp) => (
                   <tr key={dp.dept_id}>
                     <td style={{ fontWeight: 700 }}>{dp.dept_name}</td>
-                    <td style={{ fontSize: '0.8rem', color: '#64748B' }}>{dp.building}</td>
+                    <td style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{dp.building}</td>
                     <td className="tabular-nums" style={{ fontWeight: 700 }}>{dp.totalDevices}</td>
                     <td className="tabular-nums">₹{dp.totalAssetValue.toLocaleString('en-IN')}</td>
                     <td className="tabular-nums">{dp.avgCondition}/10</td>
@@ -295,7 +300,7 @@ export default function ReportsAnalytics() {
       <div className="card no-print" style={{ padding: '16px', marginBottom: '20px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '10px' }}>
           <div>
-            <label style={{ fontSize: '0.76rem', fontWeight: 600, color: '#64748B', display: 'block', marginBottom: '4px' }}>Department</label>
+            <label style={{ fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Department</label>
             <select value={department} onChange={(e) => setDepartment(e.target.value)}>
               <option value="">All Departments</option>
               {departments.map((d) => (
@@ -305,7 +310,7 @@ export default function ReportsAnalytics() {
           </div>
 
           <div>
-            <label style={{ fontSize: '0.76rem', fontWeight: 600, color: '#64748B', display: 'block', marginBottom: '4px' }}>Category</label>
+            <label style={{ fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Category</label>
             <select value={category} onChange={(e) => setCategory(e.target.value)}>
               <option value="">All Categories</option>
               {types.map((t) => (
@@ -315,7 +320,7 @@ export default function ReportsAnalytics() {
           </div>
 
           <div>
-            <label style={{ fontSize: '0.76rem', fontWeight: 600, color: '#64748B', display: 'block', marginBottom: '4px' }}>Status</label>
+            <label style={{ fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Status</label>
             <select value={status} onChange={(e) => setStatus(e.target.value)}>
               <option value="">All Statuses</option>
               <option value="REGISTERED">REGISTERED</option>
@@ -331,24 +336,28 @@ export default function ReportsAnalytics() {
           </div>
 
           <div>
-            <label style={{ fontSize: '0.76rem', fontWeight: 600, color: '#64748B', display: 'block', marginBottom: '4px' }}>Start Date</label>
+            <label style={{ fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>Start Date</label>
             <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
           </div>
 
           <div>
-            <label style={{ fontSize: '0.76rem', fontWeight: 600, color: '#64748B', display: 'block', marginBottom: '4px' }}>End Date</label>
+            <label style={{ fontSize: '0.76rem', fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: '4px' }}>End Date</label>
             <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
           </div>
         </div>
       </div>
 
       {/* Filtered Results Table */}
-      <div className="card">
-        <div className="card-header">
+      <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+        <div className="card-header" style={{ padding: '18px 22px 14px', marginBottom: 0 }}>
           <h3 className="card-title">Filtered Equipment Audit Records ({reportData.length})</h3>
-          {loading && <span style={{ fontSize: '0.78rem', color: '#64748B' }}>Refreshing...</span>}
         </div>
 
+        {loading ? (
+          <div style={{ padding: '0 22px 22px' }}>
+            <TableSkeleton rows={6} />
+          </div>
+        ) : (
         <div className="table-responsive">
           <table>
             <thead>
@@ -370,7 +379,7 @@ export default function ReportsAnalytics() {
                   <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 700 }}>{d.device_id}</td>
                   <td>
                     <div style={{ fontWeight: 600 }}>{d.brand} {d.model}</div>
-                    <div style={{ fontSize: '0.74rem', color: '#64748B' }}>S/N: {d.serial_number}</div>
+                    <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>S/N: {d.serial_number}</div>
                   </td>
                   <td>{d.category}</td>
                   <td>{d.dept_name}</td>
@@ -398,6 +407,7 @@ export default function ReportsAnalytics() {
             </tbody>
           </table>
         </div>
+        )}
       </div>
     </div>
   );

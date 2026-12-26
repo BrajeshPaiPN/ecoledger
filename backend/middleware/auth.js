@@ -15,9 +15,10 @@ function authenticateToken(req, res, next) {
 
   jwt.verify(token, JWT_SECRET, (err, user) => {
     if (err) {
-      return res.status(403).json({
+      return res.status(401).json({
         success: false,
-        error: 'Invalid or expired session token.',
+        code: 'TOKEN_INVALID',
+        error: 'Invalid or expired session token. Please sign in again.',
       });
     }
     req.user = user;

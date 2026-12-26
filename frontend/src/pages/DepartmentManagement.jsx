@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { departmentAPI } from '../services/api';
+import { useToast } from '../context/ToastContext';
 import Modal from '../components/Modal';
 import { Building2, PlusCircle, Trash2, Cpu } from 'lucide-react';
 
 export default function DepartmentManagement() {
+  const toast = useToast();
   const [departments, setDepartments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -48,9 +50,10 @@ export default function DepartmentManagement() {
         setContactPerson('');
         setContactEmail('');
         fetchDepartments();
+        toast.success('Department added');
       }
     } catch (err) {
-      alert(err.response?.data?.error || err.message || 'Failed to create department');
+      toast.error(err.response?.data?.error || err.message || 'Failed to create department');
     }
   };
 
@@ -59,8 +62,9 @@ export default function DepartmentManagement() {
     try {
       await departmentAPI.delete(id);
       fetchDepartments();
+      toast.success('Department deleted');
     } catch (err) {
-      alert(err.response?.data?.error || err.message || 'Failed to delete department');
+      toast.error(err.response?.data?.error || err.message || 'Failed to delete department');
     }
   };
 

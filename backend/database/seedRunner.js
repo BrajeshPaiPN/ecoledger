@@ -1,3 +1,5 @@
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '../.env') });
 const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
 const QRCode = require('qrcode');
@@ -27,9 +29,13 @@ function sha256(str) {
 }
 
 async function runSeed() {
-  console.log('[SeedRunner] Initializing database adapter...');
+  console.log('[SeedRunner] Initializing database & blockchain adapters...');
   await db.init();
-  console.log('[SeedRunner] Resetting stores for clean idempotent seed...');
+  const chainReady = await blockchainService.init();
+  if (!chainReady) {
+    throw new Error('Cannot seed without an active EVM node & deployed EcoLedgerDisposalRegistry contract.');
+  }
+  console.log('[SeedRunner] Resetting database stores for clean idempotent seed...');
   await db.resetAll();
 
   console.log('[SeedRunner] Generating bcrypt hashes...');
@@ -548,13 +554,24 @@ async function runSeed() {
         authority: 'CPCB / KSPCB E-Waste Rules 2022 Schedule II',
       };
       const certHash = blockchainService.computeCertificateHash(certPayload);
-      const anchor = await blockchainService.anchorDisposalCertificate({
-        deviceId,
-        certificateNumber: certNumber,
-        certificateHash: certHash,
-        recyclerId,
-        disposalMethod: method,
-      });
+      let anchor;
+      const existing = await blockchainService.verifyDisposalCertificate(deviceId, certHash);
+      if (existing && existing.blockNumber && existing.recordedHash) {
+        const existingTx = await blockchainService.getDeviceAnchorTxHash(deviceId);
+        anchor = {
+          txHash: existingTx || certHash,
+          blockNumber: existing.blockNumber,
+          contractAddress: existing.contractAddress,
+        };
+      } else {
+        anchor = await blockchainService.anchorDisposalCertificate({
+          deviceId,
+          certificateNumber: certNumber,
+          certificateHash: certHash,
+          recyclerId,
+          disposalMethod: method,
+        });
+      }
 
       const dspId = `DSP-${String(dspIdx).padStart(3, '0')}`;
       const certId = `CERT-${String(dspIdx).padStart(3, '0')}`;

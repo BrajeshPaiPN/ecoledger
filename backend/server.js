@@ -23,8 +23,12 @@ app.get('/api/health', (req, res) => {
     timestamp: new Date().toISOString(),
     mysqlMode: dbAdapter.isLiveMySQL ? 'LIVE_MYSQL_8.0' : 'RESILIENT_RELATIONAL_ENGINE',
     mongoMode: mongoose.connection.readyState === 1 ? 'LIVE_MONGODB_ATLAS' : 'RESILIENT_DOCUMENT_STORE',
-    blockchainMode: blockchainService.isLiveConnected ? 'LIVE_POLYGON_AMOY' : 'SIMULATED_POLYGON_LEDGER',
-    blockchainNetwork: process.env.BLOCKCHAIN_NETWORK || 'Polygon Amoy Testnet (Chain ID: 80002)',
+    blockchainMode: blockchainService.mode,
+    blockchainConnected: blockchainService.isLiveConnected,
+    chainId: blockchainService.chainId,
+    contractAddress: blockchainService.contractAddress || null,
+    explorerBaseUrl: blockchainService.explorerBaseUrl,
+    blockchainNetwork: blockchainService.networkName,
   });
 });
 
@@ -48,7 +52,10 @@ async function startServer() {
   // 1. Initialize Hybrid Relational Layer
   await dbAdapter.init();
 
-  // 2. Connect to MongoDB Atlas if URI is provided
+  // 2. Connect to Real EVM / Polygon Blockchain Contract
+  await blockchainService.init();
+
+  // 3. Connect to MongoDB Atlas if URI is provided
   const mongoUri = process.env.MONGODB_URI;
   if (mongoUri && !mongoUri.includes('<password>')) {
     try {

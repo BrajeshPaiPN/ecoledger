@@ -1,0 +1,10 @@
+{
+  "networkName": "Polygon Amoy Testnet",
+  "chainId": 80002,
+  "contractAddress": "0xb0Fe9b7154DdAE81a7D6cEd523392f0922C710C8",
+  "deployer": "0x4787eD8078adaC7c6ef6DDCd5b95eFCd497b8875",
+  "txHash": "0x34316c3dea4906ce64875c83ec3ddb5167f1dca716d840b3017c80611c625327",
+  "blockNumber": 56442652,
+  "deployedAt": "2026-12-26T06:11:52.740Z",
+  "explorerBaseUrl": "https://amoy.polygonscan.com"
+}

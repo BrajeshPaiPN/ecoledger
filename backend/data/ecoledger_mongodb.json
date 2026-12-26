@@ -45,7 +45,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Keyboard key travel sticking, thermal throttling under load Evaluated by Brajesh Pai.",
-      "updatedAt": "2026-11-29T18:13:36.510Z"
+      "updatedAt": "2026-12-26T06:12:13.569Z"
     },
     "INSP-002": {
       "deviceId": "DEV-2026-0002",
@@ -92,7 +92,7 @@
         "powerDrawWatts": 180
       },
       "technicianObservations": "Power supply coil whine resolved via OEM PSU replacement Evaluated by Amogh H.",
-      "updatedAt": "2026-11-29T18:13:36.540Z"
+      "updatedAt": "2026-12-26T06:12:13.616Z"
     },
     "INSP-003": {
       "deviceId": "DEV-2026-0003",
@@ -139,7 +139,7 @@
         "powerDrawWatts": 420
       },
       "technicianObservations": "Backplane corrosion and RAID controller failure; beyond salvage Evaluated by Priya Rao.",
-      "updatedAt": "2026-11-29T18:13:36.557Z"
+      "updatedAt": "2026-12-26T06:12:13.643Z"
     },
     "INSP-004": {
       "deviceId": "DEV-2026-0004",
@@ -187,7 +187,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Battery acid leakage and severe lead-acid cell bulging detected Evaluated by Kiran Kumar.",
-      "updatedAt": "2026-11-29T18:13:36.567Z"
+      "updatedAt": "2026-12-26T06:12:13.661Z"
     },
     "INSP-005": {
       "deviceId": "DEV-2026-0005",
@@ -234,7 +234,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Surplus field inspection tablet in like-new condition Evaluated by Meera Nair.",
-      "updatedAt": "2026-11-29T18:13:36.584Z"
+      "updatedAt": "2026-12-26T06:12:18.245Z"
     },
     "INSP-006": {
       "deviceId": "DEV-2026-0006",
@@ -282,7 +282,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Obsolete cathode ray tube containing lead and barium Evaluated by Sneha Kulkarni.",
-      "updatedAt": "2026-11-29T18:13:36.595Z"
+      "updatedAt": "2026-12-26T06:12:18.269Z"
     },
     "INSP-007": {
       "deviceId": "DEV-2026-0007",
@@ -329,7 +329,7 @@
         "powerDrawWatts": 180
       },
       "technicianObservations": "High-end workstation passes 100% MemTest; eligible for direct reuse Evaluated by Brajesh Pai.",
-      "updatedAt": "2026-11-29T18:13:36.610Z"
+      "updatedAt": "2026-12-26T06:12:27.109Z"
     },
     "INSP-008": {
       "deviceId": "DEV-2026-0010",
@@ -376,7 +376,7 @@
         "powerDrawWatts": 180
       },
       "technicianObservations": "Motherboard VRM burnout; repair exceeds 77% residual value Evaluated by Kiran Kumar.",
-      "updatedAt": "2026-11-29T18:13:36.625Z"
+      "updatedAt": "2026-12-26T06:12:27.137Z"
     },
     "INSP-009": {
       "deviceId": "DEV-2026-0011",
@@ -423,7 +423,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Surplus faculty laptop wiped & imaged for rural school CSR Evaluated by Meera Nair.",
-      "updatedAt": "2026-11-29T18:13:36.640Z"
+      "updatedAt": "2026-12-26T06:12:31.356Z"
     },
     "INSP-010": {
       "deviceId": "DEV-2026-0012",
@@ -470,7 +470,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "DC power jack and hinge assembly restored Evaluated by Sneha Kulkarni.",
-      "updatedAt": "2026-11-29T18:13:36.653Z"
+      "updatedAt": "2026-12-26T06:12:31.404Z"
     },
     "INSP-011": {
       "deviceId": "DEV-2026-0013",
@@ -517,7 +517,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Cracked LCD polarizer and faulty T-Con board Evaluated by Brajesh Pai.",
-      "updatedAt": "2026-11-29T18:13:36.668Z"
+      "updatedAt": "2026-12-26T06:12:31.434Z"
     },
     "INSP-012": {
       "deviceId": "DEV-2026-0014",
@@ -564,7 +564,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Replaced USB-C Thunderbolt controller & thermal pad Evaluated by Amogh H.",
-      "updatedAt": "2026-11-29T18:13:36.687Z"
+      "updatedAt": "2026-12-26T06:12:35.449Z"
     },
     "INSP-013": {
       "deviceId": "DEV-2026-0015",
@@ -611,7 +611,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Flash corruption & dual PSU failure after surge Evaluated by Priya Rao.",
-      "updatedAt": "2026-11-29T18:13:36.703Z"
+      "updatedAt": "2026-12-26T06:12:35.475Z"
     },
     "INSP-014": {
       "deviceId": "DEV-2026-0016",
@@ -658,7 +658,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Clean reset; donated to science outreach center Evaluated by Kiran Kumar.",
-      "updatedAt": "2026-11-29T18:13:36.721Z"
+      "updatedAt": "2026-12-26T06:12:44.298Z"
     },
     "INSP-015": {
       "deviceId": "DEV-2026-0017",
@@ -705,7 +705,7 @@
         "powerDrawWatts": 180
       },
       "technicianObservations": "Peak performance verified; recommended for immediate REUSE Evaluated by Meera Nair.",
-      "updatedAt": "2026-11-29T18:13:36.732Z"
+      "updatedAt": "2026-12-26T06:12:44.321Z"
     },
     "INSP-016": {
       "deviceId": "DEV-2026-0018",
@@ -753,7 +753,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Swollen battery cells venting hydrogen sulfide; isolated Evaluated by Sneha Kulkarni.",
-      "updatedAt": "2026-11-29T18:13:36.743Z"
+      "updatedAt": "2026-12-26T06:12:44.341Z"
     },
     "INSP-017": {
       "deviceId": "DEV-2026-0019",
@@ -800,7 +800,7 @@
         "powerDrawWatts": 420
       },
       "technicianObservations": "Replaced redundant 1100W Platinum PSU and two SAS drives Evaluated by Brajesh Pai.",
-      "updatedAt": "2026-11-29T18:13:36.763Z"
+      "updatedAt": "2026-12-26T06:12:49.613Z"
     },
     "INSP-018": {
       "deviceId": "DEV-2026-0020",
@@ -847,7 +847,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Printhead nozzles permanently clogged; waste ink pad saturated Evaluated by Amogh H.",
-      "updatedAt": "2026-11-29T18:13:36.777Z"
+      "updatedAt": "2026-12-26T06:12:49.640Z"
     },
     "INSP-019": {
       "deviceId": "DEV-2026-0021",
@@ -894,7 +894,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Zero dead pixels; surplus after dual-4K monitor upgrade Evaluated by Priya Rao.",
-      "updatedAt": "2026-11-29T18:13:36.793Z"
+      "updatedAt": "2026-12-26T06:12:53.267Z"
     },
     "INSP-020": {
       "deviceId": "DEV-2026-0022",
@@ -941,7 +941,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Two PoE banks degraded; eligible for REFURBISH (44.3% ratio) Evaluated by Kiran Kumar.",
-      "updatedAt": "2026-11-29T18:13:36.807Z"
+      "updatedAt": "2026-12-26T06:12:53.292Z"
     },
     "INSP-021": {
       "deviceId": "DEV-2026-0023",
@@ -988,7 +988,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "NVMe boot drive failing SMART threshold; SSD swap active Evaluated by Meera Nair.",
-      "updatedAt": "2026-11-29T18:13:36.820Z"
+      "updatedAt": "2026-12-26T06:12:53.311Z"
     },
     "INSP-022": {
       "deviceId": "DEV-2026-0024",
@@ -1035,7 +1035,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Display eDP ribbon cable replaced; zero flicker Evaluated by Sneha Kulkarni.",
-      "updatedAt": "2026-11-29T18:13:36.835Z"
+      "updatedAt": "2026-12-26T06:12:53.339Z"
     },
     "INSP-023": {
       "deviceId": "DEV-2026-0025",
@@ -1082,7 +1082,7 @@
         "powerDrawWatts": 180
       },
       "technicianObservations": "Compact desktop wiped via NIST SP 800-88 for NGO lab Evaluated by Brajesh Pai.",
-      "updatedAt": "2026-11-29T18:13:36.852Z"
+      "updatedAt": "2026-12-26T06:12:53.367Z"
     },
     "INSP-024": {
       "deviceId": "DEV-2026-0026",
@@ -1129,7 +1129,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Fuser unit and drum assembly worn out; 86% repair ratio Evaluated by Amogh H.",
-      "updatedAt": "2026-11-29T18:13:36.867Z"
+      "updatedAt": "2026-12-26T06:12:53.400Z"
     },
     "INSP-025": {
       "deviceId": "DEV-2026-0027",
@@ -1176,7 +1176,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Digitizer cracked; 47.7% repair ratio -> REFURBISH Evaluated by Priya Rao.",
-      "updatedAt": "2026-11-29T18:13:36.886Z"
+      "updatedAt": "2026-12-26T06:13:01.138Z"
     },
     "INSP-026": {
       "deviceId": "DEV-2026-0028",
@@ -1223,7 +1223,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Inverter IGBT short and exhausted battery modules Evaluated by Kiran Kumar.",
-      "updatedAt": "2026-11-29T18:13:36.897Z"
+      "updatedAt": "2026-12-26T06:13:01.156Z"
     },
     "INSP-027": {
       "deviceId": "DEV-2026-0029",
@@ -1270,7 +1270,7 @@
         "powerDrawWatts": 180
       },
       "technicianObservations": "Like-new workstation; recommended for direct REUSE Evaluated by Meera Nair.",
-      "updatedAt": "2026-11-29T18:13:36.909Z"
+      "updatedAt": "2026-12-26T06:13:01.174Z"
     },
     "INSP-028": {
       "deviceId": "DEV-2026-0030",
@@ -1317,7 +1317,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "OEM battery replacement and trackpad swap in progress Evaluated by Sneha Kulkarni.",
-      "updatedAt": "2026-11-29T18:13:36.924Z"
+      "updatedAt": "2026-12-26T06:13:01.195Z"
     },
     "INSP-029": {
       "deviceId": "DEV-2026-0031",
@@ -1364,7 +1364,7 @@
         "powerDrawWatts": 420
       },
       "technicianObservations": "Smart Array controller cache battery and fans replaced Evaluated by Brajesh Pai.",
-      "updatedAt": "2026-11-29T18:13:36.941Z"
+      "updatedAt": "2026-12-26T06:13:01.221Z"
     },
     "INSP-030": {
       "deviceId": "DEV-2026-0032",
@@ -1411,7 +1411,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Backlight driver IC burnt; repair exceeds 90% residual value Evaluated by Amogh H.",
-      "updatedAt": "2026-11-29T18:13:36.971Z"
+      "updatedAt": "2026-12-26T06:13:01.249Z"
     },
     "INSP-031": {
       "deviceId": "DEV-2026-0033",
@@ -1458,7 +1458,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Factory reset; donated to govt polytechnic campus network Evaluated by Priya Rao.",
-      "updatedAt": "2026-11-29T18:13:37.003Z"
+      "updatedAt": "2026-12-26T06:13:09.979Z"
     },
     "INSP-032": {
       "deviceId": "DEV-2026-0034",
@@ -1505,7 +1505,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Speaker & hinge bracket replaced; tested 100% pass Evaluated by Kiran Kumar.",
-      "updatedAt": "2026-11-29T18:13:37.028Z"
+      "updatedAt": "2026-12-26T06:13:10.002Z"
     },
     "INSP-033": {
       "deviceId": "DEV-2026-0035",
@@ -1552,7 +1552,7 @@
         "powerDrawWatts": 420
       },
       "technicianObservations": "PCIe riser & planar board fault; routed to E-Parisaraa Evaluated by Meera Nair.",
-      "updatedAt": "2026-11-29T18:13:37.059Z"
+      "updatedAt": "2026-12-26T06:13:10.030Z"
     },
     "INSP-034": {
       "deviceId": "DEV-2026-0036",
@@ -1599,7 +1599,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "ADF scanner motor jammed; replacement gear ordered Evaluated by Sneha Kulkarni.",
-      "updatedAt": "2026-11-29T18:13:37.088Z"
+      "updatedAt": "2026-12-26T06:13:13.580Z"
     },
     "INSP-035": {
       "deviceId": "DEV-2026-0037",
@@ -1646,7 +1646,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Used for traffic census; donated to rural science center Evaluated by Brajesh Pai.",
-      "updatedAt": "2026-11-29T18:13:37.113Z"
+      "updatedAt": "2026-12-26T06:13:13.607Z"
     },
     "INSP-036": {
       "deviceId": "DEV-2026-0038",
@@ -1694,7 +1694,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Electrolyte seepage & terminal sulfation; hazardous quarantine Evaluated by Amogh H.",
-      "updatedAt": "2026-11-29T18:13:37.141Z"
+      "updatedAt": "2026-12-26T06:13:13.636Z"
     },
     "INSP-037": {
       "deviceId": "DEV-2026-0039",
@@ -1741,7 +1741,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Zero faults; recommended for immediate REUSE reallocation Evaluated by Priya Rao.",
-      "updatedAt": "2026-11-29T18:13:37.172Z"
+      "updatedAt": "2026-12-26T06:13:21.815Z"
     },
     "INSP-038": {
       "deviceId": "DEV-2026-0040",
@@ -1788,7 +1788,7 @@
         "powerDrawWatts": 180
       },
       "technicianObservations": "NVMe thermal throttle fixed with heatsink & fresh SSD Evaluated by Kiran Kumar.",
-      "updatedAt": "2026-11-29T18:13:37.190Z"
+      "updatedAt": "2026-12-26T06:13:21.841Z"
     },
     "INSP-039": {
       "deviceId": "DEV-2026-0041",
@@ -1835,7 +1835,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Crisp display; donated to community computer literacy center Evaluated by Meera Nair.",
-      "updatedAt": "2026-11-29T18:13:37.214Z"
+      "updatedAt": "2026-12-26T06:13:21.879Z"
     },
     "INSP-040": {
       "deviceId": "DEV-2026-0042",
@@ -1882,7 +1882,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "ASIC port bank 3 dead; 86.8% repair ratio Evaluated by Sneha Kulkarni.",
-      "updatedAt": "2026-11-29T18:13:37.239Z"
+      "updatedAt": "2026-12-26T06:13:21.912Z"
     },
     "INSP-041": {
       "deviceId": "DEV-2026-0044",
@@ -1929,7 +1929,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Type-C charging IC replacement underway in Central Cell Evaluated by Amogh H.",
-      "updatedAt": "2026-11-29T18:13:37.271Z"
+      "updatedAt": "2026-12-26T06:13:21.952Z"
     },
     "INSP-042": {
       "deviceId": "DEV-2026-0045",
@@ -1976,7 +1976,7 @@
         "powerDrawWatts": 180
       },
       "technicianObservations": "GPU fan bearing replaced; FurMark stable at 71C Evaluated by Priya Rao.",
-      "updatedAt": "2026-11-29T18:13:37.301Z"
+      "updatedAt": "2026-12-26T06:13:21.988Z"
     },
     "INSP-043": {
       "deviceId": "DEV-2026-0046",
@@ -2023,7 +2023,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Vertical line gate driver failure; panel unrepairable Evaluated by Kiran Kumar.",
-      "updatedAt": "2026-11-29T18:13:37.339Z"
+      "updatedAt": "2026-12-26T06:13:22.072Z"
     },
     "INSP-044": {
       "deviceId": "DEV-2026-0047",
@@ -2070,7 +2070,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "StackWise backplane pin damage; 76% repair ratio Evaluated by Meera Nair.",
-      "updatedAt": "2026-11-29T18:13:37.375Z"
+      "updatedAt": "2026-12-26T06:13:30.590Z"
     },
     "INSP-045": {
       "deviceId": "DEV-2026-0048",
@@ -2117,7 +2117,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Pristine condition; recommended for immediate REUSE Evaluated by Sneha Kulkarni.",
-      "updatedAt": "2026-11-29T18:13:37.394Z"
+      "updatedAt": "2026-12-26T06:13:30.621Z"
     },
     "INSP-046": {
       "deviceId": "DEV-2026-0049",
@@ -2164,7 +2164,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Replaced backlit keyboard and CMOS cell Evaluated by Brajesh Pai.",
-      "updatedAt": "2026-11-29T18:13:37.416Z"
+      "updatedAt": "2026-12-26T06:13:30.642Z"
     },
     "INSP-047": {
       "deviceId": "DEV-2026-0050",
@@ -2211,7 +2211,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Clean reset & S-Pen included; donated to rural clinic Evaluated by Amogh H.",
-      "updatedAt": "2026-11-29T18:13:37.456Z"
+      "updatedAt": "2026-12-26T06:13:30.679Z"
     },
     "INSP-048": {
       "deviceId": "DEV-2026-0051",
@@ -2258,7 +2258,7 @@
         "powerDrawWatts": 420
       },
       "technicianObservations": "Beyond 1.6x expected lifespan; rare earth metal recovery Evaluated by Priya Rao.",
-      "updatedAt": "2026-11-29T18:13:37.486Z"
+      "updatedAt": "2026-12-26T06:13:30.707Z"
     },
     "INSP-049": {
       "deviceId": "DEV-2026-0052",
@@ -2305,7 +2305,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Scanner CIS lamp & pickup roller wear (50.5% ratio -> REFURBISH) Evaluated by Kiran Kumar.",
-      "updatedAt": "2026-11-29T18:13:37.537Z"
+      "updatedAt": "2026-12-26T06:13:35.310Z"
     },
     "INSP-050": {
       "deviceId": "DEV-2026-0054",
@@ -2352,7 +2352,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Relay chatter & battery bank end-of-life (75% repair ratio) Evaluated by Sneha Kulkarni.",
-      "updatedAt": "2026-11-29T18:13:37.578Z"
+      "updatedAt": "2026-12-26T06:13:35.342Z"
     },
     "INSP-051": {
       "deviceId": "DEV-2026-0055",
@@ -2399,7 +2399,7 @@
         "powerDrawWatts": 180
       },
       "technicianObservations": "Faulty 500W PSU replaced; undergoing 24h burn-in Evaluated by Brajesh Pai.",
-      "updatedAt": "2026-11-29T18:13:37.615Z"
+      "updatedAt": "2026-12-26T06:13:35.367Z"
     },
     "INSP-052": {
       "deviceId": "DEV-2026-0058",
@@ -2446,7 +2446,7 @@
         "powerDrawWatts": 45
       },
       "technicianObservations": "Spill corrosion across motherboard & GPU VRMs (81.9% ratio) Evaluated by Kiran Kumar.",
-      "updatedAt": "2026-11-29T18:13:37.669Z"
+      "updatedAt": "2026-12-26T06:13:35.406Z"
     }
   },
   "repair_docs": {
@@ -2492,7 +2492,7 @@
       "benchTestDurationMinutes": 60,
       "postRepairThermalsCelsius": 74,
       "notes": "Repair in progress.",
-      "updatedAt": "2026-11-29T18:13:36.533Z"
+      "updatedAt": "2026-12-26T06:12:13.606Z"
     },
     "REP-002": {
       "deviceId": "DEV-2026-0002",
@@ -2536,7 +2536,7 @@
       "benchTestDurationMinutes": 180,
       "postRepairThermalsCelsius": 66,
       "notes": "Restored to full institutional service.",
-      "updatedAt": "2026-11-29T18:13:36.545Z"
+      "updatedAt": "2026-12-26T06:12:13.625Z"
     },
     "REP-003": {
       "deviceId": "DEV-2026-0012",
@@ -2580,7 +2580,7 @@
       "benchTestDurationMinutes": 180,
       "postRepairThermalsCelsius": 66,
       "notes": "Restored to full institutional service.",
-      "updatedAt": "2026-11-29T18:13:36.659Z"
+      "updatedAt": "2026-12-26T06:12:31.420Z"
     },
     "REP-004": {
       "deviceId": "DEV-2026-0014",
@@ -2624,7 +2624,7 @@
       "benchTestDurationMinutes": 180,
       "postRepairThermalsCelsius": 66,
       "notes": "Restored to full institutional service.",
-      "updatedAt": "2026-11-29T18:13:36.693Z"
+      "updatedAt": "2026-12-26T06:12:35.459Z"
     },
     "REP-005": {
       "deviceId": "DEV-2026-0019",
@@ -2668,7 +2668,7 @@
       "benchTestDurationMinutes": 180,
       "postRepairThermalsCelsius": 66,
       "notes": "Restored to full institutional service.",
-      "updatedAt": "2026-11-29T18:13:36.769Z"
+      "updatedAt": "2026-12-26T06:12:49.624Z"
     },
     "REP-006": {
       "deviceId": "DEV-2026-0023",
@@ -2712,7 +2712,7 @@
       "benchTestDurationMinutes": 60,
       "postRepairThermalsCelsius": 74,
       "notes": "Repair in progress.",
-      "updatedAt": "2026-11-29T18:13:36.827Z"
+      "updatedAt": "2026-12-26T06:12:53.324Z"
     },
     "REP-007": {
       "deviceId": "DEV-2026-0024",
@@ -2756,7 +2756,7 @@
       "benchTestDurationMinutes": 180,
       "postRepairThermalsCelsius": 66,
       "notes": "Restored to full institutional service.",
-      "updatedAt": "2026-11-29T18:13:36.842Z"
+      "updatedAt": "2026-12-26T06:12:53.350Z"
     },
     "REP-008": {
       "deviceId": "DEV-2026-0030",
@@ -2800,7 +2800,7 @@
       "benchTestDurationMinutes": 60,
       "postRepairThermalsCelsius": 74,
       "notes": "Repair in progress.",
-      "updatedAt": "2026-11-29T18:13:36.931Z"
+      "updatedAt": "2026-12-26T06:13:01.207Z"
     },
     "REP-009": {
       "deviceId": "DEV-2026-0031",
@@ -2844,7 +2844,7 @@
       "benchTestDurationMinutes": 180,
       "postRepairThermalsCelsius": 66,
       "notes": "Restored to full institutional service.",
-      "updatedAt": "2026-11-29T18:13:36.954Z"
+      "updatedAt": "2026-12-26T06:13:01.232Z"
     },
     "REP-010": {
       "deviceId": "DEV-2026-0034",
@@ -2888,7 +2888,7 @@
       "benchTestDurationMinutes": 180,
       "postRepairThermalsCelsius": 66,
       "notes": "Restored to full institutional service.",
-      "updatedAt": "2026-11-29T18:13:37.040Z"
+      "updatedAt": "2026-12-26T06:13:10.012Z"
     },
     "REP-011": {
       "deviceId": "DEV-2026-0036",
@@ -2932,7 +2932,7 @@
       "benchTestDurationMinutes": 60,
       "postRepairThermalsCelsius": 74,
       "notes": "Repair in progress.",
-      "updatedAt": "2026-11-29T18:13:37.100Z"
+      "updatedAt": "2026-12-26T06:13:13.593Z"
     },
     "REP-012": {
       "deviceId": "DEV-2026-0040",
@@ -2976,7 +2976,7 @@
       "benchTestDurationMinutes": 180,
       "postRepairThermalsCelsius": 66,
       "notes": "Restored to full institutional service.",
-      "updatedAt": "2026-11-29T18:13:37.199Z"
+      "updatedAt": "2026-12-26T06:13:21.857Z"
     },
     "REP-013": {
       "deviceId": "DEV-2026-0044",
@@ -3020,7 +3020,7 @@
       "benchTestDurationMinutes": 60,
       "postRepairThermalsCelsius": 74,
       "notes": "Repair in progress.",
-      "updatedAt": "2026-11-29T18:13:37.285Z"
+      "updatedAt": "2026-12-26T06:13:21.969Z"
     },
     "REP-014": {
       "deviceId": "DEV-2026-0045",
@@ -3064,7 +3064,7 @@
       "benchTestDurationMinutes": 180,
       "postRepairThermalsCelsius": 66,
       "notes": "Restored to full institutional service.",
-      "updatedAt": "2026-11-29T18:13:37.316Z"
+      "updatedAt": "2026-12-26T06:13:22.004Z"
     },
     "REP-015": {
       "deviceId": "DEV-2026-0049",
@@ -3108,7 +3108,7 @@
       "benchTestDurationMinutes": 180,
       "postRepairThermalsCelsius": 66,
       "notes": "Restored to full institutional service.",
-      "updatedAt": "2026-11-29T18:13:37.433Z"
+      "updatedAt": "2026-12-26T06:13:30.657Z"
     },
     "REP-016": {
       "deviceId": "DEV-2026-0055",
@@ -3152,7 +3152,7 @@
       "benchTestDurationMinutes": 60,
       "postRepairThermalsCelsius": 74,
       "notes": "Repair in progress.",
-      "updatedAt": "2026-11-29T18:13:37.633Z"
+      "updatedAt": "2026-12-26T06:13:35.380Z"
     }
   },
   "audit_docs": [
@@ -3173,12 +3173,12 @@
       },
       "payloadSnapshot": {
         "certificateNumber": "CERT-202610-0004-POLY",
-        "txHash": "0x921c3c1ad622bbe304dc66d0079be37f34acbba4c5d334907705bf1ee0e8c9e8"
+        "txHash": "0x9122cfd25ac2b2ae91903c3f38e35e9c74e7246b9f08b7a3bb3a7cd31cdefd67"
       },
       "cryptographicHash": "0x17efe10d7cec5b031a3f5cc51e067ef64df1ef66b6a8c466defbdd02ec3a5f6f",
       "blockchainSyncStatus": "ANCHORED",
-      "_id": "audit_1795976016579_i6sxsx",
-      "timestamp": "2026-11-29T18:13:36.579Z"
+      "_id": "audit_1798265538235_as4h7w",
+      "timestamp": "2026-12-26T06:12:18.235Z"
     },
     {
       "eventId": "EVT-0025",
@@ -3197,12 +3197,12 @@
       },
       "payloadSnapshot": {
         "certificateNumber": "CERT-2026-0006-POLY",
-        "txHash": "0xb9134760ddf46eb9a3a736fa93f0bd47dcacbc456314d0611d9ec31a37befddb"
+        "txHash": "0x952206f265c719805484fb9861fbf4209f91135404a809d39e44baecd7cbdfe3"
       },
       "cryptographicHash": "0x03d78d29b07216fb4da1b72fecbfa2b397db68e1ac66ed183fcb9d6e26c9ce66",
       "blockchainSyncStatus": "ANCHORED",
-      "_id": "audit_1795976016603_wzrh72",
-      "timestamp": "2026-11-29T18:13:36.603Z"
+      "_id": "audit_1798265547098_lo5t0n",
+      "timestamp": "2026-12-26T06:12:27.098Z"
     },
     {
       "eventId": "EVT-0035",
@@ -3221,12 +3221,12 @@
       },
       "payloadSnapshot": {
         "certificateNumber": "CERT-202512-0010-POLY",
-        "txHash": "0x9c55a5761737c73bb9e97db1da46985945c26dab88ef4f6dd6868063a83d37a3"
+        "txHash": "0x9f78f770a6cfb9d8ab9cf084514f5dab9a1ff6a2b4a30548ce32624563dae716"
       },
       "cryptographicHash": "0xe29262780d534f2ba6a685c236a893223d88886dd88f98b755842da3117caa23",
       "blockchainSyncStatus": "ANCHORED",
-      "_id": "audit_1795976016634_6z2gzu",
-      "timestamp": "2026-11-29T18:13:36.634Z"
+      "_id": "audit_1798265551340_m5xvmq",
+      "timestamp": "2026-12-26T06:12:31.340Z"
     },
     {
       "eventId": "EVT-0048",
@@ -3245,12 +3245,12 @@
       },
       "payloadSnapshot": {
         "certificateNumber": "CERT-202512-0013-POLY",
-        "txHash": "0xee4405893ecff2d53362358832c32d550a1e066b2b59afb558228a0bd0f103c8"
+        "txHash": "0x5410760592e4615cae500919dc3a229f1f4a985c8895b2fac3d44244b45cbb16"
       },
       "cryptographicHash": "0x30dabf0e382f725426176ed6fd55393b29541a3b172a6e6e9f04bd5add410730",
       "blockchainSyncStatus": "ANCHORED",
-      "_id": "audit_1795976016679_etdvao",
-      "timestamp": "2026-11-29T18:13:36.679Z"
+      "_id": "audit_1798265555438_mho58k",
+      "timestamp": "2026-12-26T06:12:35.438Z"
     },
     {
       "eventId": "EVT-0057",
@@ -3269,12 +3269,12 @@
       },
       "payloadSnapshot": {
         "certificateNumber": "CERT-202601-0015-POLY",
-        "txHash": "0xdc80809b584ba64ac56f05a4a0819412535d8966f5c55d245a93d82865c138a1"
+        "txHash": "0xe175396ee7f32d6eab9d154aac68c13624bc5fba5c0570941741096af7d3534d"
       },
       "cryptographicHash": "0xd55eefd1c75cf1fb9f5c83cdbf71e4b3d45b70ddcbe51d3e0c47199806a4a019",
       "blockchainSyncStatus": "ANCHORED",
-      "_id": "audit_1795976016715_stdum5",
-      "timestamp": "2026-11-29T18:13:36.715Z"
+      "_id": "audit_1798265564286_b56eo9",
+      "timestamp": "2026-12-26T06:12:44.286Z"
     },
     {
       "eventId": "EVT-0068",
@@ -3293,12 +3293,12 @@
       },
       "payloadSnapshot": {
         "certificateNumber": "CERT-202601-0018-POLY",
-        "txHash": "0x8eceb33d927efc9764132ae22edf9e99d86b20ca9ff82fa4813a2b05d00df2d8"
+        "txHash": "0xb52a2aa12738bfc5ff288aa884b7c193bdb40f8a930075cb88f332abb41fc9f9"
       },
       "cryptographicHash": "0xe6ffec1579b78328d665a9348d6434636d6b9c78ff1a3695ff9e292833866ed0",
       "blockchainSyncStatus": "ANCHORED",
-      "_id": "audit_1795976016757_fm517z",
-      "timestamp": "2026-11-29T18:13:36.757Z"
+      "_id": "audit_1798265569598_muk3uh",
+      "timestamp": "2026-12-26T06:12:49.598Z"
     },
     {
       "eventId": "EVT-0077",
@@ -3317,12 +3317,12 @@
       },
       "payloadSnapshot": {
         "certificateNumber": "CERT-202602-0020-POLY",
-        "txHash": "0x5295e4f67b613455815c2ab711bf742fa0dc82cc7ccd74d51673bc4f45c69c8b"
+        "txHash": "0x382483097d507a21dd9cf7bb1dd0487ca3bc6f382f57ef3eb277cb3ec11861b2"
       },
       "cryptographicHash": "0x39fe63aa45f78dd0ba1f1f5307d67c6e9aa38b2f44835c8481c6ae2bbca81c19",
       "blockchainSyncStatus": "ANCHORED",
-      "_id": "audit_1795976016787_uqbyty",
-      "timestamp": "2026-11-29T18:13:36.787Z"
+      "_id": "audit_1798265573255_9ockxa",
+      "timestamp": "2026-12-26T06:12:53.255Z"
     },
     {
       "eventId": "EVT-0101",
@@ -3341,12 +3341,12 @@
       },
       "payloadSnapshot": {
         "certificateNumber": "CERT-202603-0026-POLY",
-        "txHash": "0x4be6948e9a94df1dea4ffc055e8114dc54b51668bf8781f5be2bb4c0bf6307b7"
+        "txHash": "0xe04b5723350f8c5bc255a1ffe893bcae963d2487f8c80ad057c3d939f26bfeaf"
       },
       "cryptographicHash": "0x95b85b6f0189be4305e4a71b95a28f082807a90da0b6df99a1f1872fbc9d844b",
       "blockchainSyncStatus": "ANCHORED",
-      "_id": "audit_1795976016876_8ytltb",
-      "timestamp": "2026-11-29T18:13:36.876Z"
+      "_id": "audit_1798265581127_ns5dip",
+      "timestamp": "2026-12-26T06:13:01.127Z"
     },
     {
       "eventId": "EVT-0124",
@@ -3365,12 +3365,12 @@
       },
       "payloadSnapshot": {
         "certificateNumber": "CERT-202604-0032-POLY",
-        "txHash": "0x123782a2868962327f66934fc8eac8fd4b9d20f537e236acac57055a65d5a3ce"
+        "txHash": "0x2a6e29bc57a696a3451d2328f36404051cd609be132c3f51cfc8290d04b0b72b"
       },
       "cryptographicHash": "0x1cc0cc9cec45e5eb0f4378214245045785f20e9e96e57f87d519b7c21bc6f95e",
       "blockchainSyncStatus": "ANCHORED",
-      "_id": "audit_1795976016988_t9gala",
-      "timestamp": "2026-11-29T18:13:36.988Z"
+      "_id": "audit_1798265589968_npi68v",
+      "timestamp": "2026-12-26T06:13:09.968Z"
     },
     {
       "eventId": "EVT-0137",
@@ -3389,12 +3389,12 @@
       },
       "payloadSnapshot": {
         "certificateNumber": "CERT-202605-0035-POLY",
-        "txHash": "0xcb04e092020676356b9b49e2d8c4ff78097d674e61ab01be8b34b2260559abe7"
+        "txHash": "0x92a09587a18f7eb5857a46b392c2164ff8f4debf5159fa6f9b1e6d55ee72a6c5"
       },
       "cryptographicHash": "0x09989137fe1f8104d9a0cc2cca236078f07dffaf02c66401af364c9e93f40970",
       "blockchainSyncStatus": "ANCHORED",
-      "_id": "audit_1795976017080_19fw8g",
-      "timestamp": "2026-11-29T18:13:37.080Z"
+      "_id": "audit_1798265593567_zp40vq",
+      "timestamp": "2026-12-26T06:13:13.567Z"
     },
     {
       "eventId": "EVT-0149",
@@ -3413,12 +3413,12 @@
       },
       "payloadSnapshot": {
         "certificateNumber": "CERT-202605-0038-POLY",
-        "txHash": "0xbacaa313bb6067d97ae6738d6799567843509728952dfafd8114b221a1026768"
+        "txHash": "0xec62c9da008ec636c18e6ceff2c369323fd892c4099df5a957d256b5a3022993"
       },
       "cryptographicHash": "0x9479ed52384a75812cecda4ef891afec7483791b2104cf3b53566a280b5201f2",
       "blockchainSyncStatus": "ANCHORED",
-      "_id": "audit_1795976017163_qizuuc",
-      "timestamp": "2026-11-29T18:13:37.163Z"
+      "_id": "audit_1798265601800_v1il7o",
+      "timestamp": "2026-12-26T06:13:21.800Z"
     },
     {
       "eventId": "EVT-0180",
@@ -3437,12 +3437,12 @@
       },
       "payloadSnapshot": {
         "certificateNumber": "CERT-202607-0046-POLY",
-        "txHash": "0x4de18f4e6756041b0c7f06f534e465fbbc3c9084a8fe28f8a4298e7e1cbbaedc"
+        "txHash": "0xb189e3d764f3b86d0446d02cc0163a8691b45aab7b7be39fc91b31ab55bff6e9"
       },
       "cryptographicHash": "0x5218ead970154247b68df2a32839c1c1ac2104e4f7d99a96a5a8d903830d3ecb",
       "blockchainSyncStatus": "ANCHORED",
-      "_id": "audit_1795976017360_kdiz4y",
-      "timestamp": "2026-11-29T18:13:37.360Z"
+      "_id": "audit_1798265610572_a0yhpa",
+      "timestamp": "2026-12-26T06:13:30.572Z"
     },
     {
       "eventId": "EVT-0200",
@@ -3461,12 +3461,12 @@
       },
       "payloadSnapshot": {
         "certificateNumber": "CERT-202608-0051-POLY",
-        "txHash": "0x21d7cb74526072375784470228bce859c7ba945391377f434ae30d4fcc7b6ad0"
+        "txHash": "0x0fa4c21720c8bf3e807080f5e74ee7cd2faaf97620ad9557e332b6155baa9814"
       },
       "cryptographicHash": "0x9768352e4df81ab5b85ba3ca8bb3ec68cd4e396d1ff96b59d95f1e53c42852e3",
       "blockchainSyncStatus": "ANCHORED",
-      "_id": "audit_1795976017516_7igr0n",
-      "timestamp": "2026-11-29T18:13:37.516Z"
+      "_id": "audit_1798265615296_04r4o3",
+      "timestamp": "2026-12-26T06:13:35.296Z"
     }
   ]
 }

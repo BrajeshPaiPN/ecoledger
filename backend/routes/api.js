@@ -26,7 +26,8 @@ router.post('/auth/login', authController.login);
 router.get('/auth/me', authenticateToken, authController.getCurrentUser);
 router.post('/auth/logout', authenticateToken, authController.logout);
 
-// Public verification & PDF download
+// Public verification, blockchain status & PDF download
+router.get('/blockchain/status', certificateController.getBlockchainStatus);
 router.post('/certificates/verify', certificateController.verifyCertificate);
 router.get('/certificates/:id/pdf', certificateController.downloadPdfCertificate);
 
@@ -84,10 +85,12 @@ router.put('/recyclers/:id', authorizeRoles('ADMIN'), recyclerController.updateR
 // Disposals
 router.get('/disposals', disposalController.listDisposals);
 router.get('/disposals/:id', disposalController.getDisposalById);
+router.post('/disposals/prepare', authorizeRoles('ADMIN'), disposalController.prepareDisposal);
 router.post('/disposals', authorizeRoles('ADMIN'), disposalController.createDisposalAndAnchor);
 
 // Certificates
 router.get('/certificates', certificateController.listCertificates);
+router.post('/certificates/:deviceId/revoke', authorizeRoles('ADMIN'), certificateController.revokeCertificate);
 
 // Reports & Analytics
 router.get('/reports/summary', reportController.getDashboardSummary);

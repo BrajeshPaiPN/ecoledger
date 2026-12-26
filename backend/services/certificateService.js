@@ -5,19 +5,17 @@ const blockchainService = require('./blockchainService');
 
 class CertificateService {
   /**
-   * Generates a disposal certificate, anchors its hash to Polygon, and stores records.
+   * Builds deterministic canonical certificate payload and SHA-256 hash.
    */
-  async generateAndAnchorCertificate({
+  async prepareCanonicalCertificate({
     deviceId,
     recyclerId,
     method,
     disposalDate,
-    remarks,
-    user,
+    certificateNumberOverride = null,
   }) {
-    // 1. Fetch Device and Recycler details
     const [devRows] = await db.query(
-      `SELECT d.*, dt.category, dp.dept_name 
+      `SELECT d.*, dt.category, dp.dept_name
        FROM devices d
        JOIN device_types dt ON d.type_id = dt.type_id
        JOIN departments dp ON d.dept_id = dp.dept_id
@@ -35,8 +33,11 @@ class CertificateService {
     }
     const recycler = recRows[0];
 
-    // 2. Formulate canonical certificate payload
-    const certificateNumber = `CERT-${new Date().getFullYear()}-${deviceId.replace('DEV-', '')}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const effectiveDate = disposalDate || new Date().toISOString().split('T')[0];
+    const certificateNumber =
+      certificateNumberOverride ||
+      `CERT-${new Date().getFullYear()}-${deviceId.replace('DEV-', '')}-${Math.floor(1000 + Math.random() * 9000)}`;
+
     const canonicalPayload = {
       certificateNumber,
       deviceId: device.device_id,
@@ -49,29 +50,68 @@ class CertificateService {
       recyclerOrganization: recycler.organization,
       recyclerLicense: recycler.license_number,
       disposalMethod: method,
-      disposalDate: disposalDate || new Date().toISOString().split('T')[0],
+      disposalDate: effectiveDate,
       issuingAuthority: 'EcoLedger Institutional Compliance Board (E-Waste Rules 2022)',
     };
 
-    // 3. Compute Cryptographic Hash
     const certificateHash = blockchainService.computeCertificateHash(canonicalPayload);
 
-    // 4. Submit to Polygon Testnet smart contract
-    const blockchainReceipt = await blockchainService.anchorDisposalCertificate({
-      deviceId: device.device_id,
+    return {
+      device,
+      recycler,
       certificateNumber,
       certificateHash,
-      recyclerId: recycler.recycler_id,
-      disposalMethod: method,
+      canonicalPayload,
+    };
+  }
+
+  /**
+   * Generates a disposal certificate, anchors (or verifies MetaMask) on-chain, and stores records.
+   */
+  async generateAndAnchorCertificate({
+    deviceId,
+    recyclerId,
+    method,
+    disposalDate,
+    remarks,
+    user,
+    metamaskTxHash = null,
+    certificateNumberOverride = null,
+    certificateHashOverride = null,
+  }) {
+    const prepared = await this.prepareCanonicalCertificate({
+      deviceId,
+      recyclerId,
+      method,
+      disposalDate,
+      certificateNumberOverride,
     });
 
-    // 5. Generate Verification QR Code containing on-chain proof URL & hash
+    const { device, recycler, certificateNumber, canonicalPayload } = prepared;
+    const certificateHash = certificateHashOverride || prepared.certificateHash;
+
+    // Anchor on-chain or verify MetaMask transaction
+    const blockchainReceipt = metamaskTxHash
+      ? await blockchainService.verifyExternalTransaction({
+          txHash: metamaskTxHash,
+          deviceId: device.device_id,
+          certificateHash,
+        })
+      : await blockchainService.anchorDisposalCertificate({
+          deviceId: device.device_id,
+          certificateNumber,
+          certificateHash,
+          recyclerId: recycler.recycler_id,
+          disposalMethod: method,
+        });
+
     const verificationPayload = JSON.stringify({
       certNum: certificateNumber,
       deviceId: device.device_id,
       hash: certificateHash,
       tx: blockchainReceipt.txHash,
       network: blockchainReceipt.network,
+      chainId: blockchainReceipt.chainId,
     });
     const qrCodeDataUrl = await QRCode.toDataURL(verificationPayload, {
       errorCorrectionLevel: 'H',
@@ -79,7 +119,6 @@ class CertificateService {
       color: { dark: '#111827', light: '#FFFFFF' },
     });
 
-    // 6. Record in relational DISPOSALS table
     const disposalId = 'DSP-' + Date.now().toString().slice(-6);
     await db.query(
       `INSERT INTO disposals (disposal_id, device_id, recycler_id, method, disposal_date, certificate_hash, on_chain_tx_hash, remarks)
@@ -96,10 +135,9 @@ class CertificateService {
       ]
     );
 
-    // 7. Record in relational DISPOSAL_CERTIFICATES table
     const certificateId = 'CERT-' + Date.now().toString().slice(-6);
     await db.query(
-      `INSERT INTO disposal_certificates 
+      `INSERT INTO disposal_certificates
        (certificate_id, disposal_id, certificate_number, certificate_hash, on_chain_tx_hash, block_number, contract_address, verification_status)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
       [
@@ -133,7 +171,6 @@ class CertificateService {
 
     doc.pipe(res);
 
-    // Header styling
     doc.rect(40, 40, doc.page.width - 80, 70).fill('#0f2b48');
 
     doc.fillColor('#FFFFFF')
@@ -142,21 +179,18 @@ class CertificateService {
        .text('ECOLEDGER INSTITUTIONAL E-WASTE DISPOSAL CERTIFICATE', 50, 52, { align: 'center' });
     doc.fontSize(10)
        .font('Helvetica')
-       .text('Cryptographically Verified & Anchored on Polygon Blockchain Ledger', 50, 78, { align: 'center' });
+       .text('Cryptographically Verified & Anchored on Polygon EVM Smart Contract', 50, 78, { align: 'center' });
     doc.text('Compliance: India E-Waste (Management) Rules, 2022 (CPCB/MoEFCC)', 50, 92, { align: 'center' });
 
     doc.moveDown(4);
 
-    // Certificate metadata box
     doc.fillColor('#1F2937');
     doc.fontSize(12).font('Helvetica-Bold').text(`Certificate Reference: ${certificateData.certificateNumber}`, 50, 130);
     doc.fontSize(10).font('Helvetica').text(`Issued Date: ${certificateData.disposalDate || new Date().toISOString().split('T')[0]}`, 50, 146);
     doc.text(`Status: ON-CHAIN VERIFIED & TAMPER-EVIDENT`, 50, 160);
 
-    // Horizontal Rule
     doc.strokeColor('#D1D5DB').lineWidth(1).moveTo(50, 180).lineTo(doc.page.width - 50, 180).stroke();
 
-    // Device Specifications Section
     doc.fontSize(13).font('Helvetica-Bold').fillColor('#111827').text('1. Registered Device Specifications', 50, 195);
     doc.fontSize(10).font('Helvetica').fillColor('#374151');
     doc.text(`Device ID: ${certificateData.deviceId}`, 60, 215);
@@ -165,7 +199,6 @@ class CertificateService {
     doc.text(`Device Category: ${certificateData.category}`, 60, 260);
     doc.text(`Originating Department: ${certificateData.department}`, 60, 275);
 
-    // Disposal & Recycler Section
     doc.fontSize(13).font('Helvetica-Bold').fillColor('#111827').text('2. Authorized Disposal & Recycling Handover', 50, 305);
     doc.fontSize(10).font('Helvetica').fillColor('#374151');
     doc.text(`Recycler Facility: ${certificateData.recyclerName}`, 60, 325);
@@ -173,25 +206,22 @@ class CertificateService {
     doc.text(`Regulatory License No: ${certificateData.recyclerLicense}`, 60, 355);
     doc.text(`Approved Disposal Method: ${certificateData.disposalMethod}`, 60, 370);
 
-    // Blockchain Verification Section
-    doc.fontSize(13).font('Helvetica-Bold').fillColor('#111827').text('3. Polygon Blockchain Audit Proof', 50, 400);
+    doc.fontSize(13).font('Helvetica-Bold').fillColor('#111827').text('3. Polygon EVM Blockchain Audit Proof', 50, 400);
     doc.fontSize(9).font('Helvetica-Bold').fillColor('#047857');
-    doc.text(`Network: ${certificateData.network || 'Polygon Amoy Testnet (Chain ID: 80002)'}`, 60, 420);
+    doc.text(`Network: ${certificateData.network || blockchainService.networkName} (Chain ID: ${certificateData.chainId || blockchainService.chainId})`, 60, 420);
     doc.fillColor('#374151').font('Courier');
     doc.text(`Certificate Hash: ${certificateData.certificateHash}`, 60, 435);
     doc.text(`On-Chain Tx Hash: ${certificateData.txHash || certificateData.on_chain_tx_hash || 'N/A'}`, 60, 450);
-    doc.text(`Block Number: ${certificateData.blockNumber || 14285700}`, 60, 465);
-    doc.text(`Smart Contract: ${certificateData.contractAddress || '0x71C67E7aE21f375f4B9994c6E4B172839bBeF09B'}`, 60, 480);
+    doc.text(`Block Number: ${certificateData.blockNumber || 'N/A'}`, 60, 465);
+    doc.text(`Smart Contract: ${certificateData.contractAddress || blockchainService.contractAddress}`, 60, 480);
 
-    // Embed QR Code if available
     if (certificateData.qrCodeDataUrl) {
       const base64Data = certificateData.qrCodeDataUrl.replace(/^data:image\/png;base64,/, '');
       const qrBuffer = Buffer.from(base64Data, 'base64');
       doc.image(qrBuffer, doc.page.width - 170, 520, { width: 110 });
-      doc.fontSize(8).font('Helvetica').text('Scan to Verify on Polygon', doc.page.width - 180, 640, { align: 'center', width: 130 });
+      doc.fontSize(8).font('Helvetica').text('Scan to Verify On-Chain', doc.page.width - 180, 640, { align: 'center', width: 130 });
     }
 
-    // Signatures box
     doc.strokeColor('#E5E7EB').rect(50, 520, 320, 120).stroke();
     doc.fontSize(9).font('Helvetica-Bold').fillColor('#1F2937').text('Institutional & Recycler Attestation:', 60, 530);
     doc.fontSize(8).font('Helvetica').fillColor('#4B5563');
@@ -201,7 +231,6 @@ class CertificateService {
     doc.text('Authorized Signatory: ________________________', 60, 600);
     doc.text('Environmental Officer: _______________________', 60, 620);
 
-    // Footer
     doc.fontSize(8).font('Helvetica').fillColor('#9CA3AF')
        .text('Generated by EcoLedger v1.0 — RV College of Engineering Department of Computer Science & Engineering', 50, doc.page.height - 40, { align: 'center' });
 

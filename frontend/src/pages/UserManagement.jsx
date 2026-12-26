@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { userAPI } from '../services/api';
+import { useToast } from '../context/ToastContext';
 import Modal from '../components/Modal';
 import { Users, PlusCircle, Shield, Wrench, Eye, Trash2 } from 'lucide-react';
 
 export default function UserManagement() {
+  const toast = useToast();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -50,9 +52,10 @@ export default function UserManagement() {
         setPassword('');
         setFullName('');
         fetchUsers();
+        toast.success('System user created');
       }
     } catch (err) {
-      alert(err.response?.data?.error || err.message || 'Failed to create user');
+      toast.error(err.response?.data?.error || err.message || 'Failed to create user');
     }
   };
 
@@ -61,8 +64,9 @@ export default function UserManagement() {
     try {
       await userAPI.delete(id);
       fetchUsers();
+      toast.success('User deleted');
     } catch (err) {
-      alert(err.response?.data?.error || err.message || 'Failed to delete user');
+      toast.error(err.response?.data?.error || err.message || 'Failed to delete user');
     }
   };
 

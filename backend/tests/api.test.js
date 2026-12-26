@@ -43,7 +43,7 @@ async function makeRequest(endpoint, method = 'GET', data = null, token = null, 
 
 async function runTestSuite() {
   console.log('------------------------------------------------------------');
-  console.log('   EcoLedger 14-Point Automated Integration Test Suite      ');
+  console.log('   EcoLedger 15-Point Automated Integration Test Suite      ');
   console.log('------------------------------------------------------------');
 
   let adminToken = null;
@@ -54,15 +54,24 @@ async function runTestSuite() {
   let testCertHash = null;
 
   try {
-    // 1. Health Check
-    console.log('[Test 1] Health Endpoint & Multi-Store Telemetry...');
+    // 1. Health Check & Real Blockchain Status
+    console.log('[Test 1] Health Endpoint & Real EVM Multi-Store Telemetry...');
     const health = await makeRequest('/health');
     assert.strictEqual(health.status, 200);
     assert.strictEqual(health.data.status, 'ONLINE');
     assert(health.data.mysqlMode);
     assert(health.data.mongoMode);
-    assert(health.data.blockchainMode);
-    console.log(`  PASS: Online | MySQL=${health.data.mysqlMode} | Mongo=${health.data.mongoMode} | Chain=${health.data.blockchainMode}`);
+    assert(
+      health.data.blockchainMode === 'LOCAL_POLYGON_EVM' || health.data.blockchainMode === 'LIVE_POLYGON_AMOY',
+      `Expected live EVM blockchainMode, got: ${health.data.blockchainMode}`
+    );
+    assert.strictEqual(health.data.blockchainConnected, true);
+
+    const chainStatus = await makeRequest('/blockchain/status');
+    assert.strictEqual(chainStatus.status, 200);
+    assert.strictEqual(chainStatus.data.connected, true);
+    assert(chainStatus.data.contractAddress && chainStatus.data.contractAddress.startsWith('0x'));
+    console.log(`  PASS: Online | Mode=${health.data.blockchainMode} | Contract=${chainStatus.data.contractAddress} | Block=${chainStatus.data.currentBlockNumber}`);
 
     // 2. Admin Login (Username & Institutional Email) + Profile
     console.log('[Test 2] Authentication - Admin Login & Email Login...');
@@ -297,8 +306,26 @@ async function runTestSuite() {
     assert.strictEqual(blockedRes.status, 400);
     console.log(`  PASS: GROUP BY JOIN returned ${joinRes.data.rows.length} rows in ${joinRes.data.executionTimeMs}ms; DROP TABLE blocked with HTTP 400.`);
 
+    // 15. Real On-Chain Certificate Revocation
+    console.log('[Test 15] Real On-Chain Smart Contract Revocation...');
+    const revokeRes = await makeRequest(`/certificates/${disposedDeviceId}/revoke`, 'POST', {
+      reason: 'Automated test suite audit revocation check',
+    }, adminToken);
+    assert.strictEqual(revokeRes.status, 200);
+    assert(revokeRes.data.receipt.txHash.startsWith('0x'));
+
+    const verifyAfterRevoke = await makeRequest('/certificates/verify', 'POST', {
+      deviceId: disposedDeviceId,
+      certificateHash: testCertHash,
+    });
+    assert.strictEqual(verifyAfterRevoke.status, 200);
+    assert.strictEqual(verifyAfterRevoke.data.verification.isValid, false);
+    assert.strictEqual(verifyAfterRevoke.data.verification.isRevoked, true);
+    assert.strictEqual(verifyAfterRevoke.data.verification.status, 'REVOKED_ON_CHAIN');
+    console.log(`  PASS: On-chain revocation confirmed in block #${revokeRes.data.receipt.blockNumber}; verification now returns REVOKED_ON_CHAIN.`);
+
     console.log('------------------------------------------------------------');
-    console.log('   ALL 14 AUTOMATED INTEGRATION TESTS PASSED (100% SUCCESS) ');
+    console.log('   ALL 15 AUTOMATED INTEGRATION TESTS PASSED (100% SUCCESS) ');
     console.log('------------------------------------------------------------');
   } catch (err) {
     console.error('TEST SUITE FAILED:', err);

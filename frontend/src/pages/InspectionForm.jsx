@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { deviceAPI, inspectionAPI } from '../services/api';
+import { useToast } from '../context/ToastContext';
 import { RecommendationBadge } from '../components/Badge';
 import Modal from '../components/Modal';
 import { ClipboardCheck, Sparkles, CheckCircle2, AlertTriangle, ArrowRight } from 'lucide-react';
 
 export default function InspectionForm({ deviceId, setActivePage, setSelectedDeviceId }) {
+  const toast = useToast();
   const [devices, setDevices] = useState([]);
   const [selectedDevice, setSelectedDevice] = useState(deviceId || '');
   const [deviceDetails, setDeviceDetails] = useState(null);
@@ -102,9 +104,10 @@ export default function InspectionForm({ deviceId, setActivePage, setSelectedDev
 
       if (res.data.success) {
         setRecommendationResult(res.data.recommendation);
+        toast.success(`Inspection saved — Recommended: ${res.data.recommendation.recommendationType}`);
       }
     } catch (err) {
-      alert(err.response?.data?.error || err.message || 'Inspection submission failed');
+      toast.error(err.response?.data?.error || err.message || 'Inspection submission failed');
     } finally {
       setSubmitting(false);
     }

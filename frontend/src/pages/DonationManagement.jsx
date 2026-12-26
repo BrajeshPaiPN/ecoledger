@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { donationAPI, deviceAPI } from '../services/api';
+import { useToast } from '../context/ToastContext';
 import Modal from '../components/Modal';
 import { HeartHandshake, PlusCircle, Building, CheckCircle2 } from 'lucide-react';
 
 export default function DonationManagement({ setActivePage, setSelectedDeviceId }) {
+  const toast = useToast();
   const [donations, setDonations] = useState([]);
   const [eligibleDevices, setEligibleDevices] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -71,9 +73,10 @@ export default function DonationManagement({ setActivePage, setSelectedDeviceId 
         setHandoverBy('');
         setRemarks('');
         fetchDonations();
+        toast.success('Donation handover recorded');
       }
     } catch (err) {
-      alert(err.response?.data?.error || err.message || 'Donation logging failed');
+      toast.error(err.response?.data?.error || err.message || 'Donation logging failed');
     }
   };
 

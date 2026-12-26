@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { recyclerAPI } from '../services/api';
+import { useToast } from '../context/ToastContext';
 import Modal from '../components/Modal';
 import { Recycle, PlusCircle, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export default function RecyclerManagement() {
+  const toast = useToast();
   const [recyclers, setRecyclers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -53,9 +55,10 @@ export default function RecyclerManagement() {
         setLicenseNumber('');
         setAddress('');
         fetchRecyclers();
+        toast.success('Authorized recycler registered');
       }
     } catch (err) {
-      alert(err.response?.data?.error || err.message || 'Failed to add recycler');
+      toast.error(err.response?.data?.error || err.message || 'Failed to add recycler');
     }
   };
 
