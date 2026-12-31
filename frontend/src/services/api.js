@@ -113,6 +113,10 @@ export const disposalAPI = {
 
 export const certificateAPI = {
   list: () => api.get('/certificates'),
+  publicAudit: (query, hash) =>
+    api.get(`/certificates/public/${encodeURIComponent(query)}`, {
+      params: hash ? { hash } : {},
+    }),
   verify: (data) => api.post('/certificates/verify', data),
   revoke: (deviceId, reason) => api.post(`/certificates/${deviceId}/revoke`, { reason }),
   downloadPdfUrl: (id) => `/api/certificates/${id}/pdf`,

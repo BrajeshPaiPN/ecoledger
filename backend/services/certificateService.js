@@ -105,14 +105,8 @@ class CertificateService {
           disposalMethod: method,
         });
 
-    const verificationPayload = JSON.stringify({
-      certNum: certificateNumber,
-      deviceId: device.device_id,
-      hash: certificateHash,
-      tx: blockchainReceipt.txHash,
-      network: blockchainReceipt.network,
-      chainId: blockchainReceipt.chainId,
-    });
+    const frontendBase = process.env.FRONTEND_URL || 'http://localhost:3000';
+    const verificationPayload = `${frontendBase}/verify?cert=${encodeURIComponent(certificateNumber)}&device=${encodeURIComponent(device.device_id)}&hash=${encodeURIComponent(certificateHash)}`;
     const qrCodeDataUrl = await QRCode.toDataURL(verificationPayload, {
       errorCorrectionLevel: 'H',
       margin: 2,

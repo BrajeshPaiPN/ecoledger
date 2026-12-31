@@ -28,6 +28,7 @@ router.post('/auth/logout', authenticateToken, authController.logout);
 
 // Public verification, blockchain status & PDF download
 router.get('/blockchain/status', certificateController.getBlockchainStatus);
+router.get('/certificates/public/:query', certificateController.getPublicCertificateAudit);
 router.post('/certificates/verify', certificateController.verifyCertificate);
 router.get('/certificates/:id/pdf', certificateController.downloadPdfCertificate);
 

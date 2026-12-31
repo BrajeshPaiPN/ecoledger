@@ -16,9 +16,10 @@ import {
   Lock,
   Sun,
   Moon,
+  QrCode,
 } from 'lucide-react';
 
-export default function Login() {
+export default function Login({ onOpenPublicVerify }) {
   const { login } = useAuth();
   const { isDark, toggleTheme } = useTheme();
   const [username, setUsername] = useState('');
@@ -288,6 +289,19 @@ export default function Login() {
                 );
               })}
             </div>
+
+            {onOpenPublicVerify && (
+              <button
+                type="button"
+                onClick={onOpenPublicVerify}
+                className="btn btn-secondary"
+                style={{ width: '100%', marginTop: '14px', justifyContent: 'center', fontSize: '0.82rem' }}
+              >
+                <QrCode size={15} />
+                <span>Verify Disposal Certificate (Public QR Portal)</span>
+                <ArrowRight size={14} />
+              </button>
+            )}
           </div>
         </div>
       </div>

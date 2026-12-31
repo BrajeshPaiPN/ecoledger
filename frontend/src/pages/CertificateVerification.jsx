@@ -12,6 +12,7 @@ import {
   ExternalLink,
   Ban,
   Copy,
+  QrCode,
 } from 'lucide-react';
 
 export default function CertificateVerification() {
@@ -353,6 +354,17 @@ export default function CertificateVerification() {
                             className="btn btn-secondary btn-sm"
                           >
                             Audit
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const url = `${window.location.origin}/verify?cert=${encodeURIComponent(c.certificate_number)}&device=${encodeURIComponent(c.device_id)}&hash=${encodeURIComponent(c.certificate_hash)}`;
+                              copyText('Public QR verify URL', url);
+                            }}
+                            className="btn btn-secondary btn-sm"
+                            title="Copy public QR verification link"
+                          >
+                            <QrCode size={13} />
                           </button>
                           <a
                             href={certificateAPI.downloadPdfUrl(c.certificate_number)}
