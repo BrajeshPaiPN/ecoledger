@@ -8,8 +8,9 @@ const blockchainService = require('../services/blockchainService');
 const recommendationEngine = require('../services/recommendationEngine');
 
 async function makeQr(deviceId, serialNumber, brand, model, deptId) {
+  const frontendBase = process.env.FRONTEND_URL || 'http://localhost:3000';
   return QRCode.toDataURL(
-    JSON.stringify({ deviceId, serialNumber, brand, model, deptId, system: 'EcoLedger RVCE' }),
+    `${frontendBase}/verify?device=${encodeURIComponent(deviceId)}`,
     { margin: 1, width: 180, color: { dark: '#0B192C', light: '#FFFFFF' } }
   );
 }

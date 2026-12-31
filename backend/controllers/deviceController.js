@@ -158,15 +158,9 @@ exports.registerDevice = async (req, res) => {
     const randomSuffix = Math.floor(1000 + Math.random() * 9000);
     const deviceId = `DEV-${year}-${randomSuffix}`;
 
-    // Generate QR code data URL
-    const qrPayload = JSON.stringify({
-      deviceId,
-      serialNumber: serial_number,
-      brand,
-      model,
-      deptId: dept_id,
-      system: 'EcoLedger RVCE',
-    });
+    // Generate QR code linking directly to the Public QR Verification Portal
+    const frontendBase = process.env.FRONTEND_URL || 'http://localhost:3000';
+    const qrPayload = `${frontendBase}/verify?device=${encodeURIComponent(deviceId)}`;
     const qrCode = await QRCode.toDataURL(qrPayload, {
       margin: 2,
       color: { dark: '#111827', light: '#FFFFFF' },

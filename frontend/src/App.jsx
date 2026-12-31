@@ -18,6 +18,7 @@ import DonationManagement from './pages/DonationManagement';
 import RecyclerManagement from './pages/RecyclerManagement';
 import DisposalManagement from './pages/DisposalManagement';
 import CertificateVerification from './pages/CertificateVerification';
+import PublicVerify from './pages/PublicVerify';
 import ReportsAnalytics from './pages/ReportsAnalytics';
 import DbmsExplorer from './pages/DbmsExplorer';
 import UserManagement from './pages/UserManagement';
@@ -48,6 +49,25 @@ export default function App() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
+  const [isPublicVerify, setIsPublicVerify] = useState(() => window.location.pathname === '/verify');
+
+  useEffect(() => {
+    const onPopState = () => {
+      setIsPublicVerify(window.location.pathname === '/verify');
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const openPublicVerify = () => {
+    window.history.pushState({}, '', '/verify');
+    setIsPublicVerify(true);
+  };
+
+  const exitPublicVerify = () => {
+    window.history.pushState({}, '', '/');
+    setIsPublicVerify(false);
+  };
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -59,6 +79,10 @@ export default function App() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
+
+  if (isPublicVerify) {
+    return <PublicVerify isAuthenticated={Boolean(user)} onExitVerify={exitPublicVerify} />;
+  }
 
   if (loading) {
     return (
@@ -72,7 +96,7 @@ export default function App() {
   }
 
   if (!user) {
-    return <Login />;
+    return <Login onOpenPublicVerify={openPublicVerify} />;
   }
 
   const meta =

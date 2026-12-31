@@ -324,8 +324,21 @@ async function runTestSuite() {
     assert.strictEqual(verifyAfterRevoke.data.verification.status, 'REVOKED_ON_CHAIN');
     console.log(`  PASS: On-chain revocation confirmed in block #${revokeRes.data.receipt.blockNumber}; verification now returns REVOKED_ON_CHAIN.`);
 
+    // 16. Public Unauthenticated QR Verification Portal Lookup
+    console.log('[Test 16] Public Unauthenticated QR Certificate & Asset Lookup...');
+    const publicCertRes = await makeRequest('/certificates/public/DEV-2026-0006');
+    assert.strictEqual(publicCertRes.status, 200);
+    assert.strictEqual(publicCertRes.data.certificate.device_id, 'DEV-2026-0006');
+    assert.strictEqual(publicCertRes.data.verification.isValid, true);
+    assert(publicCertRes.data.certificate.pdfUrl.includes('/api/certificates/'));
+
+    const publicActiveRes = await makeRequest('/certificates/public/DEV-2026-0059');
+    assert.strictEqual(publicActiveRes.status, 404);
+    assert.strictEqual(publicActiveRes.data.assetPreview.device_id, 'DEV-2026-0059');
+    console.log('  PASS: Unauthenticated public QR lookup verified for disposed cert & non-disposed asset preview.');
+
     console.log('------------------------------------------------------------');
-    console.log('   ALL 15 AUTOMATED INTEGRATION TESTS PASSED (100% SUCCESS) ');
+    console.log('   ALL 16 AUTOMATED INTEGRATION TESTS PASSED (100% SUCCESS) ');
     console.log('------------------------------------------------------------');
   } catch (err) {
     console.error('TEST SUITE FAILED:', err);

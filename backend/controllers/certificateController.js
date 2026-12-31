@@ -99,6 +99,113 @@ exports.verifyCertificate = async (req, res) => {
   }
 };
 
+exports.getPublicCertificateAudit = async (req, res) => {
+  try {
+    const rawQuery = String(req.params.query || '').trim();
+    const candidateHash = req.query.hash ? String(req.query.hash).trim() : null;
+    if (!rawQuery) {
+      return res.status(400).json({ success: false, error: 'Certificate number or Device ID is required.' });
+    }
+
+    const [rows] = await db.query(
+      `SELECT c.certificate_id, c.certificate_number, c.certificate_hash, c.on_chain_tx_hash,
+              c.block_number, c.contract_address, c.verification_status, c.issued_at,
+              d.disposal_id, d.device_id, d.method, d.disposal_date, d.remarks as disposal_remarks,
+              dev.brand, dev.model, dev.serial_number, dev.current_status,
+              dt.category, dp.dept_name as department,
+              r.name as recycler_name, r.organization as recycler_organization, r.license_number as recycler_license
+       FROM disposal_certificates c
+       JOIN disposals d ON c.disposal_id = d.disposal_id
+       JOIN devices dev ON d.device_id = dev.device_id
+       JOIN device_types dt ON dev.type_id = dt.type_id
+       JOIN departments dp ON dev.dept_id = dp.dept_id
+       JOIN recyclers r ON d.recycler_id = r.recycler_id
+       WHERE c.certificate_number = ? OR c.certificate_id = ? OR d.device_id = ?
+       LIMIT 1`,
+      [rawQuery, rawQuery, rawQuery]
+    );
+
+    if (!rows || rows.length === 0) {
+      const [devRows] = await db.query(
+        `SELECT dev.device_id, dev.brand, dev.model, dev.current_status, dt.category, dp.dept_name as department
+         FROM devices dev
+         JOIN device_types dt ON dev.type_id = dt.type_id
+         JOIN departments dp ON dev.dept_id = dp.dept_id
+         WHERE dev.device_id = ? LIMIT 1`,
+        [rawQuery]
+      );
+      if (devRows && devRows.length > 0) {
+        return res.status(404).json({
+          success: false,
+          error: `Device ${devRows[0].device_id} is registered (${devRows[0].current_status}) and has not reached certified disposal yet.`,
+          assetPreview: devRows[0],
+        });
+      }
+      return res.status(404).json({
+        success: false,
+        error: `No disposal certificate or device found matching '${rawQuery}'.`,
+      });
+    }
+
+    const cert = rows[0];
+    const hashToCheck = candidateHash || cert.certificate_hash;
+    let verification;
+    try {
+      verification = await blockchainService.verifyDisposalCertificate(cert.device_id, hashToCheck);
+      if (cert.on_chain_tx_hash) {
+        verification.txHash = cert.on_chain_tx_hash;
+        verification.explorerTxUrl = blockchainService.getExplorerTxUrl(cert.on_chain_tx_hash);
+      }
+
+      if (!candidateHash) {
+        if (verification.isValid && cert.verification_status !== 'VERIFIED') {
+          await db.query(
+            'UPDATE disposal_certificates SET verification_status = ? WHERE certificate_id = ?',
+            ['VERIFIED', cert.certificate_id]
+          );
+          cert.verification_status = 'VERIFIED';
+        } else if (verification.isRevoked && cert.verification_status !== 'REVOKED') {
+          await db.query(
+            'UPDATE disposal_certificates SET verification_status = ? WHERE certificate_id = ?',
+            ['REVOKED', cert.certificate_id]
+          );
+          cert.verification_status = 'REVOKED';
+        }
+      }
+    } catch (chainErr) {
+      verification = {
+        isValid: false,
+        isRevoked: cert.verification_status === 'REVOKED',
+        chainUnavailable: true,
+        deviceId: cert.device_id,
+        certificateNumber: cert.certificate_number,
+        candidateHash: hashToCheck,
+        recordedHash: cert.certificate_hash,
+        txHash: cert.on_chain_tx_hash,
+        blockNumber: cert.block_number,
+        network: blockchainService.networkName,
+        chainId: blockchainService.chainId,
+        contractAddress: cert.contract_address,
+        status: 'CHAIN_UNAVAILABLE',
+        details: chainErr.message || 'Live EVM RPC unavailable; displaying off-chain relational certificate record.',
+      };
+    }
+
+    res.json({
+      success: true,
+      certificate: {
+        ...cert,
+        explorerTxUrl: blockchainService.getExplorerTxUrl(cert.on_chain_tx_hash),
+        pdfUrl: `/api/certificates/${encodeURIComponent(cert.certificate_number)}/pdf`,
+      },
+      verification,
+    });
+  } catch (err) {
+    console.error('[certificateController.getPublicCertificateAudit]', err);
+    res.status(500).json({ success: false, error: err.message });
+  }
+};
+
 exports.revokeCertificate = async (req, res) => {
   try {
     const { deviceId } = req.params;
@@ -153,12 +260,8 @@ exports.downloadPdfCertificate = async (req, res) => {
 
     const cert = rows[0];
 
-    const qrPayload = JSON.stringify({
-      certNum: cert.certificate_number,
-      deviceId: cert.device_id,
-      hash: cert.certificate_hash,
-      tx: cert.on_chain_tx_hash,
-    });
+    const frontendBase = process.env.FRONTEND_URL || 'http://localhost:3000';
+    const qrPayload = `${frontendBase}/verify?cert=${encodeURIComponent(cert.certificate_number)}&device=${encodeURIComponent(cert.device_id)}&hash=${encodeURIComponent(cert.certificate_hash)}`;
     const qrCodeDataUrl = await require('qrcode').toDataURL(qrPayload, {
       margin: 1,
       color: { dark: '#111827', light: '#FFFFFF' },
